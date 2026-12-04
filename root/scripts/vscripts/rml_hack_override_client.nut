@@ -11,7 +11,7 @@ const DESIGN_W = 1600.0;
 const DESIGN_H = 900.0;
 
 const INPUT_START   = 1;
-const INPUT_SUCCESS = 2;
+const INPUT_TOGGLE  = 2048;
 
 // ----- Difficulty: 0 = EASY, 1 = NORMAL, 2 = HARD -----
 const DIFFICULTY = 2;
@@ -422,40 +422,29 @@ function AttemptActivate( idx )
 {
 	if ( idx < 0 || idx >= Systems_t.len() ) return;
 	local sys = Systems_t[idx];
-
-	// ---- Deactivate ----
 	if ( sys.state == ST_ONLINE || sys.state == ST_INITIALIZING )
-	{
-		sys.state = ST_OFFLINE;
-		sys.initEnd = 0.0;
 		ShowFeedback( "DEACTIVATING " + sys.name, COLOR_HEADER_STATUS, 0.9 );
-		return;
-	}
-
-	// ---- Activation: check prereqs ----
-	if ( !AllPrereqsOnline( sys ) )
+	else if ( !AllPrereqsOnline( sys ) )
 	{
 		sys.flashEnd = Time() + 1.2;
 		local missing = CountMissingPrereqs( sys );
 		local word = ( missing == 1 ) ? "PREREQUISITE" : "PREREQUISITES";
 		ShowFeedback( "ACCESS DENIED -- " + missing.tostring() + " " + word + " OFFLINE",
 			COLOR_WARN_RED, 1.2 );
-		return;
 	}
-
-	// ---- Activation: check conflicts ----
-	local confIdx = FirstConflictIdx( sys );
-	if ( confIdx >= 0 )
+	else
 	{
-		sys.flashEnd = Time() + 1.2;
-		ShowFeedback( "CONFLICT -- DEACTIVATE " + Systems_t[confIdx].name + " FIRST",
-			COLOR_WARN_RED, 1.4 );
-		return;
+		local confIdx = FirstConflictIdx( sys );
+		if ( confIdx >= 0 )
+		{
+			sys.flashEnd = Time() + 1.2;
+			ShowFeedback( "CONFLICT -- DEACTIVATE " + Systems_t[confIdx].name + " FIRST",
+				COLOR_WARN_RED, 1.4 );
+		}
+		else
+			ShowFeedback( "INITIALIZING " + sys.name + "...", COLOR_INIT_YELLOW, 0.9 );
 	}
-
-	sys.state = ST_INITIALIZING;
-	sys.initEnd = Time() + INIT_TIME;
-	ShowFeedback( "INITIALIZING " + sys.name + "...", COLOR_INIT_YELLOW, 0.9 );
+	self.SendInput( INPUT_TOGGLE + idx );
 }
 
 function StartRun()
@@ -464,29 +453,6 @@ function StartRun()
 	RebuildTree();
 	FeedbackText = "";
 	FeedbackExpire = 0.0;
-	Phase = "running";
-}
-
-function Tick( dt )
-{
-	if ( Phase != "running" ) return;
-
-	local now = Time();
-	for ( local i = 0; i < Systems_t.len(); i++ )
-	{
-		local sys = Systems_t[i];
-		if ( sys.state == ST_INITIALIZING && now >= sys.initEnd )
-		{
-			sys.state = ST_ONLINE;
-			ShowFeedback( sys.name + " ONLINE", COLOR_WARN_GREEN, 0.9 );
-		}
-	}
-
-	if ( TargetOnline() )
-	{
-		Phase = "complete";
-		if ( !bSentEnd ) { bSentEnd = true; self.SendInput( INPUT_SUCCESS ); }
-	}
 }
 
 // =========================================================
@@ -497,9 +463,22 @@ function UpdateFromServer()
 	local packet = self.GetString( 0 );
 	if ( packet == "" ) return;
 	local fields = split( packet, "|" );
-	if ( fields.len() < 1 ) return;
-	local newState = fields[0];
-	if ( newState == "complete" && Phase != "complete" ) Phase = "complete";
+	if ( fields.len() < 2 ) return;
+	Phase = fields[0];
+	local states = split( fields[1], "," );
+	if ( states.len() != Systems_t.len() ) return;
+	for ( local i = 0; i < states.len(); i++ )
+	{
+		local newState = states[i].tointeger();
+		if ( Systems_t[i].state != newState )
+		{
+			if ( newState == ST_INITIALIZING )
+				Systems_t[i].initEnd = Time() + INIT_TIME;
+			else if ( newState == ST_ONLINE && Systems_t[i].state == ST_INITIALIZING )
+				ShowFeedback( Systems_t[i].name + " ONLINE", COLOR_WARN_GREEN, 0.9 );
+			Systems_t[i].state = newState;
+		}
+	}
 }
 
 // =========================================================
@@ -514,7 +493,6 @@ function Paint()
 	LastTickTime = now;
 	GlobalTime = now;
 
-	Tick( dt );
 	UpdateFromServer();
 
 	if ( bDebugLog && now - DebugLastLog > 1.0 )
@@ -908,7 +886,7 @@ function Control( table )
 		if ( inside )
 		{
 			bSentStart = true;
-			StartRun();
+			if ( Systems_t.len() == 0 ) StartRun();
 			LastTickTime = Time();
 			self.SendInput( INPUT_START );
 		}
@@ -946,3 +924,12 @@ function Control( table )
 LastTickTime <- Time();
 GlobalTime <- LastTickTime;
 DebugLastLog <- 0.0;
+
+BuildSystems();
+RebuildTree();
+
+function OnUpdate()
+{
+	self.ForceSync();
+	UpdateFromServer();
+}

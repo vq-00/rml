@@ -15,8 +15,9 @@ const PI = 3.14159265;
 // ----- Difficulty: 0 = EASY, 1 = NORMAL, 2 = HARD -----
 const DIFFICULTY = 2;
 
-const INPUT_START   = 1;
-const INPUT_SUCCESS = 2;
+const INPUT_START = 1;
+const INPUT_ROTATE_CW = 2048;
+const INPUT_ROTATE_CCW = 4096;
 
 const ANIM_SPEED_DEG = 540.0;
 
@@ -174,86 +175,6 @@ function BuildLayout()
 	if ( SectorR <  60.0 ) SectorR =  60.0;
 }
 
-// =========================================================
-//  PUZZLE
-// =========================================================
-function GetSyncPartner( idx )
-{
-	if ( !SYNC_ENABLED ) return -1;
-	for ( local p = 0; p < SyncPairs_t.len(); p++ )
-	{
-		if ( SyncPairs_t[p][0] == idx ) return SyncPairs_t[p][1];
-		if ( SyncPairs_t[p][1] == idx ) return SyncPairs_t[p][0];
-	}
-	return -1;
-}
-
-function GeneratePuzzle()
-{
-	Rot_t = []; TargetRot_t = []; VisualAngle_t = [];
-	LocalTrace_t = []; FlashTime_t = [];
-
-	for ( local i = 0; i < SECTOR_COUNT; i++ )
-	{
-		local target = RandomInt( 0, ROTATIONS - 1 );
-		TargetRot_t.push( target );
-		LocalTrace_t.push( -target * StepAngleDeg );
-
-		local r = RandomInt( 0, ROTATIONS - 1 );
-		Rot_t.push( r );
-		VisualAngle_t.push( r * StepAngleDeg );
-		FlashTime_t.push( 0.0 );
-	}
-
-	// Sync pair: force partner to share rotation + target so the
-	// linked-rotation constraint stays solvable.
-	if ( SYNC_ENABLED )
-	{
-		for ( local p = 0; p < SyncPairs_t.len(); p++ )
-		{
-			local a = SyncPairs_t[p][0];
-			local b = SyncPairs_t[p][1];
-			if ( a < SECTOR_COUNT && b < SECTOR_COUNT )
-			{
-				TargetRot_t[b] = TargetRot_t[a];
-				LocalTrace_t[b] = LocalTrace_t[a];
-				Rot_t[b] = Rot_t[a];
-				VisualAngle_t[b] = VisualAngle_t[a];
-			}
-		}
-	}
-
-	// Not solved at start.
-	local solved = true;
-	for ( local i = 0; i < SECTOR_COUNT; i++ )
-		if ( Rot_t[i] != TargetRot_t[i] ) { solved = false; break; }
-	if ( solved )
-	{
-		local pick = -1;
-		for ( local i = 0; i < SECTOR_COUNT; i++ )
-			if ( GetSyncPartner( i ) == -1 ) { pick = i; break; }
-		if ( pick < 0 ) pick = 0;
-		Rot_t[pick] = ( TargetRot_t[pick] + 1 ) % ROTATIONS;
-		VisualAngle_t[pick] = Rot_t[pick] * StepAngleDeg;
-	}
-}
-
-function RotateSector( idx, dirCW )
-{
-	if ( idx < 0 || idx >= Rot_t.len() ) return;
-	local delta = dirCW ? 1 : ( ROTATIONS - 1 );
-
-	Rot_t[idx] = ( Rot_t[idx] + delta ) % ROTATIONS;
-	FlashTime_t[idx] = Time();
-
-	local p = GetSyncPartner( idx );
-	if ( p >= 0 && p < Rot_t.len() )
-	{
-		Rot_t[p] = ( Rot_t[p] + delta ) % ROTATIONS;
-		FlashTime_t[p] = Time();
-	}
-}
-
 function IsSectorAligned( idx )
 {
 	return idx >= 0 && idx < Rot_t.len() && Rot_t[idx] == TargetRot_t[idx];
@@ -291,11 +212,6 @@ function Tick( dt )
 		while ( VisualAngle_t[i] <  0.0 )   VisualAngle_t[i] += 360.0;
 	}
 
-	if ( Phase == "running" && IsFullyAligned() )
-	{
-		Phase = "complete";
-		if ( !bSentEnd ) { bSentEnd = true; self.SendInput( INPUT_SUCCESS ); }
-	}
 }
 
 // =========================================================
@@ -618,9 +534,40 @@ function UpdateFromServer()
 	local packet = self.GetString( 0 );
 	if ( packet == "" ) return;
 	local fields = split( packet, "|" );
-	if ( fields.len() < 1 ) return;
-	local newState = fields[0];
-	if ( newState == "complete" && Phase != "complete" ) Phase = "complete";
+	if ( fields.len() < 3 ) return;
+	Phase = fields[0];
+	local newRot = split( fields[1], "," );
+	local newTarget = split( fields[2], "," );
+	if ( newRot.len() != newTarget.len() ) return;
+	local firstState = Rot_t.len() != newRot.len();
+	if ( firstState )
+	{
+		Rot_t = [];
+		TargetRot_t = [];
+		VisualAngle_t = [];
+		LocalTrace_t = [];
+		FlashTime_t = [];
+	}
+	for ( local i = 0; i < newRot.len(); i++ )
+	{
+		local rotation = newRot[i].tointeger();
+		local target = newTarget[i].tointeger();
+		if ( firstState )
+		{
+			Rot_t.push( rotation );
+			TargetRot_t.push( target );
+			VisualAngle_t.push( rotation * StepAngleDeg );
+			LocalTrace_t.push( -target * StepAngleDeg );
+			FlashTime_t.push( 0.0 );
+		}
+		else if ( Rot_t[i] != rotation )
+		{
+			Rot_t[i] = rotation;
+			FlashTime_t[i] = Time();
+		}
+		TargetRot_t[i] = target;
+		LocalTrace_t[i] = -target * StepAngleDeg;
+	}
 }
 
 // =========================================================
@@ -644,7 +591,6 @@ function Control( table )
 		if ( inside )
 		{
 			bSentStart = true;
-			Phase = "running";
 			self.SendInput( INPUT_START );
 		}
 	}
@@ -669,15 +615,18 @@ function Control( table )
 	if ( Phase != "running" ) return;
 	if ( HoverSector < 0 ) return;
 
-	if ( lmb && !bPressedLMB )
+	if ( ( lmb && !bPressedLMB ) || ( rmb && !bPressedRMB ) )
 	{
-		bPressedLMB = true;
-		RotateSector( HoverSector, true );
-	}
-	else if ( rmb && !bPressedRMB )
-	{
-		bPressedRMB = true;
-		RotateSector( HoverSector, false );
+		if ( lmb && !bPressedLMB )
+		{
+			bPressedLMB = true;
+			self.SendInput( INPUT_ROTATE_CW + HoverSector );
+		}
+		else
+		{
+			bPressedRMB = true;
+			self.SendInput( INPUT_ROTATE_CCW + HoverSector );
+		}
 	}
 }
 
@@ -685,6 +634,11 @@ function Control( table )
 //  INIT
 // =========================================================
 BuildLayout();
-GeneratePuzzle();
 LastTickTime = Time();
 GlobalTime = LastTickTime;
+
+function OnUpdate()
+{
+	self.ForceSync();
+	UpdateFromServer();
+}

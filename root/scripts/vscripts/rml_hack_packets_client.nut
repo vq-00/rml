@@ -50,7 +50,8 @@ const LINGER_TIME = 0.7;
 
 // Input codes sent to server.
 const INPUT_START   = 1;
-const INPUT_SUCCESS = 2;
+const INPUT_ROTATE_CW = 2048;
+const INPUT_ROTATE_CCW = 4096;
 
 // ----- Palette -----
 COLOR_BG_SHADOW     <- [   0,   0,   0, 155 ];
@@ -119,32 +120,6 @@ function GetDestColor(r)
 }
 
 // ----- Bit helpers -----
-function RotateMaskCW(m)  { return ((m << 1) & 15) | ((m >> 3) & 1); }
-function RotateMaskCCW(m) { return ((m >> 1) & 15) | ((m << 3) & 15); }
-function OppositeDir(d)
-{
-	if ( d == DIR_UP )    return DIR_DOWN;
-	if ( d == DIR_DOWN )  return DIR_UP;
-	if ( d == DIR_LEFT )  return DIR_RIGHT;
-	if ( d == DIR_RIGHT ) return DIR_LEFT;
-	return 0;
-}
-function ClockwiseDir(d)
-{
-	if ( d == DIR_UP )    return DIR_RIGHT;
-	if ( d == DIR_RIGHT ) return DIR_DOWN;
-	if ( d == DIR_DOWN )  return DIR_LEFT;
-	if ( d == DIR_LEFT )  return DIR_UP;
-	return 0;
-}
-function CounterClockwiseDir(d)
-{
-	if ( d == DIR_UP )    return DIR_LEFT;
-	if ( d == DIR_LEFT )  return DIR_DOWN;
-	if ( d == DIR_DOWN )  return DIR_RIGHT;
-	if ( d == DIR_RIGHT ) return DIR_UP;
-	return 0;
-}
 function Has(m, d) { return (m & d) != 0; }
 
 // ----- View / painting helpers -----
@@ -178,79 +153,6 @@ function TextWideDesign( view, text )
 	return self.GetTextWide( FONT_DEFAULTLARGE, text ) * DESIGN_W / view[2];
 }
 
-// ----- Network generation -----
-// Interior pieces are corners only.
-//   Corners: 3 (R+D), 6 (D+L), 12 (L+U), 9 (U+R)
-//   Straights (currently disabled): 5 (U+D), 10 (L+R)
-function RandomInteriorMask()
-{
-	// if ( RandomInt( 0, 99 ) < 40 )
-	// {
-	// 	if ( RandomInt( 0, 1 ) == 0 ) return 5;
-	// 	return 10;
-	// }
-	local opts = [ 3, 6, 12, 9 ];
-	return opts[ RandomInt( 0, 3 ) ];
-}
-
-function InitializeNetwork()
-{
-	Cells_t = [];
-	for ( local r = 0; r < GRID_ROWS; r++ )
-	{
-		for ( local c = 0; c < GRID_COLS; c++ )
-		{
-			local mask, canRotate;
-			if ( c == 0 ) { mask = DIR_RIGHT; canRotate = false; }
-			else if ( c == GRID_COLS - 1 ) { mask = DIR_LEFT; canRotate = false; }
-			else
-			{
-				mask = RandomInteriorMask();
-				canRotate = true;
-			}
-			Cells_t.push({ mask = mask, canRotate = canRotate });
-		}
-	}
-}
-
-// ----- Destination selection (parity-aware) -----
-// With corners-only routing, a packet's net vertical displacement is
-// always congruent to (GRID_COLS - 2) mod 2:
-//   * every horizontal step is immediately followed by a vertical step
-//     (corners always turn), so #vertical-steps shares parity with the
-//     number of horizontal steps,
-//   * reaching col GRID_COLS-1 requires an even number of net rightward
-//     moves, which forces the total vertical displacement parity.
-// Concretely:
-//   GRID_COLS = 5 -> destination row parity DIFFERS from input row.
-//   GRID_COLS = 4 -> destination row parity MATCHES  input row.
-//   GRID_COLS = 6 -> destination row parity MATCHES  input row.
-// Picking a destination with the wrong parity would make the puzzle
-// impossible to solve, so ChooseDest only returns reachable rows.
-function ChooseDest(r_in)
-{
-	local pOff = GRID_COLS % 2;   // 1 if odd columns, 0 if even
-	local opts = [];
-	for ( local r = 0; r < GRID_ROWS; r++ )
-		if ( ( r % 2 ) == ( ( r_in + pOff ) % 2 ) )
-			opts.push( r );
-	if ( opts.len() == 0 ) return r_in;
-	return opts[ RandomInt( 0, opts.len() - 1 ) ];
-}
-
-// ----- Game start -----
-function StartGame()
-{
-	InitializeNetwork();
-	Packets_t = [];
-	Delivered = 0;
-	Lost = 0;
-	Spawned = 0;
-	LastTickTime = Time();
-	NextSpawnTime = LastTickTime + 1.0;
-	Phase = "running";
-}
-
 // ----- Packet management -----
 function ActiveCount()
 {
@@ -259,176 +161,6 @@ function ActiveCount()
 		if ( Packets_t[i].state == "flying" ) n++;
 	return n;
 }
-function IsInputBusy(r)
-{
-	for ( local i = 0; i < Packets_t.len(); i++ )
-	{
-		local p = Packets_t[i];
-		if ( p.state == "flying" && p.r == r && p.c == 0 ) return true;
-	}
-	return false;
-}
-
-function TrySpawn()
-{
-	if ( ActiveCount() >= MAX_ACTIVE ) return;
-
-	local avail = [];
-	for ( local r = 0; r < GRID_ROWS; r++ )
-		if ( !IsInputBusy( r ) ) avail.push( r );
-	if ( avail.len() == 0 ) return;
-
-	local r_in = avail[ RandomInt( 0, avail.len() - 1 ) ];
-	local dest = ChooseDest( r_in );
-
-	Packets_t.push({
-		r = r_in, c = 0,
-		dir = DIR_RIGHT,
-		progress = 0.0,
-		dest = dest,
-		state = "flying",
-		id = Spawned + 1,
-		endTime = 0.0,
-		holdTime = SPAWN_HOLD_TIME,
-	});
-	Spawned++;
-}
-
-// 2-arm pieces: entering via one arm means exiting via the other.
-// moveDir is the direction the packet is currently moving. The
-// cell accepted it because it has OppositeDir(moveDir). Exit is
-// whichever other arm the piece has.
-function ChooseExitDir(mask, moveDir)
-{
-	if ( Has( mask, moveDir ) ) return moveDir;
-	local cw = ClockwiseDir( moveDir );
-	if ( Has( mask, cw ) ) return cw;
-	local ccw = CounterClockwiseDir( moveDir );
-	if ( Has( mask, ccw ) ) return ccw;
-	return 0;
-}
-
-function AdvancePacket(p)
-{
-	if ( p.dir == 0 ) { p.state = "lost"; p.endTime = Time(); Lost++; return; }
-
-	local dr = 0, dc = 0;
-	if ( p.dir == DIR_UP )         dr = -1;
-	else if ( p.dir == DIR_DOWN )  dr =  1;
-	else if ( p.dir == DIR_LEFT )  dc = -1;
-	else if ( p.dir == DIR_RIGHT ) dc =  1;
-
-	local nr = p.r + dr;
-	local nc = p.c + dc;
-
-	if ( nc < 0 || nc >= GRID_COLS || nr < 0 || nr >= GRID_ROWS )
-	{
-		p.state = "lost"; p.endTime = Time(); p.dir = 0;
-		Lost++;
-		return;
-	}
-
-	p.r = nr; p.c = nc;
-
-	if ( nc == GRID_COLS - 1 )
-	{
-		if ( nr == p.dest ) { p.state = "delivered"; Delivered++; }
-		else                { p.state = "lost";      Lost++; }
-		p.endTime = Time();
-		p.dir = 0;
-		return;
-	}
-
-	if ( nc == 0 )
-	{
-		p.state = "lost"; p.endTime = Time(); p.dir = 0;
-		Lost++;
-		return;
-	}
-
-	local cell = Cells_t[ nr * GRID_COLS + nc ];
-	local inDir = OppositeDir( p.dir );
-	if ( !Has( cell.mask, inDir ) )
-	{
-		p.state = "lost"; p.endTime = Time(); p.dir = 0;
-		Lost++;
-		return;
-	}
-	local outDir = ChooseExitDir( cell.mask, p.dir );
-	if ( outDir == 0 )
-	{
-		p.state = "lost"; p.endTime = Time(); p.dir = 0;
-		Lost++;
-		return;
-	}
-	p.dir = outDir;
-}
-
-function UpdatePackets(dt)
-{
-	for ( local i = 0; i < Packets_t.len(); i++ )
-	{
-		local p = Packets_t[i];
-		if ( p.state != "flying" ) continue;
-
-		// Hold phase: packet sits on its input cell so the player
-		// can read its destination before it starts moving.
-		if ( p.holdTime > 0 )
-		{
-			p.holdTime -= dt;
-			if ( p.holdTime < 0 ) p.holdTime = 0;
-			continue;
-		}
-
-		p.progress += dt / STEP_TIME;
-		while ( p.progress >= 1.0 && p.state == "flying" )
-		{
-			p.progress -= 1.0;
-			AdvancePacket( p );
-		}
-	}
-}
-
-function PrunePackets()
-{
-	local now = Time();
-	local keep = [];
-	for ( local i = 0; i < Packets_t.len(); i++ )
-	{
-		local p = Packets_t[i];
-		if ( p.state == "flying" ) { keep.push( p ); continue; }
-		if ( now - p.endTime < LINGER_TIME ) keep.push( p );
-	}
-	Packets_t = keep;
-}
-
-// ----- Game loop -----
-function Tick()
-{
-	if ( Phase != "running" ) return;
-
-	local now = Time();
-	local dt = now - LastTickTime;
-	if ( dt < 0.0 ) dt = 0.0;
-	if ( dt > 0.15 ) dt = 0.15;
-	LastTickTime = now;
-
-	UpdatePackets( dt );
-	PrunePackets();
-
-	if ( now >= NextSpawnTime )
-	{
-		TrySpawn();
-		NextSpawnTime = now + SPAWN_INTERVAL;
-	}
-
-	if ( Delivered >= PACKETS_REQUIRED )
-	{
-		Phase = "complete";
-		if ( !bSentEnd ) { bSentEnd = true; self.SendInput( INPUT_SUCCESS ); }
-	}
-}
-
 // ----- Packet position -----
 function GetPacketPos(p)
 {
@@ -450,7 +182,6 @@ function GetPacketPos(p)
 // =========================================================
 function Paint()
 {
-	Tick();
 	UpdateFromServer();
 
 	local view  = GetDesignView();
@@ -662,7 +393,8 @@ function PaintCell( view, r, c, cx, cy, cw, ch, hovered )
 	if ( wt > 16 ) wt = 16;
 	local hw = wt * 0.5;
 
-	local mask = Cells_t[ r * GRID_COLS + c ].mask;
+	local cellIdx = r * GRID_COLS + c;
+	local mask = cellIdx < Cells_t.len() ? Cells_t[cellIdx].mask : 0;
 
 	if ( Has( mask, DIR_UP ) )
 		PaintColorRect( view, ccx - hw, y0,      ccx + hw, ccy + hw, COLOR_WIRE );
@@ -762,10 +494,39 @@ function UpdateFromServer()
 	local packet = self.GetString( 0 );
 	if ( packet == "" ) return;
 	local fields = split( packet, "|" );
-	if ( fields.len() < 1 ) return;
+	if ( fields.len() < 5 ) return;
+	Phase = fields[0];
+	if ( Phase != "standby" ) bSentStart = true;
+	Delivered = fields[1].tointeger();
+	Lost = fields[2].tointeger();
+	Cells_t = [];
+	local masks = split( fields[3], "," );
+	for ( local i = 0; i < masks.len(); i++ )
+		Cells_t.push({ mask = masks[i].tointeger(), canRotate = ( i % GRID_COLS != 0 && i % GRID_COLS != GRID_COLS - 1 ) });
 
-	local newState = fields[0];
-	if ( newState == "complete" && Phase != "complete" ) Phase = "complete";
+	Packets_t = [];
+	if ( fields[4] != "-" )
+	{
+		local records = split( fields[4], ";" );
+		for ( local i = 0; i < records.len(); i++ )
+		{
+			local values = split( records[i], "," );
+			if ( values.len() < 9 ) continue;
+			local state = values[5].tointeger();
+			local linger = values[8].tointeger() / 100.0;
+			Packets_t.push({
+				r = values[0].tointeger(),
+				c = values[1].tointeger(),
+				dir = values[2].tointeger(),
+				progress = values[3].tointeger() / 1000.0,
+				dest = values[4].tointeger(),
+				state = state == 0 ? "flying" : ( state == 1 ? "delivered" : "lost" ),
+				id = values[6].tointeger(),
+				holdTime = values[7].tointeger() / 100.0,
+				endTime = Time() - LINGER_TIME + linger
+			});
+		}
+	}
 }
 
 // =========================================================
@@ -789,7 +550,6 @@ function Control( table )
 		if ( insideView )
 		{
 			bSentStart = true;
-			StartGame();
 			self.SendInput( INPUT_START );
 		}
 	}
@@ -822,11 +582,17 @@ function Control( table )
 	if ( lmbDown && !bPressedLMF )
 	{
 		bPressedLMF = true;
-		Cells_t[ HoverCell ].mask = RotateMaskCW( Cells_t[ HoverCell ].mask );
+		self.SendInput( INPUT_ROTATE_CW + HoverCell );
 	}
 	if ( rmbDown && !bPressedRMF )
 	{
 		bPressedRMF = true;
-		Cells_t[ HoverCell ].mask = RotateMaskCCW( Cells_t[ HoverCell ].mask );
+		self.SendInput( INPUT_ROTATE_CCW + HoverCell );
 	}
+}
+
+function OnUpdate()
+{
+	self.ForceSync();
+	UpdateFromServer();
 }

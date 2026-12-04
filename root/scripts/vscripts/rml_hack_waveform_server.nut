@@ -30,15 +30,22 @@ function BuildListString( values )
 function SendState()
 {
 	local targets = [];
+	local current = [];
 	for ( local i = 0; i < WAVE_COUNT; i++ )
 	{
 		targets.push( TargetFrequency_t[i] );
 		targets.push( TargetAmplitude_t[i] );
+		current.push( WaveFrequency_t[i] );
+		current.push( WaveAmplitude_t[i] );
 	}
 	local lockMask = 0;
 	for ( local i = 0; i < WAVE_COUNT; i++ )
 		if ( Locked_t[i] ) lockMask = lockMask | ( 1 << i );
-	self.SetString( 0, ( bComplete ? "complete" : "active" ) + "|" + BuildListString( targets ) + "|" + lockMask.tostring() );
+	self.SetString( 0, ( bComplete ? "complete" : "active" ) + "|" + BuildListString( targets ) + "|" + BuildListString( current ) + "|" + lockMask.tostring() );
+	local lockedCount = 0;
+	for ( local i = 0; i < WAVE_COUNT; i++ )
+		if ( Locked_t[i] ) lockedCount++;
+	self.SetHackProgress( lockedCount.tofloat() / WAVE_COUNT );
 }
 
 function UpdateTargets()
@@ -96,7 +103,7 @@ function Input( nInput )
 	local remainder = nInput % 10201;
 	local frequency = ( remainder / 101 ).tointeger();
 	local amplitude = remainder % 101;
-	if ( wave < 0 || wave >= WAVE_COUNT )
+	if ( wave < 0 || wave >= WAVE_COUNT || frequency < 0 || frequency > 100 || amplitude < 0 || amplitude > 100 )
 		return;
 	if ( Locked_t[wave] )
 		return;

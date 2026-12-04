@@ -1,6 +1,6 @@
 // =========================================================
 //  COOLANT PRESSURE BALANCING -- CLIENT
-//  Client is authoritative. Infinite attempts.
+//  The server owns the shared puzzle and simulation.
 //  Drift applies only to isolated zones, so connected-zone
 //  equilibrium matches the generator's average calculation.
 // =========================================================
@@ -14,13 +14,10 @@ const PI = 3.14159265;
 
 const DIFFICULTY = 2;
 
-const DRIFT_RATE      = 0.60;
-const TRANSFER_RATE   = 1.80;
-const VALVE_ANIM_RATE = 5.00;
 const STABLE_HOLD_TIME = 1.5;
 
 const INPUT_START   = 1;
-const INPUT_SUCCESS = 2;
+const INPUT_TOGGLE = 2048;
 
 ZONE_COUNT  <- 4;
 SAFE_MIN    <- 45;
@@ -246,172 +243,9 @@ function GetValveTopology()
 	return [ [0,1], [1,2], [2,3], [3,4], [4,5], [5,0] ];
 }
 
-// With drift-on-isolated only, equilibrium is:
-//   isolated zones sit at their base pressure
-//   connected zones sit at the average of bases in their component
-// This is exactly what the physical simulation converges to, so this
-// function's answer matches the real physics.
-function ComputeEquilibrium( bases, openList, topo )
-{
-	local n = bases.len();
-	local rootArr = [];
-	for ( local i = 0; i < n; i++ ) rootArr.push( i );
-
-	for ( local v = 0; v < openList.len(); v++ )
-	{
-		if ( !openList[v] ) continue;
-		local a = topo[v][0];
-		local b = topo[v][1];
-
-		local ra = a;
-		while ( rootArr[ra] != ra ) ra = rootArr[ra];
-		local rb = b;
-		while ( rootArr[rb] != rb ) rb = rootArr[rb];
-		if ( ra != rb ) rootArr[ra] = rb;
-	}
-	for ( local i = 0; i < n; i++ )
-	{
-		local r = i;
-		while ( rootArr[r] != r ) r = rootArr[r];
-		rootArr[i] = r;
-	}
-
-	local sumArr = [], cntArr = [];
-	for ( local i = 0; i < n; i++ ) { sumArr.push( 0.0 ); cntArr.push( 0 ); }
-	for ( local i = 0; i < n; i++ )
-	{
-		local r = rootArr[i];
-		sumArr[r] += bases[i];
-		cntArr[r]++;
-	}
-	local res = [];
-	for ( local i = 0; i < n; i++ )
-		res.push( sumArr[ rootArr[i] ] / cntArr[ rootArr[i] ] );
-	return res;
-}
-
-function AllInSafe( pressures, sMin, sMax )
-{
-	for ( local i = 0; i < pressures.len(); i++ )
-		if ( pressures[i] < sMin || pressures[i] > sMax ) return false;
-	return true;
-}
-
-function CountDiff( a, b )
-{
-	local n = 0;
-	for ( local i = 0; i < a.len(); i++ ) if ( a[i] != b[i] ) n++;
-	return n;
-}
-
-function GeneratePuzzle()
-{
-	local n = ZONE_COUNT;
-	local topo = GetValveTopology();
-	local vCount = topo.len();
-	local total = 1;
-	for ( local i = 0; i < vCount; i++ ) total *= 2;
-
-	local result = null;
-
-	for ( local attempt = 0; attempt < 400; attempt++ )
-	{
-		local bases = [];
-		for ( local i = 0; i < n; i++ )
-			bases.push( RandomFloat( 12.0, 88.0 ) );
-
-		local startOpen = [];
-		for ( local v = 0; v < vCount; v++ )
-			startOpen.push( RandomInt( 0, 1 ) == 0 );
-
-		local startEq = ComputeEquilibrium( bases, startOpen, topo );
-		if ( AllInSafe( startEq, SAFE_MIN, SAFE_MAX ) ) continue;
-
-		local bestDiff = -1;
-		local bestSub = null;
-		for ( local sub = 0; sub < total; sub++ )
-		{
-			local subset = [];
-			for ( local v = 0; v < vCount; v++ )
-				subset.push( ( ( sub >> v ) & 1 ) != 0 );
-
-			local eq = ComputeEquilibrium( bases, subset, topo );
-			if ( !AllInSafe( eq, SAFE_MIN, SAFE_MAX ) ) continue;
-
-			local diff = CountDiff( subset, startOpen );
-			if ( diff >= 2 && diff > bestDiff )
-			{
-				bestDiff = diff;
-				bestSub = subset;
-			}
-		}
-		if ( bestSub == null ) continue;
-
-		result = { baseArr = bases, startOpen = startOpen };
-		break;
-	}
-
-	if ( result == null )
-	{
-		local bases = [];
-		for ( local i = 0; i < n; i++ )
-			bases.push( 30.0 + i * 10.0 );
-		local startOpen = [];
-		for ( local v = 0; v < vCount; v++ )
-			startOpen.push( false );
-		result = { baseArr = bases, startOpen = startOpen };
-	}
-	return result;
-}
-
 // =========================================================
 //  GAME START
 // =========================================================
-function StartGame()
-{
-	local n = ZONE_COUNT;
-	local topo = GetValveTopology();
-
-	local puzzle = GeneratePuzzle();
-	local names = ["A","B","C","D","E","F"];
-
-	// Zones start at the equilibrium of the start-valve state.
-	local startEq = ComputeEquilibrium( puzzle.baseArr, puzzle.startOpen, topo );
-
-	Zones_t = [];
-	for ( local i = 0; i < n; i++ )
-	{
-		Zones_t.push({
-			name = names[i],
-			basePressure = puzzle.baseArr[i],
-			pressure = startEq[i],
-			safeMin = SAFE_MIN,
-			safeMax = SAFE_MAX,
-			panelX = 0, panelY = 0, panelW = 0, panelH = 0
-		});
-	}
-
-	Valves_t = [];
-	for ( local v = 0; v < topo.len(); v++ )
-	{
-		local isOpen = puzzle.startOpen[v];
-		Valves_t.push({
-			a = topo[v][0],
-			b = topo[v][1],
-			openness = isOpen ? 1.0 : 0.0,
-			target   = isOpen ? 1.0 : 0.0,
-			x = 0, y = 0
-		});
-	}
-
-	BuildLayout();
-
-	StableTimer = 0.0;
-	LastTickTime = Time();
-	GlobalTime = Time();
-	Phase = "running";
-}
-
 function GetZoneStatus( z )
 {
 	if ( z.pressure >= z.safeMin && z.pressure <= z.safeMax ) return "safe";
@@ -441,68 +275,6 @@ function GetZoneStatusColor( st )
 // =========================================================
 //  SIMULATION
 // =========================================================
-function UpdateSimulation( dt )
-{
-	local n = Zones_t.len();
-
-	// Advance valve animation; record which zones have an active valve.
-	local connected = [];
-	for ( local i = 0; i < n; i++ ) connected.push( 0 );
-
-	for ( local v = 0; v < Valves_t.len(); v++ )
-	{
-		local val = Valves_t[v];
-		local d = val.target - val.openness;
-		local step = VALVE_ANIM_RATE * dt;
-		if ( fabs( d ) <= step ) val.openness = val.target;
-		else if ( d > 0 )        val.openness += step;
-		else                     val.openness -= step;
-
-		if ( val.openness > 0.01 )
-		{
-			connected[val.a]++;
-			connected[val.b]++;
-		}
-	}
-
-	// Only ISOLATED zones drift toward their base pressure.
-	for ( local i = 0; i < n; i++ )
-	{
-		if ( connected[i] > 0 ) continue;
-		local z = Zones_t[i];
-		z.pressure += ( z.basePressure - z.pressure ) * DRIFT_RATE * dt;
-	}
-
-	// Transfer through open valves.
-	for ( local v = 0; v < Valves_t.len(); v++ )
-	{
-		local val = Valves_t[v];
-		if ( val.openness <= 0.01 ) continue;
-
-		local a = Zones_t[val.a];
-		local b = Zones_t[val.b];
-		local flow = ( a.pressure - b.pressure ) * TRANSFER_RATE * val.openness * dt;
-		a.pressure -= flow;
-		b.pressure += flow;
-	}
-
-	for ( local i = 0; i < n; i++ )
-		Zones_t[i].pressure = ClampF( Zones_t[i].pressure, 0.0, 100.0 );
-
-	local allSafe = true;
-	for ( local i = 0; i < n; i++ )
-		if ( GetZoneStatus( Zones_t[i] ) != "safe" ) { allSafe = false; break; }
-
-	if ( allSafe ) StableTimer += dt;
-	else           StableTimer = 0.0;
-
-	if ( StableTimer >= STABLE_HOLD_TIME && Phase == "running" )
-	{
-		Phase = "complete";
-		if ( !bSentEnd ) { bSentEnd = true; self.SendInput( INPUT_SUCCESS ); }
-	}
-}
-
 // =========================================================
 //  PAINT
 // =========================================================
@@ -514,20 +286,6 @@ function Paint()
 	if ( dt > 0.15 ) dt = 0.15;
 	LastTickTime = now;
 	GlobalTime = now;
-
-	if ( Phase == "running" ) UpdateSimulation( dt );
-	else
-	{
-		for ( local v = 0; v < Valves_t.len(); v++ )
-		{
-			local val = Valves_t[v];
-			local d = val.target - val.openness;
-			local step = VALVE_ANIM_RATE * dt;
-			if ( fabs( d ) <= step ) val.openness = val.target;
-			else if ( d > 0 )        val.openness += step;
-			else                     val.openness -= step;
-		}
-	}
 
 	UpdateFromServer();
 
@@ -883,10 +641,43 @@ function UpdateFromServer()
 	local packet = self.GetString( 0 );
 	if ( packet == "" ) return;
 	local fields = split( packet, "|" );
-	if ( fields.len() < 1 ) return;
+	if ( fields.len() < 4 ) return;
+	Phase = fields[0];
+	if ( Phase != "standby" ) bSentStart = true;
+	StableTimer = fields[1].tointeger() / 10.0;
+	if ( fields[2] == "-" || fields[3] == "-" ) return;
 
-	local newState = fields[0];
-	if ( newState == "complete" && Phase != "complete" ) Phase = "complete";
+	local pressures = split( fields[2], "," );
+	local valveStates = split( fields[3], ";" );
+	local names = ["A","B","C","D","E","F"];
+	local topo = GetValveTopology();
+	if ( Zones_t.len() != pressures.len() )
+	{
+		Zones_t = [];
+		for ( local i = 0; i < pressures.len(); i++ )
+			Zones_t.push({
+				name = names[i], basePressure = 50.0, pressure = 50.0,
+				safeMin = SAFE_MIN, safeMax = SAFE_MAX,
+				panelX = 0, panelY = 0, panelW = 0, panelH = 0
+			});
+		Valves_t = [];
+		for ( local v = 0; v < topo.len(); v++ )
+			Valves_t.push({
+				a = topo[v][0], b = topo[v][1], openness = 0.0,
+				target = 0.0, x = 0, y = 0
+			});
+		BuildLayout();
+	}
+	if ( pressures.len() != Zones_t.len() || valveStates.len() != Valves_t.len() ) return;
+	for ( local i = 0; i < pressures.len(); i++ )
+		Zones_t[i].pressure = pressures[i].tointeger() / 10.0;
+	for ( local v = 0; v < valveStates.len(); v++ )
+	{
+		local values = split( valveStates[v], ":" );
+		if ( values.len() != 2 ) continue;
+		Valves_t[v].openness = values[0].tointeger() / 100.0;
+		Valves_t[v].target = values[1].tointeger() / 100.0;
+	}
 }
 
 function Control( table )
@@ -907,7 +698,6 @@ function Control( table )
 		if ( insideView )
 		{
 			bSentStart = true;
-			StartGame();
 			self.SendInput( INPUT_START );
 		}
 	}
@@ -932,8 +722,11 @@ function Control( table )
 
 	if ( Phase != "running" ) return;
 	if ( HoverValve < 0 ) return;
+	self.SendInput( INPUT_TOGGLE + HoverValve );
+}
 
-	local val = Valves_t[ HoverValve ];
-	if ( val.target > 0.5 ) val.target = 0.0;
-	else                    val.target = 1.0;
+function OnUpdate()
+{
+	self.ForceSync();
+	UpdateFromServer();
 }

@@ -42,7 +42,6 @@ Locked_t <- [ false, false, false, false ];
 SelectedWave <- 0;
 bDragging <- false;
 bPressedLMBLastFrame <- false;
-LastServerState <- "";
 ServerState <- "active";
 
 function Paint()
@@ -312,27 +311,25 @@ function UpdateFromServer()
 {
 	local packet = self.GetString( 0 );
 	local fields = split( packet, "|" );
-	if ( fields.len() < 2 )
+	if ( fields.len() < 4 )
 		return;
 
 	ServerState = fields[0];
-	local targets = fields[1];
-	if ( targets != LastServerState && targets.len() )
+	local targets = split( fields[1], "," );
+	local current = split( fields[2], "," );
+	if ( targets.len() >= WAVE_COUNT * 2 && current.len() >= WAVE_COUNT * 2 )
 	{
-		local values = split( targets, "," );
-		if ( values.len() >= WAVE_COUNT * 2 )
+		for ( local i = 0; i < WAVE_COUNT; i++ )
 		{
-			for ( local i = 0; i < WAVE_COUNT; i++ )
-			{
-				TargetFrequency_t[i] = values[i * 2].tofloat();
-				TargetAmplitude_t[i] = values[i * 2 + 1].tofloat();
-			}
+			TargetFrequency_t[i] = targets[i * 2].tofloat();
+			TargetAmplitude_t[i] = targets[i * 2 + 1].tofloat();
+			WaveFrequency_t[i] = current[i * 2].tofloat();
+			WaveAmplitude_t[i] = current[i * 2 + 1].tofloat();
 		}
-		LastServerState = targets;
 	}
-	if ( fields.len() >= 3 )
+	if ( fields.len() >= 4 )
 	{
-		local lockMask = fields[2].tointeger();
+		local lockMask = fields[3].tointeger();
 		for ( local i = 0; i < WAVE_COUNT; i++ )
 			Locked_t[i] = ( lockMask & ( 1 << i ) ) != 0;
 	}
@@ -386,6 +383,7 @@ function Control( table )
 					break;
 				}
 			}
+
 		}
 	}
 
@@ -406,4 +404,10 @@ function Control( table )
 			WaveAmplitude_t[SelectedWave] = value;
 		self.SendInput( SelectedWave * 10201 + ( WaveFrequency_t[SelectedWave] * 100.0 ).tointeger() * 101 + ( WaveAmplitude_t[SelectedWave] * 100.0 ).tointeger() );
 	}
+}
+
+function OnUpdate()
+{
+	self.ForceSync();
+	UpdateFromServer();
 }

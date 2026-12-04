@@ -14,7 +14,28 @@ const DESIGN_W = 1600.0;
 const DESIGN_H = 900.0;
 
 const INPUT_START   = 1;
-const INPUT_SUCCESS = 2;
+const INPUT_SELECT = 10000;
+const INPUT_ALLOW = 20000;
+const INPUT_TERMINATE = 30000;
+
+SigGreen_t  <- [ "VERIFIED", "SIGNED", "TRUSTED" ];
+SigRed_t    <- [ "UNSIGNED", "INVALID", "REVOKED", "EXPIRED" ];
+OrigGreen_t <- [ "LOCAL", "INTERNAL", "TRUSTED" ];
+OrigRed_t   <- [ "EXTERNAL", "UNKNOWN", "SUSPECT" ];
+PrivGreen_t <- [ "USER", "SVC", "ADMIN" ];
+PrivRed_t   <- [ "ROOT", "KERNEL", "SYS_ADMIN" ];
+MemGreen_t  <- [ "NOMINAL", "LOW", "STABLE" ];
+MemRed_t    <- [ "ELEVATED", "ANOMALOUS", "CORRUPTED" ];
+Name_t <- [
+	"AUTH_SERVICE", "DB_INDEX", "NET_STACK", "FILE_CACHE",
+	"SENSOR_POLL", "MEM_MGR", "LOG_WRITER", "TASK_SCHED",
+	"POWER_MON", "SYS_PATCH", "TLS_HANDSHAKE", "SEG_HANDLER",
+	"CRYPTO_KEYMGR", "DNS_RESOLVER", "GPU_QUEUE"
+];
+Dest_t <- [
+	"SECTOR_DB", "AUTH_CORE", "MEMORY_BANK", "DATA_VAULT",
+	"NET_IFACE", "GPU_QUEUE", "LOG_ARCHIVE", "CRYPTO_STORE"
+];
 
 // ----- Difficulty: 0 = EASY, 1 = NORMAL, 2 = HARD -----
 const DIFFICULTY = 2;
@@ -76,13 +97,11 @@ COLOR_BTN_TERM_BG_HOV  <- [ 120,  40,  40, 255 ];
 // ----- State -----
 Phase          <- "standby";
 Procs_t        <- [];
-SpawnQueue_t   <- [];
-NextSpawnIdx   <- 0;
-NextSpawnTime  <- 0.0;
 Contained      <- 0;
 FalsePositives <- 0;
-TotalTarget    <- 0;
+TotalTarget    <- TARGET_CONTAINED;
 SelectedProc   <- null;
+SelectedID     <- -1;
 HoverProc      <- null;
 HoverButton    <- -1;
 bSentStart     <- false;
@@ -103,11 +122,6 @@ const ARENA_Y0 = 165.0;
 const ARENA_Y1 = 625.0;
 const PROC_W   = 260.0;
 const PROC_H   = 84.0;
-
-PROC_SPAWN_X   <- ARENA_X0 + 14.0;
-// Despawn well before the card's right edge crosses the arena border,
-// even accounting for one tick of overshoot (PROC_SPEED * dt).
-PROC_DESPAWN_X <- ARENA_X1 - PROC_W - 40.0;
 
 const DETAIL_X0 = 80.0;
 const DETAIL_Y0 = 640.0;
@@ -161,8 +175,6 @@ function PaintSmallCenteredText( v, cx, cy, c, s )
 }
 function SmallTextWideDesign( v, s ) { return self.GetTextWide(FONT_SMALL,s) * DESIGN_W / v[2]; }
 
-function PickRandom(arr) { return arr[ RandomInt(0, arr.len()-1) ]; }
-
 function GetLaneCenterY( lane )
 {
 	local laneH = (ARENA_Y1 - ARENA_Y0) / LANE_COUNT;
@@ -210,122 +222,6 @@ function PaintAttrRow( v, lx, ly, label, value, flagged )
 	return dotX + 16.0;
 }
 
-// =========================================================
-//  PROCESS GENERATION
-// =========================================================
-SigGreen_t  <- [ "VERIFIED", "SIGNED", "TRUSTED" ];
-SigRed_t    <- [ "UNSIGNED", "INVALID", "REVOKED", "EXPIRED" ];
-OrigGreen_t <- [ "LOCAL", "INTERNAL", "TRUSTED" ];
-OrigRed_t   <- [ "EXTERNAL", "UNKNOWN", "SUSPECT" ];
-PrivGreen_t <- [ "USER", "SVC", "ADMIN" ];
-PrivRed_t   <- [ "ROOT", "KERNEL", "SYS_ADMIN" ];
-MemGreen_t  <- [ "NOMINAL", "LOW", "STABLE" ];
-MemRed_t    <- [ "ELEVATED", "ANOMALOUS", "CORRUPTED" ];
-
-Name_t <- [
-	"AUTH_SERVICE", "DB_INDEX", "NET_STACK", "FILE_CACHE",
-	"SENSOR_POLL", "MEM_MGR", "LOG_WRITER", "TASK_SCHED",
-	"POWER_MON", "SYS_PATCH", "TLS_HANDSHAKE", "SEG_HANDLER",
-	"CRYPTO_KEYMGR", "DNS_RESOLVER", "GPU_QUEUE"
-];
-Dest_t <- [
-	"SECTOR_DB", "AUTH_CORE", "MEMORY_BANK", "DATA_VAULT",
-	"NET_IFACE", "GPU_QUEUE", "LOG_ARCHIVE", "CRYPTO_STORE"
-];
-
-function GenerateProcess( malicious )
-{
-	local flags = [ false, false, false, false ];
-
-	if ( malicious )
-	{
-		if ( DIFFICULTY == 0 )
-		{
-			flags[0] = true;
-			flags[1] = true;
-		}
-		else
-		{
-			local first = RandomInt(0, 1);
-			flags[first] = true;
-			local extra = RandomInt(1, 2);
-			local pool = [];
-			for ( local i = 0; i < 4; i++ )
-				if ( !flags[i] ) pool.push( i );
-			for ( local k = 0; k < extra && pool.len() > 0; k++ )
-			{
-				local pick = RandomInt(0, pool.len()-1);
-				flags[ pool[pick] ] = true;
-				pool.remove( pick );
-			}
-		}
-	}
-	else
-	{
-		local redCount = 0;
-		if ( DIFFICULTY == 2 )      redCount = RandomInt(0, 1);
-		else if ( DIFFICULTY == 1 ) redCount = ( RandomInt(0, 3) == 0 ) ? 1 : 0;
-		if ( redCount == 1 ) flags[ RandomInt(0,3) ] = true;
-	}
-
-	return {
-		pid         = RandomInt(1000, 9999),
-		name        = PickRandom(Name_t),
-		destination = PickRandom(Dest_t),
-		sig         = flags[0] ? PickRandom(SigRed_t)   : PickRandom(SigGreen_t),
-		orig        = flags[1] ? PickRandom(OrigRed_t)  : PickRandom(OrigGreen_t),
-		priv        = flags[2] ? PickRandom(PrivRed_t)  : PickRandom(PrivGreen_t),
-		mem         = flags[3] ? PickRandom(MemRed_t)   : PickRandom(MemGreen_t),
-		sigFlag     = flags[0],
-		origFlag    = flags[1],
-		privFlag    = flags[2],
-		memFlag     = flags[3],
-		isMalicious = malicious,
-		lane        = 0,
-		x           = PROC_SPAWN_X,
-		state       = "alive"
-	};
-}
-
-// =========================================================
-//  WAVE
-// =========================================================
-function PopulateSpawnQueue()
-{
-	SpawnQueue_t = [];
-
-	for ( local i = 0; i < WAVE_TOTAL; i++ )
-	{
-		local mal = ( i < WAVE_MALICIOUS );
-		SpawnQueue_t.push( GenerateProcess( mal ) );
-	}
-
-	for ( local i = SpawnQueue_t.len() - 1; i > 0; i-- )
-	{
-		local j = RandomInt(0, i);
-		local tmp = SpawnQueue_t[i];
-		SpawnQueue_t[i] = SpawnQueue_t[j];
-		SpawnQueue_t[j] = tmp;
-	}
-
-	NextSpawnIdx = 0;
-	NextSpawnTime = Time() + 0.8;
-}
-
-function StartRun()
-{
-	Procs_t = [];
-	Contained = 0;
-	FalsePositives = 0;
-	TotalTarget = TARGET_CONTAINED;
-	SelectedProc = null;
-	HoverProc = null;
-	Message = "";
-	MessageExpire = 0.0;
-	PopulateSpawnQueue();
-}
-
-// =========================================================
 //  GAME LOGIC
 // =========================================================
 function ShowMessage( text, color, duration )
@@ -333,86 +229,6 @@ function ShowMessage( text, color, duration )
 	Message = text;
 	MessageColor = color;
 	MessageExpire = Time() + duration;
-}
-
-function FindFreeLane()
-{
-	local free = [];
-	for ( local L = 0; L < LANE_COUNT; L++ )
-	{
-		local clear = true;
-		for ( local i = 0; i < Procs_t.len(); i++ )
-		{
-			local p = Procs_t[i];
-			if ( p.state != "alive" ) continue;
-			if ( p.lane != L ) continue;
-			if ( p.x < PROC_SPAWN_X + PROC_W + 50.0 ) { clear = false; break; }
-		}
-		if ( clear ) free.push( L );
-	}
-	return free;
-}
-
-function UpdateProcesses( dt )
-{
-	local now = Time();
-	if ( NextSpawnIdx < SpawnQueue_t.len() && now >= NextSpawnTime )
-	{
-		local free = FindFreeLane();
-		if ( free.len() > 0 )
-		{
-			local proc = SpawnQueue_t[ NextSpawnIdx ];
-			proc.lane = free[ RandomInt(0, free.len()-1) ];
-			proc.x = PROC_SPAWN_X;
-			proc.state = "alive";
-			Procs_t.push( proc );
-			NextSpawnIdx++;
-			NextSpawnTime = now + SPAWN_INTERVAL;
-		}
-	}
-
-	for ( local i = 0; i < Procs_t.len(); i++ )
-	{
-		local proc = Procs_t[i];
-		if ( proc.state != "alive" ) continue;
-		if ( proc == SelectedProc ) continue;
-
-		proc.x += PROC_SPEED * dt;
-
-		if ( proc.x >= PROC_DESPAWN_X )
-		{
-			// Clamp so the final rendered frame stays inside the arena.
-			proc.x = PROC_DESPAWN_X;
-			proc.state = "escaped";
-			if ( proc.isMalicious )
-				ShowMessage( "THREAT ESCAPED", COLOR_WARN_RED, 1.0 );
-		}
-	}
-
-	local keep = [];
-	for ( local i = 0; i < Procs_t.len(); i++ )
-	{
-		if ( Procs_t[i].state == "alive" ) keep.push( Procs_t[i] );
-		else if ( Procs_t[i] == SelectedProc ) SelectedProc = null;
-	}
-	Procs_t = keep;
-}
-
-function Tick( dt )
-{
-	if ( Phase != "running" ) return;
-
-	UpdateProcesses( dt );
-
-	if ( Contained >= TotalTarget )
-	{
-		Phase = "complete";
-		if ( !bSentEnd ) { bSentEnd = true; self.SendInput( INPUT_SUCCESS ); }
-		return;
-	}
-
-	if ( NextSpawnIdx >= SpawnQueue_t.len() && Procs_t.len() == 0 )
-		PopulateSpawnQueue();
 }
 
 // =========================================================
@@ -427,7 +243,6 @@ function Paint()
 	LastTickTime = now;
 	GlobalTime = now;
 
-	Tick( dt );
 	UpdateFromServer();
 
 	if ( bDebugLog && now - DebugLastLog > 1.0 )
@@ -707,9 +522,53 @@ function UpdateFromServer()
 	local packet = self.GetString( 0 );
 	if ( packet == "" ) return;
 	local fields = split( packet, "|" );
-	if ( fields.len() < 1 ) return;
-	local newState = fields[0];
-	if ( newState == "complete" && Phase != "complete" ) Phase = "complete";
+	if ( fields.len() < 5 ) return;
+	Phase = fields[0];
+	if ( Phase != "standby" ) bSentStart = true;
+	Contained = fields[1].tointeger();
+	FalsePositives = fields[2].tointeger();
+	TotalTarget = TARGET_CONTAINED;
+	SelectedID = fields[3].tointeger();
+	Procs_t = [];
+	if ( fields[4] != "-" )
+	{
+		local records = split( fields[4], ";" );
+		for ( local i = 0; i < records.len(); i++ )
+		{
+			local values = split( records[i], "," );
+			if ( values.len() < 8 ) continue;
+			local flags = values[6].tointeger();
+			local attributes = values[7].tointeger();
+			local sigIndex = ( attributes / 64 ).tointeger();
+			local origIndex = ( attributes / 16 ).tointeger() % 4;
+			local privIndex = ( attributes / 4 ).tointeger() % 4;
+			local memIndex = attributes % 4;
+			Procs_t.push({
+				id = values[0].tointeger(),
+				pid = values[1].tointeger(),
+				name = Name_t[values[2].tointeger()],
+				destination = Dest_t[values[3].tointeger()],
+				sig = ( flags & 1 ) != 0 ? SigRed_t[sigIndex] : SigGreen_t[sigIndex],
+				orig = ( flags & 2 ) != 0 ? OrigRed_t[origIndex] : OrigGreen_t[origIndex],
+				priv = ( flags & 4 ) != 0 ? PrivRed_t[privIndex] : PrivGreen_t[privIndex],
+				mem = ( flags & 8 ) != 0 ? MemRed_t[memIndex] : MemGreen_t[memIndex],
+				lane = values[4].tointeger(),
+				x = values[5].tofloat() / 10.0,
+				sigFlag = ( flags & 1 ) != 0,
+				origFlag = ( flags & 2 ) != 0,
+				privFlag = ( flags & 4 ) != 0,
+				memFlag = ( flags & 8 ) != 0,
+				isMalicious = ( ( ( flags & 1 ) != 0 ? 1 : 0 ) +
+					( ( flags & 2 ) != 0 ? 1 : 0 ) +
+					( ( flags & 4 ) != 0 ? 1 : 0 ) +
+					( ( flags & 8 ) != 0 ? 1 : 0 ) >= 2 ),
+				state = "alive"
+			});
+		}
+	}
+	SelectedProc = null;
+	for ( local i = 0; i < Procs_t.len(); i++ )
+		if ( Procs_t[i].id == SelectedID ) { SelectedProc = Procs_t[i]; break; }
 }
 
 // =========================================================
@@ -732,26 +591,15 @@ function TerminateProc()
 {
 	if ( SelectedProc == null ) return;
 	local proc = SelectedProc;
-
-	if ( proc.isMalicious )
-	{
-		Contained++;
-		ShowMessage( "THREAT CONTAINED", COLOR_WARN_GREEN, 1.0 );
-	}
-	else
-	{
-		FalsePositives++;
-		ShowMessage( "CRITICAL PROCESS TERMINATED", COLOR_WARN_RED, 1.2 );
-	}
-
-	proc.state = "terminated";
-	SelectedProc = null;
+	if ( proc.isMalicious ) ShowMessage( "THREAT CONTAINED", COLOR_WARN_GREEN, 1.0 );
+	else ShowMessage( "CRITICAL PROCESS TERMINATED", COLOR_WARN_RED, 1.2 );
+	self.SendInput( INPUT_TERMINATE + proc.id );
 }
 
 function AllowProc()
 {
 	if ( SelectedProc == null ) return;
-	SelectedProc = null;
+	self.SendInput( INPUT_ALLOW + SelectedProc.id );
 }
 
 function Control( table )
@@ -772,9 +620,6 @@ function Control( table )
 		if ( inside )
 		{
 			bSentStart = true;
-			Phase = "running";
-			StartRun();
-			LastTickTime = Time();
 			self.SendInput( INPUT_START );
 		}
 	}
@@ -810,8 +655,7 @@ function Control( table )
 
 	if ( HoverProc != null )
 	{
-		if ( HoverProc == SelectedProc ) SelectedProc = null;
-		else SelectedProc = HoverProc;
+		self.SendInput( INPUT_SELECT + HoverProc.id );
 		return;
 	}
 
@@ -824,3 +668,9 @@ function Control( table )
 LastTickTime <- Time();
 GlobalTime <- LastTickTime;
 DebugLastLog <- 0.0;
+
+function OnUpdate()
+{
+	self.ForceSync();
+	UpdateFromServer();
+}

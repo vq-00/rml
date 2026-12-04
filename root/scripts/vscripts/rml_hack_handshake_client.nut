@@ -1,6 +1,6 @@
 // =========================================================
 //  SECURITY HANDSHAKE -- CLIENT
-//  Client is authoritative for the game loop.
+//  The server owns the shared game state.
 //  No attempts limit, no overall timer.
 // =========================================================
 FONT_DEFAULTLARGE <- self.LookupFont("DefaultLarge");
@@ -29,8 +29,6 @@ const SYMBOL_COUNT = 8;
 
 // Input codes sent to the server.
 const INPUT_START   = 1;
-const INPUT_SUCCESS = 2;
-const INPUT_FAILURE = 3;
 
 // ----- Palette -----
 COLOR_BG_SHADOW     <- [   0,   0,   0, 155 ];
@@ -264,58 +262,9 @@ function GetBtnRect( i )
 	return [ bx, by, bx + BTN_W, by + BTN_H ];
 }
 
-// ----- Local game logic -----
-function GenerateSequence()
-{
-	Sequence_t = [];
-	for ( local i = 0; i < SEQ_LENGTH; i++ )
-		Sequence_t.push( RandomInt( 0, SYMBOL_COUNT - 1 ) );
-}
-
-function StartRound()
-{
-	GenerateSequence();
-	Entered_t = [];
-	PhaseStartTime = Time();
-	Phase = "transmit";
-}
-
-function Tick()
-{
-	local now = Time();
-
-	if ( Phase == "complete" || Phase == "failed" || Phase == "standby" )
-		return;
-
-	if ( Phase == "transmit" )
-	{
-		if ( now - PhaseStartTime >= TRANSMIT_TIME )
-		{
-			Phase = "recall";
-			PhaseStartTime = now;
-		}
-	}
-	else if ( Phase == "verify_ok" )
-	{
-		if ( now - PhaseStartTime >= VERIFY_TIME )
-		{
-			Phase = "complete";
-			if ( !bSentEnd ) { bSentEnd = true; self.SendInput( INPUT_SUCCESS ); }
-		}
-	}
-	else if ( Phase == "verify_bad" )
-	{
-		if ( now - PhaseStartTime >= VERIFY_TIME )
-		{
-			StartRound();
-		}
-	}
-}
-
 // ----- Paint -----
 function Paint()
 {
-	Tick();
 	UpdateFromServer();
 
 	local view  = GetDesignView();
@@ -553,19 +502,29 @@ function PaintKeypad( view, pulse )
 	}
 }
 
-// ----- Server sync (only cares about complete/failed) -----
+// ----- Server sync -----
 function UpdateFromServer()
 {
 	local packet = self.GetString( 0 );
 	if ( packet == "" ) return;
 	local fields = split( packet, "|" );
-	if ( fields.len() < 1 ) return;
-
-	local newState = fields[0];
-	if ( newState == "complete" && Phase != "complete" )
-		Phase = "complete";
-	else if ( newState == "failed" && Phase != "failed" && Phase != "complete" )
-		Phase = "failed";
+	if ( fields.len() < 3 ) return;
+	Phase = fields[0];
+	Sequence_t = [];
+	Entered_t = [];
+	if ( fields[1] != "-" )
+	{
+		local sequence = split( fields[1], "," );
+		for ( local i = 0; i < sequence.len(); i++ )
+			Sequence_t.push( sequence[i].tointeger() );
+	}
+	if ( fields[2] != "-" )
+	{
+		local entered = split( fields[2], "," );
+		for ( local i = 0; i < entered.len(); i++ )
+			Entered_t.push( entered[i].tointeger() );
+	}
+	if ( Phase != "recall" ) HoverBtn = -1;
 }
 
 // ----- Interaction -----
@@ -588,7 +547,6 @@ function Control( table )
 		if ( insideView )
 		{
 			bSentStart = true;
-			StartRound();
 			self.SendInput( INPUT_START );
 		}
 	}
@@ -617,26 +575,12 @@ function Control( table )
 	if ( bPressedLastFrame ) return;
 	bPressedLastFrame = true;
 
-	if ( Phase != "recall" ) return;
-	if ( HoverBtn < 0 ) return;
-	if ( Entered_t.len() >= SEQ_LENGTH ) return;
+	if ( Phase != "recall" || HoverBtn < 0 ) return;
+	self.SendInput( 256 + HoverBtn );
+}
 
-	Entered_t.push( HoverBtn );
-
-	if ( Entered_t.len() == SEQ_LENGTH )
-	{
-		local ok = true;
-		for ( local i = 0; i < SEQ_LENGTH; i++ )
-			if ( Entered_t[i] != Sequence_t[i] ) { ok = false; break; }
-
-		PhaseStartTime = Time();
-		if ( ok )
-		{
-			Phase = "verify_ok";
-		}
-		else
-		{
-			Phase = "verify_bad";
-		}
-	}
+function OnUpdate()
+{
+	self.ForceSync();
+	UpdateFromServer();
 }
