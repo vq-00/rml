@@ -75,7 +75,10 @@ function UpdateTargets()
 	for ( local i = 0; i < WAVE_COUNT; i++ )
 		if ( !Locked_t[i] ) allLocked = false;
 	if ( allLocked )
+	{
+		EntFireByHandle( hCompArea, "FireUser2", "", 0.0, null, null );
 		bComplete = true;
+	}
 	SendState();
 }
 

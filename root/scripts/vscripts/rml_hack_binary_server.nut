@@ -187,7 +187,7 @@ function Input( nInput )
 	if ( fPercentage >= 0.99 )
 	{
 		bComplete <- true;
-		//self.HackCompleted();	// todo artificially count it as completed in the objective to keep the end screen
+		EntFireByHandle( hCompArea, "FireUser2", "", 0.0, null, null );
 	}
 	
 	SetState();

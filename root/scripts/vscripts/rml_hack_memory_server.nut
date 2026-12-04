@@ -129,6 +129,7 @@ function Input( nInput )
 	{
 		Phase = "complete";
 		NetProps.SetPropFloat( self, "m_flHackProgress", 1.0 );
+		EntFireByHandle( hCompArea, "FireUser2", "", 0.0, null, null );
 	}
 	else
 	{

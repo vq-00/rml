@@ -675,6 +675,7 @@ function MapPostSpawn()
 		hCustomHack.__KeyValueFromString( "client_vscript", "rml_hack_" + strRandomHack + "_client.nut" );
 		hCustomHack.Spawn();
 		hCustomHack.Activate();
+		hCustomHack.GetScriptScope().hCompArea <- hCompArea;
 		
 		NetProps.SetPropEntity( hCompArea, "m_hCustomHack", hCustomHack );
 	}
