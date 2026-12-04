@@ -8,29 +8,18 @@ FONT_DEFAULTLARGE <- self.LookupFont("DefaultLarge");
 FONT_SMALL        <- self.LookupFont("DefaultSmall");
 
 bDebugLog <- false;
+bStarted <- false;
+bComplete <- false;
 
 const DESIGN_W = 1600.0;
 const DESIGN_H = 900.0;
 
-const INPUT_START   = 1;
-const INPUT_SUCCESS = 2;
+const INPUT_RESET   = 1024;
+const INPUT_APPLYOP = 2048;
+const INPUT_TOGGLEBIT = 4096;
 
-// ----- Difficulty: 0 = EASY, 1 = NORMAL, 2 = HARD -----
-const DIFFICULTY = 2;
-
-BIT_COUNT    <- 8;
-SOLUTION_LEN <- 3;
-
-if ( DIFFICULTY == 0 )      { BIT_COUNT = 5;  SOLUTION_LEN = 2; }
-else if ( DIFFICULTY == 2 ) { BIT_COUNT = 16; SOLUTION_LEN = 5; }
-
-// Operation codes -- values must match the display order in OP_NAMES
-const OP_SHIFT_L = 0;
-const OP_SHIFT_R = 1;
-const OP_INVERT  = 2;
-const OP_ROT_L   = 3;
-const OP_ROT_R   = 4;
-const OP_REVERSE = 5;
+const BIT_COUNT = 16;
+const SOLUTION_LEN = 5;
 
 OP_NAMES <- [ "SHIFT L", "SHIFT R", "INVERT", "ROTATE L", "ROTATE R", "REVERSE" ];
 
@@ -79,7 +68,6 @@ Phase          <- "standby";
 Target_t       <- [];
 Start_t        <- [];
 Current_t      <- [];
-History_t      <- [];   // array of { op, idx }
 
 HoverOp        <- -1;
 HoverBit       <- -1;
@@ -156,130 +144,6 @@ function PointInRect( px, py, x0, y0, x1, y1 )
 	return px >= x0 && px <= x1 && py >= y0 && py <= y1;
 }
 
-// =========================================================
-//  SEQUENCE OPERATIONS
-// =========================================================
-function OpShiftL( seq )
-{
-	local n = seq.len();
-	local out = [];
-	for ( local i = 1; i < n; i++ ) out.push( seq[i] );
-	out.push( 0 );
-	return out;
-}
-function OpShiftR( seq )
-{
-	local n = seq.len();
-	local out = [ 0 ];
-	for ( local i = 0; i < n-1; i++ ) out.push( seq[i] );
-	return out;
-}
-function OpRotL( seq )
-{
-	local n = seq.len();
-	local out = [];
-	for ( local i = 1; i < n; i++ ) out.push( seq[i] );
-	out.push( seq[0] );
-	return out;
-}
-function OpRotR( seq )
-{
-	local n = seq.len();
-	local out = [ seq[n-1] ];
-	for ( local i = 0; i < n-1; i++ ) out.push( seq[i] );
-	return out;
-}
-function OpInvert( seq )
-{
-	local out = [];
-	for ( local i = 0; i < seq.len(); i++ ) out.push( 1 - seq[i] );
-	return out;
-}
-function OpReverse( seq )
-{
-	local n = seq.len();
-	local out = [];
-	for ( local i = 0; i < n; i++ ) out.push( seq[n-1-i] );
-	return out;
-}
-
-function ApplyOp( seq, op )
-{
-	if ( op == OP_SHIFT_L ) return OpShiftL( seq );
-	if ( op == OP_SHIFT_R ) return OpShiftR( seq );
-	if ( op == OP_INVERT )  return OpInvert( seq );
-	if ( op == OP_ROT_L )   return OpRotL( seq );
-	if ( op == OP_ROT_R )   return OpRotR( seq );
-	if ( op == OP_REVERSE ) return OpReverse( seq );
-	return seq;
-}
-
-function ToggleBit( seq, idx )
-{
-	local out = [];
-	for ( local i = 0; i < seq.len(); i++ ) out.push( seq[i] );
-	out[idx] = 1 - out[idx];
-	return out;
-}
-
-function SequencesEqual( a, b )
-{
-	if ( a.len() != b.len() ) return false;
-	for ( local i = 0; i < a.len(); i++ )
-		if ( a[i] != b[i] ) return false;
-	return true;
-}
-
-// =========================================================
-//  PUZZLE GENERATION
-// =========================================================
-function GeneratePuzzle()
-{
-	local tries = 0;
-	while ( tries < 80 )
-	{
-		tries++;
-
-		// 1. Random target.
-		local target = [];
-		for ( local i = 0; i < BIT_COUNT; i++ ) target.push( RandomInt( 0, 1 ) );
-
-		// 2. Random solution built from bijective ops only.
-		local bijective = [ OP_ROT_L, OP_ROT_R, OP_INVERT, OP_REVERSE ];
-		local solution = [];
-		for ( local i = 0; i < SOLUTION_LEN; i++ )
-			solution.push( bijective[ RandomInt( 0, bijective.len()-1 ) ] );
-
-		// 3. Work backwards from target applying inverses.
-		local start = [];
-		for ( local i = 0; i < BIT_COUNT; i++ ) start.push( target[i] );
-
-		for ( local i = solution.len() - 1; i >= 0; i-- )
-		{
-			local op = solution[i];
-			if ( op == OP_ROT_L )      start = ApplyOp( start, OP_ROT_R );
-			else if ( op == OP_ROT_R ) start = ApplyOp( start, OP_ROT_L );
-			else                       start = ApplyOp( start, op );
-		}
-
-		if ( SequencesEqual( start, target ) ) continue;
-
-		Target_t = target;
-		Start_t = start;
-		Current_t = [];
-		for ( local i = 0; i < BIT_COUNT; i++ ) Current_t.push( start[i] );
-		History_t = [];
-		return;
-	}
-
-	// Fallback: near-impossible to hit.
-	Target_t = [];
-	for ( local i = 0; i < BIT_COUNT; i++ ) Target_t.push( RandomInt( 0, 1 ) );
-	Start_t = OpInvert( Target_t );
-	Current_t = [];
-	for ( local i = 0; i < BIT_COUNT; i++ ) Current_t.push( Start_t[i] );
-	History_t = [];
-}
 
 // =========================================================
 //  LAYOUT
@@ -317,45 +181,33 @@ function ComputeLayout()
 function StartRun()
 {
 	ComputeLayout();
-	GeneratePuzzle();
 	Phase = "running";
 	LastActionTime = Time();
+	
+	bStarted <- true;
 }
 
 function DoReset()
 {
-	Current_t = [];
-	for ( local i = 0; i < BIT_COUNT; i++ ) Current_t.push( Start_t[i] );
-	History_t = [];
+	self.SendInput( INPUT_RESET );
+	
 	LastActionTime = Time();
 }
 
 function DoApplyOp( op )
 {
-	Current_t = ApplyOp( Current_t, op );
-	History_t.push( { op = op, idx = -1 } );
+	self.SendInput( INPUT_APPLYOP + op );
+	
 	LastActionTime = Time();
 }
 
 function DoToggleBit( idx )
 {
-	Current_t = ToggleBit( Current_t, idx );
-	History_t.push( { op = -1, idx = idx } );
+	self.SendInput( INPUT_TOGGLEBIT + idx );
+	
 	LastActionTime = Time();
 }
 
-// =========================================================
-//  SERVER SYNC
-// =========================================================
-function UpdateFromServer()
-{
-	local packet = self.GetString( 0 );
-	if ( packet == "" ) return;
-	local fields = split( packet, "|" );
-	if ( fields.len() < 1 ) return;
-	local newState = fields[0];
-	if ( newState == "complete" && Phase != "complete" ) Phase = "complete";
-}
 
 // =========================================================
 //  PAINT
@@ -369,12 +221,12 @@ function Paint()
 	LastTickTime = now;
 	GlobalTime = now;
 
-	UpdateFromServer();
+	if ( !bStarted )
+		return;
 
-	if ( Phase == "running" && SequencesEqual( Current_t, Target_t ) )
+	if ( bComplete )
 	{
 		Phase = "complete";
-		if ( !bSentEnd ) { bSentEnd = true; self.SendInput( INPUT_SUCCESS ); }
 	}
 
 	if ( bDebugLog && now - DebugLastLog > 1.0 )
@@ -480,7 +332,7 @@ function PaintCurrentPanel( v, pulse )
 
 	local hexStr = BitsToHex( Current_t );
 	local hexW = TextWideDesign( v, hexStr );
-	local hexCol = SequencesEqual( Current_t, Target_t ) ? COLOR_WARN_GREEN : COLOR_HEADER_STATUS;
+	local hexCol = bComplete ? COLOR_WARN_GREEN : COLOR_HEADER_STATUS;
 	PaintColorText( v, LEFT_X1 - 22 - hexW, 242, hexCol, hexStr );
 
 	// Bit index labels
@@ -611,19 +463,6 @@ function Control( table )
 	local dx = (mx - view[0]) / view[2] * DESIGN_W;
 	local dy = (my - view[1]) / view[3] * DESIGN_H;
 
-	if ( !bSentStart )
-	{
-		local inside = ( mx >= view[0]+12 && mx <= view[0]+view[2]-12 &&
-		                 my >= view[1]+12 && my <= view[1]+view[3]-12 );
-		if ( inside )
-		{
-			bSentStart = true;
-			StartRun();
-			LastTickTime = Time();
-			self.SendInput( INPUT_START );
-		}
-	}
-
 	// Hover: operations
 	local newHoverOp = -1;
 	for ( local i = 0; i < OpRects_t.len(); i++ )
@@ -657,6 +496,32 @@ function Control( table )
 	if ( bHoverReset ) { DoReset(); return; }
 	if ( HoverOp >= 0 ) { DoApplyOp( HoverOp ); return; }
 	if ( HoverBit >= 0 ) { DoToggleBit( HoverBit ); return; }
+}
+
+function OnUpdate()
+{
+	if ( !bStarted )
+		StartRun();
+		
+	self.ForceSync();
+	
+	ReadState();
+}
+
+function ReadState()
+{
+	local str = self.GetString(0);
+	
+	local Data_t = split( str, "|" );
+	bComplete <- Data_t[0][0].tochar().tointeger();
+	
+	Target_t <- [];
+	for ( local i = 0; i < Data_t[1].len(); i++ )
+		Target_t.push( Data_t[1][i].tochar().tointeger() );
+	
+	Current_t <- [];
+	for ( local i = 0; i < Data_t[2].len(); i++ )
+		Current_t.push( Data_t[2][i].tochar().tointeger() );
 }
 
 // =========================================================
