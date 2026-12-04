@@ -2,7 +2,7 @@ versioninfo
 {
 	"editorversion" "400"
 	"editorbuild" "7397"
-	"mapversion" "25"
+	"mapversion" "27"
 	"formatversion" "100"
 	"prefab" "0"
 }
@@ -20,7 +20,7 @@ viewsettings
 world
 {
 	"id" "1"
-	"mapversion" "25"
+	"mapversion" "27"
 	"classname" "worldspawn"
 	"detailmaterial" "detail/detailsprites"
 	"detailvbsp" "detail.vbsp"
@@ -121,7 +121,7 @@ entity
 	"wait" "1"
 	connections
 	{
-		"OnComputerActivated" "waveformhackRunScriptCodeself.SetInteracter(activator)0-1"
+		"OnComputerActivated" "hack1RunScriptCodeself.SetInteracter(activator)0-1"
 	}
 	solid
 	{
@@ -780,7 +780,7 @@ entity
 	"wait" "1"
 	connections
 	{
-		"OnComputerActivated" "waveformhackRunScriptCodeself.SetInteracter(activator)0-1"
+		"OnComputerActivated" "hack2RunScriptCodeself.SetInteracter(activator)0-1"
 	}
 	solid
 	{
@@ -941,7 +941,7 @@ entity
 	"wait" "1"
 	connections
 	{
-		"OnComputerActivated" "waveformhackRunScriptCodeself.SetInteracter(activator)0-1"
+		"OnComputerActivated" "hack3RunScriptCodeself.SetInteracter(activator)0-1"
 	}
 	solid
 	{
@@ -1102,7 +1102,7 @@ entity
 	"wait" "1"
 	connections
 	{
-		"OnComputerActivated" "waveformhackRunScriptCodeself.SetInteracter(activator)0-1"
+		"OnComputerActivated" "hack4RunScriptCodeself.SetInteracter(activator)0-1"
 	}
 	solid
 	{
@@ -1263,7 +1263,7 @@ entity
 	"wait" "1"
 	connections
 	{
-		"OnComputerActivated" "waveformhackRunScriptCodeself.SetInteracter(activator)0-1"
+		"OnComputerActivated" "hack8RunScriptCodeself.SetInteracter(activator)0-1"
 	}
 	solid
 	{
@@ -1424,7 +1424,7 @@ entity
 	"wait" "1"
 	connections
 	{
-		"OnComputerActivated" "waveformhackRunScriptCodeself.SetInteracter(activator)0-1"
+		"OnComputerActivated" "hack7RunScriptCodeself.SetInteracter(activator)0-1"
 	}
 	solid
 	{
@@ -1585,7 +1585,7 @@ entity
 	"wait" "1"
 	connections
 	{
-		"OnComputerActivated" "waveformhackRunScriptCodeself.SetInteracter(activator)0-1"
+		"OnComputerActivated" "hack6RunScriptCodeself.SetInteracter(activator)0-1"
 	}
 	solid
 	{
@@ -1746,7 +1746,7 @@ entity
 	"wait" "1"
 	connections
 	{
-		"OnComputerActivated" "waveformhackRunScriptCodeself.SetInteracter(activator)0-1"
+		"OnComputerActivated" "hack5RunScriptCodeself.SetInteracter(activator)0-1"
 	}
 	solid
 	{
@@ -1907,7 +1907,7 @@ entity
 	"wait" "1"
 	connections
 	{
-		"OnComputerActivated" "waveformhackRunScriptCodeself.SetInteracter(activator)0-1"
+		"OnComputerActivated" "hack9RunScriptCodeself.SetInteracter(activator)0-1"
 	}
 	solid
 	{
@@ -1997,9 +1997,9 @@ entity
 {
 	"id" "505"
 	"classname" "rd_computer_vscript"
-	"client_vscript" "rml_hack_thermal_client.nut"
+	"client_vscript" "rml_hack_cargobay_client.nut"
 	"targetname" "hack9"
-	"vscripts" "rml_hack_thermal_server.nut"
+	"vscripts" "rml_hack_cargobay_server.nut"
 	"origin" "-256 170 31.986"
 	editor
 	{
@@ -2054,13 +2054,13 @@ entity
 {
 	"id" "511"
 	"classname" "trigger_asw_computer_area"
-	"CustomHackName" "hack6"
+	"CustomHackName" "hack10"
 	"DownloadTime" "10.0"
 	"EntriesPerTumbler" "5"
 	"HackDifficulty" "5"
 	"locked" "1"
 	"origin" "-106 175.98 -7.49"
-	"panelpropname" "console6"
+	"panelpropname" "console10"
 	"playersrequired" "1"
 	"spawnflags" "16"
 	"StartDisabled" "0"
@@ -2068,7 +2068,7 @@ entity
 	"wait" "1"
 	connections
 	{
-		"OnComputerActivated" "waveformhackRunScriptCodeself.SetInteracter(activator)0-1"
+		"OnComputerActivated" "hack10RunScriptCodeself.SetInteracter(activator)0-1"
 	}
 	solid
 	{
@@ -2158,9 +2158,9 @@ entity
 {
 	"id" "514"
 	"classname" "rd_computer_vscript"
-	"client_vscript" "rml_hack_override_client.nut"
-	"targetname" "hack6"
-	"vscripts" "rml_hack_override_server.nut"
+	"client_vscript" "rml_hack_evadocking_client.nut"
+	"targetname" "hack10"
+	"vscripts" "rml_hack_evadocking_server.nut"
 	"origin" "-104 170 31.986"
 	editor
 	{
@@ -2201,7 +2201,7 @@ entity
 	"skin" "0"
 	"solid" "6"
 	"StartDisabled" "0"
-	"targetname" "console6"
+	"targetname" "console10"
 	"origin" "-108 200 -39.014"
 	editor
 	{
@@ -2215,13 +2215,13 @@ entity
 {
 	"id" "520"
 	"classname" "trigger_asw_computer_area"
-	"CustomHackName" "hack7"
+	"CustomHackName" "hack11"
 	"DownloadTime" "10.0"
 	"EntriesPerTumbler" "5"
 	"HackDifficulty" "5"
 	"locked" "1"
 	"origin" "54 175.98 -7.49"
-	"panelpropname" "console7"
+	"panelpropname" "console11"
 	"playersrequired" "1"
 	"spawnflags" "16"
 	"StartDisabled" "0"
@@ -2229,7 +2229,7 @@ entity
 	"wait" "1"
 	connections
 	{
-		"OnComputerActivated" "waveformhackRunScriptCodeself.SetInteracter(activator)0-1"
+		"OnComputerActivated" "hack11RunScriptCodeself.SetInteracter(activator)0-1"
 	}
 	solid
 	{
@@ -2319,9 +2319,9 @@ entity
 {
 	"id" "523"
 	"classname" "rd_computer_vscript"
-	"client_vscript" "rml_hack_packets_client.nut"
-	"targetname" "hack7"
-	"vscripts" "rml_hack_packets_server.nut"
+	"client_vscript" "rml_hack_hullpatch_client.nut"
+	"targetname" "hack11"
+	"vscripts" "rml_hack_hullpatch_server.nut"
 	"origin" "56 170 31.986"
 	editor
 	{
@@ -2362,7 +2362,7 @@ entity
 	"skin" "0"
 	"solid" "6"
 	"StartDisabled" "0"
-	"targetname" "console7"
+	"targetname" "console11"
 	"origin" "52 200 -39.014"
 	editor
 	{
@@ -2376,13 +2376,13 @@ entity
 {
 	"id" "529"
 	"classname" "trigger_asw_computer_area"
-	"CustomHackName" "hack8"
+	"CustomHackName" "hack12"
 	"DownloadTime" "10.0"
 	"EntriesPerTumbler" "5"
 	"HackDifficulty" "5"
 	"locked" "1"
 	"origin" "182 175.98 -7.49"
-	"panelpropname" "console8"
+	"panelpropname" "console12"
 	"playersrequired" "1"
 	"spawnflags" "16"
 	"StartDisabled" "0"
@@ -2390,7 +2390,7 @@ entity
 	"wait" "1"
 	connections
 	{
-		"OnComputerActivated" "waveformhackRunScriptCodeself.SetInteracter(activator)0-1"
+		"OnComputerActivated" "hack12RunScriptCodeself.SetInteracter(activator)0-1"
 	}
 	solid
 	{
@@ -2480,9 +2480,9 @@ entity
 {
 	"id" "532"
 	"classname" "rd_computer_vscript"
-	"client_vscript" "rml_hack_waveform_client.nut"
-	"targetname" "hack8"
-	"vscripts" "rml_hack_waveform_server.nut"
+	"client_vscript" "rml_hack_minesonar_client.nut"
+	"targetname" "hack12"
+	"vscripts" "rml_hack_minesonar_server.nut"
 	"origin" "184 170 31.986"
 	editor
 	{
@@ -2523,8 +2523,652 @@ entity
 	"skin" "0"
 	"solid" "6"
 	"StartDisabled" "0"
-	"targetname" "console8"
+	"targetname" "console12"
 	"origin" "180 200 -39.014"
+	editor
+	{
+		"color" "220 30 220"
+		"visgroupshown" "1"
+		"visgroupautoshown" "1"
+		"logicalpos" "[0 0]"
+	}
+}
+entity
+{
+	"id" "600"
+	"classname" "trigger_asw_computer_area"
+	"CustomHackName" "hack13"
+	"DownloadTime" "10.0"
+	"EntriesPerTumbler" "5"
+	"HackDifficulty" "5"
+	"locked" "1"
+	"origin" "-250 -336.02 -7.49"
+	"panelpropname" "console13"
+	"playersrequired" "1"
+	"spawnflags" "16"
+	"StartDisabled" "0"
+	"TumblerMoveInterval" "0.5"
+	"wait" "1"
+	connections
+	{
+		"OnComputerActivated" "hack13RunScriptCodeself.SetInteracter(activator)0-1"
+	}
+	solid
+	{
+		"id" "601"
+		side
+		{
+			"id" "602"
+			"plane" "(-220 -384 25.014) (-280 -384 25.014) (-280 -288 25.014)"
+			"material" "TOOLS/TOOLSTRIGGER"
+			"uaxis" "[0 -1 0 -0.5] 0.25"
+			"vaxis" "[-1 0 0 -8] 0.25"
+			"rotation" "0"
+			"lightmapscale" "16"
+			"smoothing_groups" "0"
+		}
+		side
+		{
+			"id" "603"
+			"plane" "(-220 -288 -39.986) (-280 -288 -39.986) (-280 -384 -39.986)"
+			"material" "TOOLS/TOOLSTRIGGER"
+			"uaxis" "[0 -1 0 0] 0.25"
+			"vaxis" "[-1 0 0 -32] 0.25"
+			"rotation" "0"
+			"lightmapscale" "16"
+			"smoothing_groups" "0"
+		}
+		side
+		{
+			"id" "604"
+			"plane" "(-280 -288 -39.9852) (-220 -288 -39.9852) (-220 -288 25.0137)"
+			"material" "TOOLS/TOOLSTRIGGER"
+			"uaxis" "[1 0 0 32] 0.25"
+			"vaxis" "[0 0 -1 -32.0553] 0.25"
+			"rotation" "0"
+			"lightmapscale" "16"
+			"smoothing_groups" "0"
+		}
+		side
+		{
+			"id" "605"
+			"plane" "(-220 -384 -39.9852) (-280 -384 -39.9852) (-280 -384 25.0137)"
+			"material" "TOOLS/TOOLSTRIGGER"
+			"uaxis" "[1 0 0 32] 0.25"
+			"vaxis" "[0 0 -1 -32.0553] 0.25"
+			"rotation" "0"
+			"lightmapscale" "16"
+			"smoothing_groups" "0"
+		}
+		side
+		{
+			"id" "606"
+			"plane" "(-220 -288 -39.9852) (-220 -384 -39.9852) (-220 -384 25.0137)"
+			"material" "TOOLS/TOOLSTRIGGER"
+			"uaxis" "[0 -1 0 0] 0.25"
+			"vaxis" "[0 0 -1 -32.0553] 0.25"
+			"rotation" "0"
+			"lightmapscale" "16"
+			"smoothing_groups" "0"
+		}
+		side
+		{
+			"id" "607"
+			"plane" "(-280 -384 -39.9852) (-280 -288 -39.9852) (-280 -288 25.0137)"
+			"material" "TOOLS/TOOLSTRIGGER"
+			"uaxis" "[0 -1 0 0] 0.25"
+			"vaxis" "[0 0 -1 -32.0553] 0.25"
+			"rotation" "0"
+			"lightmapscale" "16"
+			"smoothing_groups" "0"
+		}
+		editor
+		{
+			"color" "220 30 220"
+			"visgroupshown" "1"
+			"visgroupautoshown" "1"
+		}
+	}
+	editor
+	{
+		"color" "220 30 220"
+		"visgroupshown" "1"
+		"visgroupautoshown" "1"
+		"logicalpos" "[0 3000]"
+	}
+}
+entity
+{
+	"id" "640"
+	"classname" "rd_computer_vscript"
+	"client_vscript" "rml_hack_molecular_client.nut"
+	"targetname" "hack13"
+	"vscripts" "rml_hack_molecular_server.nut"
+	"origin" "-248 -342 31.986"
+	editor
+	{
+		"color" "220 30 220"
+		"visgroupshown" "1"
+		"visgroupautoshown" "1"
+		"logicalpos" "[0 500]"
+	}
+}
+entity
+{
+	"id" "650"
+	"classname" "prop_dynamic"
+	"AlwaysTransmit" "0"
+	"angles" "0 90 0"
+	"DisableBoneFollowers" "0"
+	"disablereceiveshadows" "0"
+	"disableshadows" "0"
+	"ExplodeDamage" "0"
+	"ExplodeRadius" "0"
+	"fademaxdist" "0"
+	"fademindist" "-1"
+	"fadescale" "1"
+	"HoldAnimation" "0"
+	"MaxAnimTime" "10"
+	"maxdxlevel" "0"
+	"MinAnimTime" "5"
+	"mindxlevel" "0"
+	"model" "models/props/techdeco/battery_cart/battery_cart.mdl"
+	"PerformanceMode" "0"
+	"pressuredelay" "0"
+	"RandomAnimation" "0"
+	"renderamt" "255"
+	"rendercolor" "255 255 255"
+	"renderfx" "0"
+	"rendermode" "0"
+	"SetBodyGroup" "0"
+	"skin" "0"
+	"solid" "6"
+	"StartDisabled" "0"
+	"targetname" "console13"
+	"origin" "-252 -312 -39.014"
+	editor
+	{
+		"color" "220 30 220"
+		"visgroupshown" "1"
+		"visgroupautoshown" "1"
+		"logicalpos" "[0 0]"
+	}
+}
+entity
+{
+	"id" "608"
+	"classname" "trigger_asw_computer_area"
+	"CustomHackName" "hack14"
+	"DownloadTime" "10.0"
+	"EntriesPerTumbler" "5"
+	"HackDifficulty" "5"
+	"locked" "1"
+	"origin" "-98 -336.02 -7.49"
+	"panelpropname" "console14"
+	"playersrequired" "1"
+	"spawnflags" "16"
+	"StartDisabled" "0"
+	"TumblerMoveInterval" "0.5"
+	"wait" "1"
+	connections
+	{
+		"OnComputerActivated" "hack14RunScriptCodeself.SetInteracter(activator)0-1"
+	}
+	solid
+	{
+		"id" "609"
+		side
+		{
+			"id" "610"
+			"plane" "(-68 -384 25.014) (-128 -384 25.014) (-128 -288 25.014)"
+			"material" "TOOLS/TOOLSTRIGGER"
+			"uaxis" "[0 -1 0 -0.5] 0.25"
+			"vaxis" "[-1 0 0 -8] 0.25"
+			"rotation" "0"
+			"lightmapscale" "16"
+			"smoothing_groups" "0"
+		}
+		side
+		{
+			"id" "611"
+			"plane" "(-68 -288 -39.986) (-128 -288 -39.986) (-128 -384 -39.986)"
+			"material" "TOOLS/TOOLSTRIGGER"
+			"uaxis" "[0 -1 0 0] 0.25"
+			"vaxis" "[-1 0 0 -32] 0.25"
+			"rotation" "0"
+			"lightmapscale" "16"
+			"smoothing_groups" "0"
+		}
+		side
+		{
+			"id" "612"
+			"plane" "(-128 -288 -39.9852) (-68 -288 -39.9852) (-68 -288 25.0137)"
+			"material" "TOOLS/TOOLSTRIGGER"
+			"uaxis" "[1 0 0 32] 0.25"
+			"vaxis" "[0 0 -1 -32.0553] 0.25"
+			"rotation" "0"
+			"lightmapscale" "16"
+			"smoothing_groups" "0"
+		}
+		side
+		{
+			"id" "613"
+			"plane" "(-68 -384 -39.9852) (-128 -384 -39.9852) (-128 -384 25.0137)"
+			"material" "TOOLS/TOOLSTRIGGER"
+			"uaxis" "[1 0 0 32] 0.25"
+			"vaxis" "[0 0 -1 -32.0553] 0.25"
+			"rotation" "0"
+			"lightmapscale" "16"
+			"smoothing_groups" "0"
+		}
+		side
+		{
+			"id" "614"
+			"plane" "(-68 -288 -39.9852) (-68 -384 -39.9852) (-68 -384 25.0137)"
+			"material" "TOOLS/TOOLSTRIGGER"
+			"uaxis" "[0 -1 0 0] 0.25"
+			"vaxis" "[0 0 -1 -32.0553] 0.25"
+			"rotation" "0"
+			"lightmapscale" "16"
+			"smoothing_groups" "0"
+		}
+		side
+		{
+			"id" "615"
+			"plane" "(-128 -384 -39.9852) (-128 -288 -39.9852) (-128 -288 25.0137)"
+			"material" "TOOLS/TOOLSTRIGGER"
+			"uaxis" "[0 -1 0 0] 0.25"
+			"vaxis" "[0 0 -1 -32.0553] 0.25"
+			"rotation" "0"
+			"lightmapscale" "16"
+			"smoothing_groups" "0"
+		}
+		editor
+		{
+			"color" "220 30 220"
+			"visgroupshown" "1"
+			"visgroupautoshown" "1"
+		}
+	}
+	editor
+	{
+		"color" "220 30 220"
+		"visgroupshown" "1"
+		"visgroupautoshown" "1"
+		"logicalpos" "[0 3000]"
+	}
+}
+entity
+{
+	"id" "641"
+	"classname" "rd_computer_vscript"
+	"client_vscript" "rml_hack_salvage_client.nut"
+	"targetname" "hack14"
+	"vscripts" "rml_hack_salvage_server.nut"
+	"origin" "-96 -342 31.986"
+	editor
+	{
+		"color" "220 30 220"
+		"visgroupshown" "1"
+		"visgroupautoshown" "1"
+		"logicalpos" "[0 500]"
+	}
+}
+entity
+{
+	"id" "651"
+	"classname" "prop_dynamic"
+	"AlwaysTransmit" "0"
+	"angles" "0 90 0"
+	"DisableBoneFollowers" "0"
+	"disablereceiveshadows" "0"
+	"disableshadows" "0"
+	"ExplodeDamage" "0"
+	"ExplodeRadius" "0"
+	"fademaxdist" "0"
+	"fademindist" "-1"
+	"fadescale" "1"
+	"HoldAnimation" "0"
+	"MaxAnimTime" "10"
+	"maxdxlevel" "0"
+	"MinAnimTime" "5"
+	"mindxlevel" "0"
+	"model" "models/props/techdeco/battery_cart/battery_cart.mdl"
+	"PerformanceMode" "0"
+	"pressuredelay" "0"
+	"RandomAnimation" "0"
+	"renderamt" "255"
+	"rendercolor" "255 255 255"
+	"renderfx" "0"
+	"rendermode" "0"
+	"SetBodyGroup" "0"
+	"skin" "0"
+	"solid" "6"
+	"StartDisabled" "0"
+	"targetname" "console14"
+	"origin" "-100 -312 -39.014"
+	editor
+	{
+		"color" "220 30 220"
+		"visgroupshown" "1"
+		"visgroupautoshown" "1"
+		"logicalpos" "[0 0]"
+	}
+}
+entity
+{
+	"id" "616"
+	"classname" "trigger_asw_computer_area"
+	"CustomHackName" "hack15"
+	"DownloadTime" "10.0"
+	"EntriesPerTumbler" "5"
+	"HackDifficulty" "5"
+	"locked" "1"
+	"origin" "62 -336.02 -7.49"
+	"panelpropname" "console15"
+	"playersrequired" "1"
+	"spawnflags" "16"
+	"StartDisabled" "0"
+	"TumblerMoveInterval" "0.5"
+	"wait" "1"
+	connections
+	{
+		"OnComputerActivated" "hack15RunScriptCodeself.SetInteracter(activator)0-1"
+	}
+	solid
+	{
+		"id" "617"
+		side
+		{
+			"id" "618"
+			"plane" "(92 -384 25.014) (32 -384 25.014) (32 -288 25.014)"
+			"material" "TOOLS/TOOLSTRIGGER"
+			"uaxis" "[0 -1 0 -0.5] 0.25"
+			"vaxis" "[-1 0 0 -8] 0.25"
+			"rotation" "0"
+			"lightmapscale" "16"
+			"smoothing_groups" "0"
+		}
+		side
+		{
+			"id" "619"
+			"plane" "(92 -288 -39.986) (32 -288 -39.986) (32 -384 -39.986)"
+			"material" "TOOLS/TOOLSTRIGGER"
+			"uaxis" "[0 -1 0 0] 0.25"
+			"vaxis" "[-1 0 0 -32] 0.25"
+			"rotation" "0"
+			"lightmapscale" "16"
+			"smoothing_groups" "0"
+		}
+		side
+		{
+			"id" "620"
+			"plane" "(32 -288 -39.9852) (92 -288 -39.9852) (92 -288 25.0137)"
+			"material" "TOOLS/TOOLSTRIGGER"
+			"uaxis" "[1 0 0 32] 0.25"
+			"vaxis" "[0 0 -1 -32.0553] 0.25"
+			"rotation" "0"
+			"lightmapscale" "16"
+			"smoothing_groups" "0"
+		}
+		side
+		{
+			"id" "621"
+			"plane" "(92 -384 -39.9852) (32 -384 -39.9852) (32 -384 25.0137)"
+			"material" "TOOLS/TOOLSTRIGGER"
+			"uaxis" "[1 0 0 32] 0.25"
+			"vaxis" "[0 0 -1 -32.0553] 0.25"
+			"rotation" "0"
+			"lightmapscale" "16"
+			"smoothing_groups" "0"
+		}
+		side
+		{
+			"id" "622"
+			"plane" "(92 -288 -39.9852) (92 -384 -39.9852) (92 -384 25.0137)"
+			"material" "TOOLS/TOOLSTRIGGER"
+			"uaxis" "[0 -1 0 0] 0.25"
+			"vaxis" "[0 0 -1 -32.0553] 0.25"
+			"rotation" "0"
+			"lightmapscale" "16"
+			"smoothing_groups" "0"
+		}
+		side
+		{
+			"id" "623"
+			"plane" "(32 -384 -39.9852) (32 -288 -39.9852) (32 -288 25.0137)"
+			"material" "TOOLS/TOOLSTRIGGER"
+			"uaxis" "[0 -1 0 0] 0.25"
+			"vaxis" "[0 0 -1 -32.0553] 0.25"
+			"rotation" "0"
+			"lightmapscale" "16"
+			"smoothing_groups" "0"
+		}
+		editor
+		{
+			"color" "220 30 220"
+			"visgroupshown" "1"
+			"visgroupautoshown" "1"
+		}
+	}
+	editor
+	{
+		"color" "220 30 220"
+		"visgroupshown" "1"
+		"visgroupautoshown" "1"
+		"logicalpos" "[0 3000]"
+	}
+}
+entity
+{
+	"id" "642"
+	"classname" "rd_computer_vscript"
+	"client_vscript" "rml_hack_slingshot_client.nut"
+	"targetname" "hack15"
+	"vscripts" "rml_hack_slingshot_server.nut"
+	"origin" "64 -342 31.986"
+	editor
+	{
+		"color" "220 30 220"
+		"visgroupshown" "1"
+		"visgroupautoshown" "1"
+		"logicalpos" "[0 500]"
+	}
+}
+entity
+{
+	"id" "652"
+	"classname" "prop_dynamic"
+	"AlwaysTransmit" "0"
+	"angles" "0 90 0"
+	"DisableBoneFollowers" "0"
+	"disablereceiveshadows" "0"
+	"disableshadows" "0"
+	"ExplodeDamage" "0"
+	"ExplodeRadius" "0"
+	"fademaxdist" "0"
+	"fademindist" "-1"
+	"fadescale" "1"
+	"HoldAnimation" "0"
+	"MaxAnimTime" "10"
+	"maxdxlevel" "0"
+	"MinAnimTime" "5"
+	"mindxlevel" "0"
+	"model" "models/props/techdeco/battery_cart/battery_cart.mdl"
+	"PerformanceMode" "0"
+	"pressuredelay" "0"
+	"RandomAnimation" "0"
+	"renderamt" "255"
+	"rendercolor" "255 255 255"
+	"renderfx" "0"
+	"rendermode" "0"
+	"SetBodyGroup" "0"
+	"skin" "0"
+	"solid" "6"
+	"StartDisabled" "0"
+	"targetname" "console15"
+	"origin" "60 -312 -39.014"
+	editor
+	{
+		"color" "220 30 220"
+		"visgroupshown" "1"
+		"visgroupautoshown" "1"
+		"logicalpos" "[0 0]"
+	}
+}
+entity
+{
+	"id" "624"
+	"classname" "trigger_asw_computer_area"
+	"CustomHackName" "hack16"
+	"DownloadTime" "10.0"
+	"EntriesPerTumbler" "5"
+	"HackDifficulty" "5"
+	"locked" "1"
+	"origin" "190 -336.02 -7.49"
+	"panelpropname" "console16"
+	"playersrequired" "1"
+	"spawnflags" "16"
+	"StartDisabled" "0"
+	"TumblerMoveInterval" "0.5"
+	"wait" "1"
+	connections
+	{
+		"OnComputerActivated" "hack16RunScriptCodeself.SetInteracter(activator)0-1"
+	}
+	solid
+	{
+		"id" "625"
+		side
+		{
+			"id" "626"
+			"plane" "(220 -384 25.014) (160 -384 25.014) (160 -288 25.014)"
+			"material" "TOOLS/TOOLSTRIGGER"
+			"uaxis" "[0 -1 0 -0.5] 0.25"
+			"vaxis" "[-1 0 0 -8] 0.25"
+			"rotation" "0"
+			"lightmapscale" "16"
+			"smoothing_groups" "0"
+		}
+		side
+		{
+			"id" "627"
+			"plane" "(220 -288 -39.986) (160 -288 -39.986) (160 -384 -39.986)"
+			"material" "TOOLS/TOOLSTRIGGER"
+			"uaxis" "[0 -1 0 0] 0.25"
+			"vaxis" "[-1 0 0 -32] 0.25"
+			"rotation" "0"
+			"lightmapscale" "16"
+			"smoothing_groups" "0"
+		}
+		side
+		{
+			"id" "628"
+			"plane" "(160 -288 -39.9852) (220 -288 -39.9852) (220 -288 25.0137)"
+			"material" "TOOLS/TOOLSTRIGGER"
+			"uaxis" "[1 0 0 32] 0.25"
+			"vaxis" "[0 0 -1 -32.0553] 0.25"
+			"rotation" "0"
+			"lightmapscale" "16"
+			"smoothing_groups" "0"
+		}
+		side
+		{
+			"id" "629"
+			"plane" "(220 -384 -39.9852) (160 -384 -39.9852) (160 -384 25.0137)"
+			"material" "TOOLS/TOOLSTRIGGER"
+			"uaxis" "[1 0 0 32] 0.25"
+			"vaxis" "[0 0 -1 -32.0553] 0.25"
+			"rotation" "0"
+			"lightmapscale" "16"
+			"smoothing_groups" "0"
+		}
+		side
+		{
+			"id" "630"
+			"plane" "(220 -288 -39.9852) (220 -384 -39.9852) (220 -384 25.0137)"
+			"material" "TOOLS/TOOLSTRIGGER"
+			"uaxis" "[0 -1 0 0] 0.25"
+			"vaxis" "[0 0 -1 -32.0553] 0.25"
+			"rotation" "0"
+			"lightmapscale" "16"
+			"smoothing_groups" "0"
+		}
+		side
+		{
+			"id" "631"
+			"plane" "(160 -384 -39.9852) (160 -288 -39.9852) (160 -288 25.0137)"
+			"material" "TOOLS/TOOLSTRIGGER"
+			"uaxis" "[0 -1 0 0] 0.25"
+			"vaxis" "[0 0 -1 -32.0553] 0.25"
+			"rotation" "0"
+			"lightmapscale" "16"
+			"smoothing_groups" "0"
+		}
+		editor
+		{
+			"color" "220 30 220"
+			"visgroupshown" "1"
+			"visgroupautoshown" "1"
+		}
+	}
+	editor
+	{
+		"color" "220 30 220"
+		"visgroupshown" "1"
+		"visgroupautoshown" "1"
+		"logicalpos" "[0 3000]"
+	}
+}
+entity
+{
+	"id" "643"
+	"classname" "rd_computer_vscript"
+	"client_vscript" "rml_hack_triage_client.nut"
+	"targetname" "hack16"
+	"vscripts" "rml_hack_triage_server.nut"
+	"origin" "192 -342 31.986"
+	editor
+	{
+		"color" "220 30 220"
+		"visgroupshown" "1"
+		"visgroupautoshown" "1"
+		"logicalpos" "[0 500]"
+	}
+}
+entity
+{
+	"id" "653"
+	"classname" "prop_dynamic"
+	"AlwaysTransmit" "0"
+	"angles" "0 90 0"
+	"DisableBoneFollowers" "0"
+	"disablereceiveshadows" "0"
+	"disableshadows" "0"
+	"ExplodeDamage" "0"
+	"ExplodeRadius" "0"
+	"fademaxdist" "0"
+	"fademindist" "-1"
+	"fadescale" "1"
+	"HoldAnimation" "0"
+	"MaxAnimTime" "10"
+	"maxdxlevel" "0"
+	"MinAnimTime" "5"
+	"mindxlevel" "0"
+	"model" "models/props/techdeco/battery_cart/battery_cart.mdl"
+	"PerformanceMode" "0"
+	"pressuredelay" "0"
+	"RandomAnimation" "0"
+	"renderamt" "255"
+	"rendercolor" "255 255 255"
+	"renderfx" "0"
+	"rendermode" "0"
+	"SetBodyGroup" "0"
+	"skin" "0"
+	"solid" "6"
+	"StartDisabled" "0"
+	"targetname" "console16"
+	"origin" "188 -312 -39.014"
 	editor
 	{
 		"color" "220 30 220"

@@ -648,11 +648,19 @@ CustomHacks_t <-
 [
 	"binary",
 	"coolant",
+	"cargobay",
+	"evadocking",
 	"handshake",
+	"hullpatch",
 	"intrusion",
 	"memory",
+	"minesonar",
+	"molecular",
 	"override",
 	"packets",
+	"salvage",
+	"slingshot",
+	"triage",
 	"waveform"
 ];
 

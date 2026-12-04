@@ -1,0 +1,119 @@
+const INPUT_START = 1;
+const INPUT_RESET = 512;
+const INPUT_CAPTURE = 1000000;
+
+Phase <- "standby";
+Stage <- 0;
+Targets_t <- [];
+LastTick <- Time();
+
+function LoadStage()
+{
+	Targets_t = [];
+	local count = 3 + Stage * 2;
+	for ( local i = 0; i < count; i++ )
+		Targets_t.push({
+			baseX = 180.0 + ( i % 3 ) * 310.0,
+			baseY = 250.0 + ( i % 2 ) * 300.0,
+			phase = i * 1.73 + Stage * 0.9,
+			amp = 45.0 + Stage * 12.0,
+			x = 0.0, y = 0.0, captured = false
+		});
+}
+
+function UpdateTargets()
+{
+	local now = Time();
+	for ( local i = 0; i < Targets_t.len(); i++ )
+	{
+		local t = Targets_t[i];
+		t.x = t.baseX + sin( now * ( 0.38 + Stage * 0.05 ) + t.phase ) * t.amp;
+		t.y = t.baseY + cos( now * ( 0.31 + Stage * 0.04 ) + t.phase ) * t.amp;
+	}
+}
+
+function CapturedCount()
+{
+	local count = 0;
+	for ( local i = 0; i < Targets_t.len(); i++ ) if ( Targets_t[i].captured ) count++;
+	return count;
+}
+
+function SetState()
+{
+	local targets = "";
+	for ( local i = 0; i < Targets_t.len(); i++ )
+	{
+		if ( i > 0 ) targets += ";";
+		local t = Targets_t[i];
+		targets += t.x.tointeger().tostring() + "," + t.y.tointeger().tostring() + "," + ( t.captured ? "1" : "0" );
+	}
+	self.SetString( 0, Phase + "|" + Stage.tostring() + "|" + CapturedCount().tostring() + "|" + targets );
+	self.SetHackProgress( Phase == "complete" ? 1.0 : ( Stage + CapturedCount().tofloat() / Targets_t.len() ) / 3.0 );
+}
+
+function StartGame()
+{
+	Phase = "running";
+	Stage = 0;
+	LoadStage();
+	LastTick = Time();
+	UpdateTargets();
+	SetState();
+}
+
+function Think()
+{
+	if ( Phase == "running" )
+	{
+		UpdateTargets();
+		SetState();
+	}
+	return 0.05;
+}
+
+function Input( nInput )
+{
+	if ( nInput == INPUT_RESET )
+	{
+		if ( Phase == "complete" ) return;
+		StartGame();
+		return;
+	}
+	if ( nInput == INPUT_START )
+	{
+		if ( Phase == "standby" ) StartGame();
+		return;
+	}
+	if ( Phase != "running" || nInput < INPUT_CAPTURE || nInput >= INPUT_CAPTURE + 1000000 ) return;
+	local packed = nInput - INPUT_CAPTURE;
+	local x = ( packed / 1000 ).tointeger(), y = packed % 1000;
+	for ( local i = 0; i < Targets_t.len(); i++ )
+	{
+		local t = Targets_t[i];
+		local dx = x - t.x, dy = y - t.y;
+		if ( !t.captured && dx * dx + dy * dy <= 48.0 * 48.0 )
+		{
+			t.captured = true;
+			if ( CapturedCount() >= Targets_t.len() )
+			{
+				Stage++;
+				if ( Stage >= 3 )
+				{
+					Phase = "complete";
+					Stage = 2;
+					self.SetHackProgress( 1.0 );
+				}
+				else LoadStage();
+			}
+			UpdateTargets();
+			SetState();
+			return;
+		}
+	}
+}
+
+LoadStage();
+UpdateTargets();
+SetState();
+AddThinkToEnt( self, "Think" );
