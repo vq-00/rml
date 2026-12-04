@@ -41,7 +41,6 @@ function StartRound()
 	Entered_t = [];
 	PhaseStartTime = Time();
 	Phase = "transmit";
-	self.SetHackProgress( 0.0 );
 }
 
 function Think()
@@ -56,7 +55,7 @@ function Think()
 	else if ( Phase == "verify_ok" && now - PhaseStartTime >= VERIFY_TIME )
 	{
 		Phase = "complete";
-		self.SetHackProgress( 1.0 );
+		NetProps.SetPropFloat( self, "m_flHackProgress", 1.0 );
 		SetState();
 	}
 	else if ( Phase == "verify_bad" && now - PhaseStartTime >= VERIFY_TIME )
@@ -85,7 +84,6 @@ function Input( nInput )
 	if ( Entered_t.len() >= SEQ_LENGTH )
 		return;
 	Entered_t.push( nInput - INPUT_SYMBOL );
-	self.SetHackProgress( Entered_t.len().tofloat() / SEQ_LENGTH );
 
 	if ( Entered_t.len() == SEQ_LENGTH )
 	{
@@ -99,6 +97,5 @@ function Input( nInput )
 }
 
 GenerateSequence();
-self.SetHackProgress( 0.0 );
 SetState();
 AddThinkToEnt( self, "Think" );

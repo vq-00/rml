@@ -108,8 +108,8 @@ function SetState()
 		states += Systems_t[i].state.tostring();
 	}
 	self.SetString( 0, Phase + "|" + states );
-	local progress = CountOnline().tofloat() / Systems_t.len();
-	self.SetHackProgress( progress );
+	local progress = CountOnline().tofloat() / ( Systems_t.len() - 1 );
+	NetProps.SetPropFloat( self, "m_flHackProgress", progress );
 }
 
 function ToggleSystem( idx )
@@ -146,7 +146,7 @@ function Think()
 		if ( TargetOnline() )
 		{
 			Phase = "complete";
-			self.SetHackProgress( 1.0 );
+			NetProps.SetPropFloat( self, "m_flHackProgress", 1.0 );
 			changed = true;
 		}
 		if ( changed ) SetState();
@@ -171,7 +171,7 @@ function Input( nInput )
 	if ( TargetOnline() )
 	{
 		Phase = "complete";
-		self.SetHackProgress( 1.0 );
+		NetProps.SetPropFloat( self, "m_flHackProgress", 1.0 );
 	}
 	SetState();
 }

@@ -16,7 +16,7 @@ else if ( DIFFICULTY == 2 )
 	ROTATIONS = 16;
 }
 
-const SYNC_ENABLED = false;
+SYNC_ENABLED <- false;
 SyncPairs_t <- [];
 
 Phase <- "standby";
@@ -94,7 +94,7 @@ function SetState()
 	local aligned = 0;
 	for ( local i = 0; i < Rot_t.len(); i++ )
 		if ( Rot_t[i] == TargetRot_t[i] ) aligned++;
-	self.SetHackProgress( aligned.tofloat() / SECTOR_COUNT );
+	NetProps.SetPropFloat( self, "m_flHackProgress", aligned.tofloat() / SECTOR_COUNT );
 }
 
 function Input( nInput )
@@ -128,14 +128,14 @@ function Input( nInput )
 	if ( IsFullyAligned() )
 	{
 		Phase = "complete";
-		self.SetHackProgress( 1.0 );
+		NetProps.SetPropFloat( self, "m_flHackProgress", 1.0 );
 	}
 	else
 	{
 		local aligned = 0;
 		for ( local i = 0; i < SECTOR_COUNT; i++ )
 			if ( Rot_t[i] == TargetRot_t[i] ) aligned++;
-		self.SetHackProgress( aligned.tofloat() / SECTOR_COUNT );
+		NetProps.SetPropFloat( self, "m_flHackProgress", aligned.tofloat() / SECTOR_COUNT );
 	}
 	SetState();
 }

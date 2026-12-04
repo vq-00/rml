@@ -45,7 +45,7 @@ function SendState()
 	local lockedCount = 0;
 	for ( local i = 0; i < WAVE_COUNT; i++ )
 		if ( Locked_t[i] ) lockedCount++;
-	self.SetHackProgress( lockedCount.tofloat() / WAVE_COUNT );
+	NetProps.SetPropFloat( self, "m_flHackProgress", lockedCount.tofloat() / WAVE_COUNT );
 }
 
 function UpdateTargets()

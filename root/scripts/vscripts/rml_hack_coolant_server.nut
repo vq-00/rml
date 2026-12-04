@@ -196,7 +196,7 @@ function UpdateSimulation( dt )
 	if ( StableTimer >= STABLE_HOLD_TIME )
 	{
 		Phase = "complete";
-		self.SetHackProgress( 1.0 );
+		NetProps.SetPropFloat( self, "m_flHackProgress", 1.0 );
 	}
 }
 
@@ -228,7 +228,7 @@ function SetState()
 	self.SetString( 0, Phase + "|" + ( StableTimer * 10.0 ).tointeger().tostring() + "|" +
 		JoinScaledList( pressures, 10.0 ) + "|" + valves );
 	if ( Phase == "running" )
-		self.SetHackProgress( StableTimer / STABLE_HOLD_TIME );
+		NetProps.SetPropFloat( self, "m_flHackProgress", StableTimer / STABLE_HOLD_TIME );
 }
 
 function Think()

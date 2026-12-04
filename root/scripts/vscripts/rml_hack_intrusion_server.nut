@@ -7,7 +7,7 @@ const LANE_COUNT = 4;
 const WAVE_TOTAL = 20;
 const WAVE_MALICIOUS = 8;
 const SPAWN_INTERVAL = 0.30;
-const PROC_SPEED = 360.0;
+const PROC_SPEED = 900.0;
 const TARGET_CONTAINED = 8;
 const PROC_SPAWN_X = 94.0;
 const PROC_W = 260.0;
@@ -209,7 +209,7 @@ function SetState()
 	if ( procData == "" ) procData = "-";
 	self.SetString( 0, Phase + "|" + Contained.tostring() + "|" + FalsePositives.tostring() +
 		"|" + SelectedID.tostring() + "|" + procData );
-	self.SetHackProgress( Contained.tofloat() / TARGET_CONTAINED );
+	NetProps.SetPropFloat( self, "m_flHackProgress", Contained.tofloat() / TARGET_CONTAINED );
 }
 
 function Think()
@@ -226,11 +226,11 @@ function Think()
 		{
 			Phase = "complete";
 			SelectedID = -1;
-			self.SetHackProgress( 1.0 );
+			NetProps.SetPropFloat( self, "m_flHackProgress", 1.0 );
 		}
 	}
 	SetState();
-	return 0.05;
+	return 0;
 }
 
 function Input( nInput )
@@ -270,7 +270,7 @@ function Input( nInput )
 	{
 		Phase = "complete";
 		SelectedID = -1;
-		self.SetHackProgress( 1.0 );
+		NetProps.SetPropFloat( self, "m_flHackProgress", 1.0 );
 	}
 	SetState();
 }

@@ -10,20 +10,20 @@ const INPUT_ROTATE_CCW = 4096;
 GRID_COLS <- 5;
 GRID_ROWS <- 4;
 STEP_TIME <- 0.65;
-SPAWN_INTERVAL <- 2.20;
+_SPAWN_INTERVAL <- 2.20;
 SPAWN_HOLD_TIME <- 1.20;
 MAX_ACTIVE <- 2;
 PACKETS_REQUIRED <- 8;
 if ( DIFFICULTY == 0 )
 {
 	GRID_COLS = 4; GRID_ROWS = 3;
-	STEP_TIME = 0.90; SPAWN_INTERVAL = 3.0; SPAWN_HOLD_TIME = 1.5; MAX_ACTIVE = 1;
+	STEP_TIME = 0.90; _SPAWN_INTERVAL = 3.0; SPAWN_HOLD_TIME = 1.5; MAX_ACTIVE = 1;
 	PACKETS_REQUIRED = 5;
 }
 else if ( DIFFICULTY == 2 )
 {
 	GRID_COLS = 6; GRID_ROWS = 4;
-	STEP_TIME = 0.50; SPAWN_INTERVAL = 1.6; SPAWN_HOLD_TIME = 1.0; MAX_ACTIVE = 3;
+	STEP_TIME = 0.50; _SPAWN_INTERVAL = 1.6; SPAWN_HOLD_TIME = 1.0; MAX_ACTIVE = 3;
 	PACKETS_REQUIRED = 12;
 }
 const LINGER_TIME = 0.7;
@@ -257,7 +257,7 @@ function SetState()
 	}
 	if ( packets == "" ) packets = "-";
 	self.SetString( 0, Phase + "|" + Delivered.tostring() + "|" + Lost.tostring() + "|" + cells + "|" + packets );
-	self.SetHackProgress( Delivered.tofloat() / PACKETS_REQUIRED );
+	NetProps.SetPropFloat( self, "m_flHackProgress", Delivered.tofloat() / PACKETS_REQUIRED );
 }
 
 function Think()
@@ -274,16 +274,16 @@ function Think()
 		if ( now >= NextSpawnTime )
 		{
 			TrySpawn();
-			NextSpawnTime = now + SPAWN_INTERVAL;
+			NextSpawnTime = now + _SPAWN_INTERVAL;
 		}
 		if ( Delivered >= PACKETS_REQUIRED )
 		{
 			Phase = "complete";
-			self.SetHackProgress( 1.0 );
+			NetProps.SetPropFloat( self, "m_flHackProgress", 1.0 );
 		}
 	}
 	SetState();
-	return 0.05;
+	return 0;
 }
 
 function Input( nInput )
