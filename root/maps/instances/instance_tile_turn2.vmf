@@ -2,12 +2,18 @@ versioninfo
 {
 	"editorversion" "400"
 	"editorbuild" "7397"
-	"mapversion" "75"
+	"mapversion" "76"
 	"formatversion" "100"
 	"prefab" "0"
 }
 visgroups
 {
+	visgroup
+	{
+		"name" "static for lighting"
+		"visgroupid" "11"
+		"color" "99 128 145"
+	}
 }
 viewsettings
 {
@@ -20,7 +26,7 @@ viewsettings
 world
 {
 	"id" "1"
-	"mapversion" "75"
+	"mapversion" "76"
 	"classname" "worldspawn"
 	"detailmaterial" "detail/detailsprites"
 	"detailvbsp" "detail.vbsp"
@@ -28604,6 +28610,7 @@ entity
 	editor
 	{
 		"color" "255 255 0"
+		"visgroupid" "11"
 		"visgroupshown" "1"
 		"visgroupautoshown" "1"
 		"logicalpos" "[1500 7500]"
@@ -28633,6 +28640,7 @@ entity
 	editor
 	{
 		"color" "255 255 0"
+		"visgroupid" "11"
 		"visgroupshown" "1"
 		"visgroupautoshown" "1"
 		"logicalpos" "[1500 7500]"
@@ -28662,6 +28670,7 @@ entity
 	editor
 	{
 		"color" "255 255 0"
+		"visgroupid" "11"
 		"visgroupshown" "1"
 		"visgroupautoshown" "1"
 		"logicalpos" "[1500 7500]"
@@ -28691,6 +28700,7 @@ entity
 	editor
 	{
 		"color" "255 255 0"
+		"visgroupid" "11"
 		"visgroupshown" "1"
 		"visgroupautoshown" "1"
 		"logicalpos" "[1500 7500]"
@@ -28720,6 +28730,7 @@ entity
 	editor
 	{
 		"color" "255 255 0"
+		"visgroupid" "11"
 		"visgroupshown" "1"
 		"visgroupautoshown" "1"
 		"logicalpos" "[1500 7500]"
@@ -28749,6 +28760,7 @@ entity
 	editor
 	{
 		"color" "255 255 0"
+		"visgroupid" "11"
 		"visgroupshown" "1"
 		"visgroupautoshown" "1"
 		"logicalpos" "[1500 7500]"
@@ -28778,6 +28790,7 @@ entity
 	editor
 	{
 		"color" "255 255 0"
+		"visgroupid" "11"
 		"visgroupshown" "1"
 		"visgroupautoshown" "1"
 		"logicalpos" "[1500 7500]"
@@ -28807,6 +28820,7 @@ entity
 	editor
 	{
 		"color" "255 255 0"
+		"visgroupid" "11"
 		"visgroupshown" "1"
 		"visgroupautoshown" "1"
 		"logicalpos" "[1500 7500]"
@@ -28836,6 +28850,7 @@ entity
 	editor
 	{
 		"color" "255 255 0"
+		"visgroupid" "11"
 		"visgroupshown" "1"
 		"visgroupautoshown" "1"
 		"logicalpos" "[1500 7500]"
@@ -28865,6 +28880,7 @@ entity
 	editor
 	{
 		"color" "255 255 0"
+		"visgroupid" "11"
 		"visgroupshown" "1"
 		"visgroupautoshown" "1"
 		"logicalpos" "[1500 7500]"
@@ -28894,6 +28910,7 @@ entity
 	editor
 	{
 		"color" "255 255 0"
+		"visgroupid" "11"
 		"visgroupshown" "1"
 		"visgroupautoshown" "1"
 		"logicalpos" "[1500 7500]"
@@ -28923,6 +28940,7 @@ entity
 	editor
 	{
 		"color" "255 255 0"
+		"visgroupid" "11"
 		"visgroupshown" "1"
 		"visgroupautoshown" "1"
 		"logicalpos" "[1500 7500]"
@@ -28952,6 +28970,7 @@ entity
 	editor
 	{
 		"color" "255 255 0"
+		"visgroupid" "11"
 		"visgroupshown" "1"
 		"visgroupautoshown" "1"
 		"logicalpos" "[1500 7500]"
@@ -28981,6 +29000,7 @@ entity
 	editor
 	{
 		"color" "255 255 0"
+		"visgroupid" "11"
 		"visgroupshown" "1"
 		"visgroupautoshown" "1"
 		"logicalpos" "[1500 7500]"
@@ -29304,6 +29324,7 @@ entity
 	editor
 	{
 		"color" "255 255 0"
+		"visgroupid" "11"
 		"visgroupshown" "1"
 		"visgroupautoshown" "1"
 		"logicalpos" "[1500 7500]"
