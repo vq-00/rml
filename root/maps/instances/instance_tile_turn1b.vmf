@@ -2,7 +2,7 @@ versioninfo
 {
 	"editorversion" "400"
 	"editorbuild" "7397"
-	"mapversion" "93"
+	"mapversion" "94"
 	"formatversion" "100"
 	"prefab" "0"
 }
@@ -14,19 +14,25 @@ visgroups
 		"visgroupid" "9"
 		"color" "202 83 80"
 	}
+	visgroup
+	{
+		"name" "old props"
+		"visgroupid" "13"
+		"color" "208 145 230"
+	}
 }
 viewsettings
 {
 	"bSnapToGrid" "1"
 	"bShowGrid" "1"
 	"bShowLogicalGrid" "0"
-	"nGridSpacing" "1"
+	"nGridSpacing" "32"
 	"bShow3DGrid" "0"
 }
 world
 {
 	"id" "1"
-	"mapversion" "93"
+	"mapversion" "94"
 	"classname" "worldspawn"
 	"detailmaterial" "detail/detailsprites"
 	"detailvbsp" "detail.vbsp"
@@ -1016,226 +1022,6 @@ world
 		editor
 		{
 			"color" "0 203 156"
-			"visgroupshown" "1"
-			"visgroupautoshown" "1"
-		}
-	}
-	group
-	{
-		"id" "3261"
-		editor
-		{
-			"color" "0 160 161"
-			"visgroupshown" "1"
-			"visgroupautoshown" "1"
-		}
-	}
-	group
-	{
-		"id" "3277"
-		editor
-		{
-			"color" "0 154 171"
-			"visgroupshown" "1"
-			"visgroupautoshown" "1"
-		}
-	}
-	group
-	{
-		"id" "3229"
-		editor
-		{
-			"color" "0 184 153"
-			"visgroupshown" "1"
-			"visgroupautoshown" "1"
-		}
-	}
-	group
-	{
-		"id" "3245"
-		editor
-		{
-			"color" "0 102 127"
-			"visgroupshown" "1"
-			"visgroupautoshown" "1"
-		}
-	}
-	group
-	{
-		"id" "3137"
-		editor
-		{
-			"color" "0 192 141"
-			"visgroupshown" "1"
-			"visgroupautoshown" "1"
-		}
-	}
-	group
-	{
-		"id" "3213"
-		editor
-		{
-			"color" "0 246 111"
-			"visgroupshown" "1"
-			"visgroupautoshown" "1"
-		}
-	}
-	group
-	{
-		"id" "3197"
-		editor
-		{
-			"color" "0 132 133"
-			"visgroupshown" "1"
-			"visgroupautoshown" "1"
-		}
-	}
-	group
-	{
-		"id" "3187"
-		editor
-		{
-			"color" "0 130 155"
-			"visgroupshown" "1"
-			"visgroupautoshown" "1"
-		}
-	}
-	group
-	{
-		"id" "3117"
-		editor
-		{
-			"color" "0 152 253"
-			"visgroupshown" "1"
-			"visgroupautoshown" "1"
-		}
-	}
-	group
-	{
-		"id" "3127"
-		editor
-		{
-			"color" "0 134 175"
-			"visgroupshown" "1"
-			"visgroupautoshown" "1"
-		}
-	}
-	group
-	{
-		"id" "3165"
-		editor
-		{
-			"color" "0 164 161"
-			"visgroupshown" "1"
-			"visgroupautoshown" "1"
-		}
-	}
-	group
-	{
-		"id" "2956"
-		editor
-		{
-			"color" "0 182 139"
-			"visgroupshown" "1"
-			"visgroupautoshown" "1"
-		}
-	}
-	group
-	{
-		"id" "3101"
-		editor
-		{
-			"color" "0 128 209"
-			"visgroupshown" "1"
-			"visgroupautoshown" "1"
-		}
-	}
-	group
-	{
-		"id" "3085"
-		editor
-		{
-			"color" "0 222 143"
-			"visgroupshown" "1"
-			"visgroupautoshown" "1"
-		}
-	}
-	group
-	{
-		"id" "2957"
-		editor
-		{
-			"color" "0 144 157"
-			"visgroupshown" "1"
-			"visgroupautoshown" "1"
-		}
-	}
-	group
-	{
-		"id" "3069"
-		editor
-		{
-			"color" "0 182 119"
-			"visgroupshown" "1"
-			"visgroupautoshown" "1"
-		}
-	}
-	group
-	{
-		"id" "2973"
-		editor
-		{
-			"color" "0 168 241"
-			"visgroupshown" "1"
-			"visgroupautoshown" "1"
-		}
-	}
-	group
-	{
-		"id" "3053"
-		editor
-		{
-			"color" "0 210 123"
-			"visgroupshown" "1"
-			"visgroupautoshown" "1"
-		}
-	}
-	group
-	{
-		"id" "3005"
-		editor
-		{
-			"color" "0 240 161"
-			"visgroupshown" "1"
-			"visgroupautoshown" "1"
-		}
-	}
-	group
-	{
-		"id" "3037"
-		editor
-		{
-			"color" "0 222 123"
-			"visgroupshown" "1"
-			"visgroupautoshown" "1"
-		}
-	}
-	group
-	{
-		"id" "3021"
-		editor
-		{
-			"color" "0 168 169"
-			"visgroupshown" "1"
-			"visgroupautoshown" "1"
-		}
-	}
-	group
-	{
-		"id" "2989"
-		editor
-		{
-			"color" "0 254 219"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -5596,7 +5382,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -5672,7 +5458,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -5748,7 +5534,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -5824,7 +5610,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -5900,7 +5686,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -5976,7 +5762,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -6052,7 +5838,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -6128,7 +5914,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -6204,7 +5990,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -6280,7 +6066,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -6356,7 +6142,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -6432,7 +6218,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -6508,7 +6294,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -6584,7 +6370,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -6660,7 +6446,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -6736,7 +6522,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -6812,7 +6598,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -6888,7 +6674,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -6964,7 +6750,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -7040,7 +6826,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -7116,7 +6902,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -7181,7 +6967,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -7246,7 +7032,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -7311,7 +7097,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -7376,7 +7162,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -7496,7 +7282,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -7561,7 +7347,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -7626,7 +7412,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -7691,7 +7477,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -7756,7 +7542,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -7821,7 +7607,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -7886,7 +7672,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -7951,7 +7737,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -8016,7 +7802,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -8136,7 +7922,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -8201,7 +7987,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -8266,7 +8052,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -8331,7 +8117,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -8396,7 +8182,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -8461,7 +8247,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -8526,7 +8312,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -8591,7 +8377,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -8656,7 +8442,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -8776,7 +8562,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -8841,7 +8627,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -8906,7 +8692,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -8971,7 +8757,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -9036,7 +8822,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -9101,7 +8887,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -9166,7 +8952,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -9231,7 +9017,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -9296,7 +9082,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -9416,7 +9202,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -9481,7 +9267,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -9546,7 +9332,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -9611,7 +9397,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -9676,7 +9462,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -9741,7 +9527,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -9806,7 +9592,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -9871,7 +9657,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -9936,7 +9722,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -10056,7 +9842,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -10121,7 +9907,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -10186,7 +9972,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -10251,7 +10037,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -10316,7 +10102,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -10381,7 +10167,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -10446,7 +10232,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -10511,7 +10297,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -10576,7 +10362,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -10696,7 +10482,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -10761,7 +10547,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -10826,7 +10612,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -10891,7 +10677,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -10956,7 +10742,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -11021,7 +10807,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -11086,7 +10872,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -11151,7 +10937,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -11216,7 +11002,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -11336,7 +11122,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -11401,7 +11187,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -11466,7 +11252,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -11531,7 +11317,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -11596,7 +11382,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -11661,7 +11447,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -11726,7 +11512,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -11791,7 +11577,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -11856,7 +11642,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -11976,7 +11762,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -12041,7 +11827,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -12106,7 +11892,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -12171,7 +11957,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -12236,7 +12022,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -12301,7 +12087,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -12366,7 +12152,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -12431,7 +12217,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -12496,7 +12282,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -12616,7 +12402,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -12681,7 +12467,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -12746,7 +12532,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -12811,7 +12597,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -12876,7 +12662,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -12941,7 +12727,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -13006,7 +12792,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -13071,7 +12857,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -13136,7 +12922,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -13256,7 +13042,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -13321,7 +13107,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -13386,7 +13172,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -13451,7 +13237,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -13516,7 +13302,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -13581,7 +13367,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -13646,7 +13432,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -13711,7 +13497,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -13776,7 +13562,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -13896,7 +13682,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -13961,7 +13747,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -14026,7 +13812,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -14091,7 +13877,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -14156,7 +13942,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -14221,7 +14007,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -14286,7 +14072,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -14351,7 +14137,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -14416,7 +14202,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -14536,7 +14322,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -14601,7 +14387,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -14666,7 +14452,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -14731,7 +14517,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -14796,7 +14582,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -14861,7 +14647,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -14926,7 +14712,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -14991,7 +14777,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -15056,7 +14842,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -15176,7 +14962,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -15241,7 +15027,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -15306,7 +15092,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -15371,7 +15157,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -15436,7 +15222,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -15501,7 +15287,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -15566,7 +15352,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -15631,7 +15417,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -15696,7 +15482,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -15816,7 +15602,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -15881,7 +15667,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -15946,7 +15732,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -16011,7 +15797,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -16076,7 +15862,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -16141,7 +15927,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -16206,7 +15992,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -16271,7 +16057,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -16336,7 +16122,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -16456,7 +16242,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -16521,7 +16307,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -16586,7 +16372,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -16651,7 +16437,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -16716,7 +16502,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -16781,7 +16567,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -16846,7 +16632,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -16911,7 +16697,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -16976,7 +16762,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -17096,7 +16882,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -17161,7 +16947,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -17226,7 +17012,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -17291,7 +17077,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -17356,7 +17142,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -17421,7 +17207,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -17486,7 +17272,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -17551,7 +17337,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -17616,7 +17402,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -17736,7 +17522,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -17801,7 +17587,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -17866,7 +17652,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -17931,7 +17717,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -17996,7 +17782,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -18061,7 +17847,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -18126,7 +17912,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -18191,7 +17977,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -18256,7 +18042,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -18376,7 +18162,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -18441,7 +18227,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -18506,7 +18292,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -18571,7 +18357,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -18636,7 +18422,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -18701,7 +18487,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -18766,7 +18552,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -18831,7 +18617,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -18896,7 +18682,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -19016,7 +18802,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -19081,7 +18867,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -19146,7 +18932,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -19211,7 +18997,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -19276,7 +19062,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -19341,7 +19127,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -19406,7 +19192,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -19471,7 +19257,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -19536,7 +19322,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -19656,7 +19442,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -19721,7 +19507,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -19786,7 +19572,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -19851,7 +19637,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -19916,7 +19702,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -19981,7 +19767,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -20046,7 +19832,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -20111,7 +19897,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -20176,7 +19962,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -20296,7 +20082,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -20361,7 +20147,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -20426,7 +20212,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -20491,7 +20277,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -20556,7 +20342,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -20621,7 +20407,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -20686,7 +20472,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -20751,7 +20537,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -20816,7 +20602,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -20936,7 +20722,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -21001,7 +20787,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -21066,7 +20852,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -21131,7 +20917,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -21196,7 +20982,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -21272,7 +21058,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -21348,7 +21134,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -21413,7 +21199,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -21478,7 +21264,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -21543,7 +21329,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -21608,7 +21394,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -21728,7 +21514,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -21793,7 +21579,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -21858,7 +21644,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -21923,7 +21709,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -21988,7 +21774,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -22053,7 +21839,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -22118,7 +21904,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -22183,7 +21969,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -22248,7 +22034,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -22313,7 +22099,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -22378,7 +22164,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -22498,7 +22284,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -22563,7 +22349,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -22628,7 +22414,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -22693,7 +22479,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -22758,7 +22544,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -22823,7 +22609,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -22943,7 +22729,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -23008,7 +22794,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -23073,7 +22859,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -23138,7 +22924,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -23203,7 +22989,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -23268,7 +23054,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -23333,7 +23119,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -23398,7 +23184,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -23463,7 +23249,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -23583,7 +23369,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -23648,7 +23434,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -23713,7 +23499,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -23778,7 +23564,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -23843,7 +23629,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -23908,14 +23694,14 @@ entity
 		}
 		editor
 		{
-			"color" "0 246 251"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
 	}
 	editor
 	{
-		"color" "0 246 251"
+		"color" "220 30 220"
 		"visgroupshown" "1"
 		"visgroupautoshown" "1"
 		"logicalpos" "[500 -7768]"
@@ -23965,46 +23751,50 @@ entity
 		"logicalpos" "[0 500]"
 	}
 }
-entity
+hidden
 {
-	"id" "5084"
-	"classname" "prop_dynamic"
-	"AlwaysTransmit" "0"
-	"angles" "0 255 90"
-	"DisableBoneFollowers" "0"
-	"disablereceiveshadows" "0"
-	"disableshadows" "0"
-	"ExplodeDamage" "0"
-	"ExplodeRadius" "0"
-	"fademaxdist" "0"
-	"fademindist" "-1"
-	"fadescale" "1"
-	"HoldAnimation" "0"
-	"MaxAnimTime" "10"
-	"maxdxlevel" "0"
-	"MinAnimTime" "5"
-	"mindxlevel" "0"
-	"model" "models/env/ryberg/outside/outside_oilpipelinestraight/outside_oilpipelinestraight.mdl"
-	"PerformanceMode" "0"
-	"pressuredelay" "0"
-	"RandomAnimation" "0"
-	"renderamt" "255"
-	"rendercolor" "220 150 220"
-	"renderfx" "0"
-	"rendermode" "0"
-	"SetBodyGroup" "0"
-	"skin" "0"
-	"solid" "6"
-	"spawnflags" "0"
-	"StartDisabled" "0"
-	"targetname" "scenery_tile_turn1b"
-	"origin" "240 16 -288"
-	editor
+	entity
 	{
-		"color" "220 30 220"
-		"visgroupshown" "1"
-		"visgroupautoshown" "1"
-		"logicalpos" "[0 11500]"
+		"id" "5084"
+		"classname" "prop_dynamic"
+		"AlwaysTransmit" "0"
+		"angles" "0 255 90"
+		"DisableBoneFollowers" "0"
+		"disablereceiveshadows" "0"
+		"disableshadows" "0"
+		"ExplodeDamage" "0"
+		"ExplodeRadius" "0"
+		"fademaxdist" "0"
+		"fademindist" "-1"
+		"fadescale" "1"
+		"HoldAnimation" "0"
+		"MaxAnimTime" "10"
+		"maxdxlevel" "0"
+		"MinAnimTime" "5"
+		"mindxlevel" "0"
+		"model" "models/env/ryberg/outside/outside_oilpipelinestraight/outside_oilpipelinestraight.mdl"
+		"PerformanceMode" "0"
+		"pressuredelay" "0"
+		"RandomAnimation" "0"
+		"renderamt" "255"
+		"rendercolor" "220 150 220"
+		"renderfx" "0"
+		"rendermode" "0"
+		"SetBodyGroup" "0"
+		"skin" "0"
+		"solid" "6"
+		"spawnflags" "0"
+		"StartDisabled" "0"
+		"targetname" "scenery_tile_turn1b"
+		"origin" "240 16 -288"
+		editor
+		{
+			"color" "220 30 220"
+			"visgroupid" "13"
+			"visgroupshown" "0"
+			"visgroupautoshown" "1"
+			"logicalpos" "[0 11500]"
+		}
 	}
 }
 entity
@@ -24031,46 +23821,50 @@ entity
 		"logicalpos" "[0 11500]"
 	}
 }
-entity
+hidden
 {
-	"id" "5986"
-	"classname" "prop_dynamic"
-	"AlwaysTransmit" "0"
-	"angles" "0 195 90"
-	"DisableBoneFollowers" "0"
-	"disablereceiveshadows" "0"
-	"disableshadows" "0"
-	"ExplodeDamage" "0"
-	"ExplodeRadius" "0"
-	"fademaxdist" "0"
-	"fademindist" "-1"
-	"fadescale" "1"
-	"HoldAnimation" "0"
-	"MaxAnimTime" "10"
-	"maxdxlevel" "0"
-	"MinAnimTime" "5"
-	"mindxlevel" "0"
-	"model" "models/env/ryberg/outside/outside_oilpipelinestraight/outside_oilpipelinestraight.mdl"
-	"PerformanceMode" "0"
-	"pressuredelay" "0"
-	"RandomAnimation" "0"
-	"renderamt" "255"
-	"rendercolor" "220 150 220"
-	"renderfx" "0"
-	"rendermode" "0"
-	"SetBodyGroup" "0"
-	"skin" "0"
-	"solid" "6"
-	"spawnflags" "0"
-	"StartDisabled" "0"
-	"targetname" "scenery_tile_turn1b"
-	"origin" "20.9667 239.751 -288"
-	editor
+	entity
 	{
-		"color" "220 30 220"
-		"visgroupshown" "1"
-		"visgroupautoshown" "1"
-		"logicalpos" "[0 11500]"
+		"id" "5986"
+		"classname" "prop_dynamic"
+		"AlwaysTransmit" "0"
+		"angles" "0 195 90"
+		"DisableBoneFollowers" "0"
+		"disablereceiveshadows" "0"
+		"disableshadows" "0"
+		"ExplodeDamage" "0"
+		"ExplodeRadius" "0"
+		"fademaxdist" "0"
+		"fademindist" "-1"
+		"fadescale" "1"
+		"HoldAnimation" "0"
+		"MaxAnimTime" "10"
+		"maxdxlevel" "0"
+		"MinAnimTime" "5"
+		"mindxlevel" "0"
+		"model" "models/env/ryberg/outside/outside_oilpipelinestraight/outside_oilpipelinestraight.mdl"
+		"PerformanceMode" "0"
+		"pressuredelay" "0"
+		"RandomAnimation" "0"
+		"renderamt" "255"
+		"rendercolor" "220 150 220"
+		"renderfx" "0"
+		"rendermode" "0"
+		"SetBodyGroup" "0"
+		"skin" "0"
+		"solid" "6"
+		"spawnflags" "0"
+		"StartDisabled" "0"
+		"targetname" "scenery_tile_turn1b"
+		"origin" "20.9667 239.751 -288"
+		editor
+		{
+			"color" "220 30 220"
+			"visgroupid" "13"
+			"visgroupshown" "0"
+			"visgroupautoshown" "1"
+			"logicalpos" "[0 11500]"
+		}
 	}
 }
 entity
@@ -24121,46 +23915,50 @@ entity
 		"logicalpos" "[0 11500]"
 	}
 }
-entity
+hidden
 {
-	"id" "6681"
-	"classname" "prop_dynamic"
-	"AlwaysTransmit" "0"
-	"angles" "0 315 90"
-	"DisableBoneFollowers" "0"
-	"disablereceiveshadows" "0"
-	"disableshadows" "0"
-	"ExplodeDamage" "0"
-	"ExplodeRadius" "0"
-	"fademaxdist" "0"
-	"fademindist" "-1"
-	"fadescale" "1"
-	"HoldAnimation" "0"
-	"MaxAnimTime" "10"
-	"maxdxlevel" "0"
-	"MinAnimTime" "5"
-	"mindxlevel" "0"
-	"model" "models/env/ryberg/outside/outside_oilpipelinestraight/outside_oilpipelinestraight.mdl"
-	"PerformanceMode" "0"
-	"pressuredelay" "0"
-	"RandomAnimation" "0"
-	"renderamt" "255"
-	"rendercolor" "220 150 220"
-	"renderfx" "0"
-	"rendermode" "0"
-	"SetBodyGroup" "0"
-	"skin" "0"
-	"solid" "6"
-	"spawnflags" "0"
-	"StartDisabled" "0"
-	"targetname" "scenery_tile_turn1b"
-	"origin" "-343.79 -333.8 -288"
-	editor
+	entity
 	{
-		"color" "220 30 220"
-		"visgroupshown" "1"
-		"visgroupautoshown" "1"
-		"logicalpos" "[0 11500]"
+		"id" "6681"
+		"classname" "prop_dynamic"
+		"AlwaysTransmit" "0"
+		"angles" "0 315 90"
+		"DisableBoneFollowers" "0"
+		"disablereceiveshadows" "0"
+		"disableshadows" "0"
+		"ExplodeDamage" "0"
+		"ExplodeRadius" "0"
+		"fademaxdist" "0"
+		"fademindist" "-1"
+		"fadescale" "1"
+		"HoldAnimation" "0"
+		"MaxAnimTime" "10"
+		"maxdxlevel" "0"
+		"MinAnimTime" "5"
+		"mindxlevel" "0"
+		"model" "models/env/ryberg/outside/outside_oilpipelinestraight/outside_oilpipelinestraight.mdl"
+		"PerformanceMode" "0"
+		"pressuredelay" "0"
+		"RandomAnimation" "0"
+		"renderamt" "255"
+		"rendercolor" "220 150 220"
+		"renderfx" "0"
+		"rendermode" "0"
+		"SetBodyGroup" "0"
+		"skin" "0"
+		"solid" "6"
+		"spawnflags" "0"
+		"StartDisabled" "0"
+		"targetname" "scenery_tile_turn1b"
+		"origin" "-343.79 -333.8 -288"
+		editor
+		{
+			"color" "220 30 220"
+			"visgroupid" "13"
+			"visgroupshown" "0"
+			"visgroupautoshown" "1"
+			"logicalpos" "[0 11500]"
+		}
 	}
 }
 entity
@@ -24187,46 +23985,50 @@ entity
 		"logicalpos" "[0 11500]"
 	}
 }
-entity
+hidden
 {
-	"id" "6823"
-	"classname" "prop_dynamic"
-	"AlwaysTransmit" "0"
-	"angles" "0 315 90"
-	"DisableBoneFollowers" "0"
-	"disablereceiveshadows" "0"
-	"disableshadows" "0"
-	"ExplodeDamage" "0"
-	"ExplodeRadius" "0"
-	"fademaxdist" "0"
-	"fademindist" "-1"
-	"fadescale" "1"
-	"HoldAnimation" "0"
-	"MaxAnimTime" "10"
-	"maxdxlevel" "0"
-	"MinAnimTime" "5"
-	"mindxlevel" "0"
-	"model" "models/env/ryberg/outside/outside_oilpipelinestraight/outside_oilpipelinestraight.mdl"
-	"PerformanceMode" "0"
-	"pressuredelay" "0"
-	"RandomAnimation" "0"
-	"renderamt" "255"
-	"rendercolor" "220 150 220"
-	"renderfx" "0"
-	"rendermode" "0"
-	"SetBodyGroup" "0"
-	"skin" "0"
-	"solid" "6"
-	"spawnflags" "0"
-	"StartDisabled" "0"
-	"targetname" "scenery_tile_turn1b"
-	"origin" "-189.967 589.019 -31"
-	editor
+	entity
 	{
-		"color" "220 30 220"
-		"visgroupshown" "1"
-		"visgroupautoshown" "1"
-		"logicalpos" "[0 11500]"
+		"id" "6823"
+		"classname" "prop_dynamic"
+		"AlwaysTransmit" "0"
+		"angles" "0 315 90"
+		"DisableBoneFollowers" "0"
+		"disablereceiveshadows" "0"
+		"disableshadows" "0"
+		"ExplodeDamage" "0"
+		"ExplodeRadius" "0"
+		"fademaxdist" "0"
+		"fademindist" "-1"
+		"fadescale" "1"
+		"HoldAnimation" "0"
+		"MaxAnimTime" "10"
+		"maxdxlevel" "0"
+		"MinAnimTime" "5"
+		"mindxlevel" "0"
+		"model" "models/env/ryberg/outside/outside_oilpipelinestraight/outside_oilpipelinestraight.mdl"
+		"PerformanceMode" "0"
+		"pressuredelay" "0"
+		"RandomAnimation" "0"
+		"renderamt" "255"
+		"rendercolor" "220 150 220"
+		"renderfx" "0"
+		"rendermode" "0"
+		"SetBodyGroup" "0"
+		"skin" "0"
+		"solid" "6"
+		"spawnflags" "0"
+		"StartDisabled" "0"
+		"targetname" "scenery_tile_turn1b"
+		"origin" "-189.967 589.019 -31"
+		editor
+		{
+			"color" "220 30 220"
+			"visgroupid" "13"
+			"visgroupshown" "0"
+			"visgroupautoshown" "1"
+			"logicalpos" "[0 11500]"
+		}
 	}
 }
 entity
@@ -24253,46 +24055,50 @@ entity
 		"logicalpos" "[0 11500]"
 	}
 }
-entity
+hidden
 {
-	"id" "7036"
-	"classname" "prop_dynamic"
-	"AlwaysTransmit" "0"
-	"angles" "0 315 90"
-	"DisableBoneFollowers" "0"
-	"disablereceiveshadows" "0"
-	"disableshadows" "0"
-	"ExplodeDamage" "0"
-	"ExplodeRadius" "0"
-	"fademaxdist" "0"
-	"fademindist" "-1"
-	"fadescale" "1"
-	"HoldAnimation" "0"
-	"MaxAnimTime" "10"
-	"maxdxlevel" "0"
-	"MinAnimTime" "5"
-	"mindxlevel" "0"
-	"model" "models/env/ryberg/outside/outside_oilpipelinestraight/outside_oilpipelinestraight.mdl"
-	"PerformanceMode" "0"
-	"pressuredelay" "0"
-	"RandomAnimation" "0"
-	"renderamt" "255"
-	"rendercolor" "220 150 220"
-	"renderfx" "0"
-	"rendermode" "0"
-	"SetBodyGroup" "0"
-	"skin" "0"
-	"solid" "6"
-	"spawnflags" "0"
-	"StartDisabled" "0"
-	"targetname" "scenery_tile_turn1b"
-	"origin" "594.033 128.249 -31"
-	editor
+	entity
 	{
-		"color" "220 30 220"
-		"visgroupshown" "1"
-		"visgroupautoshown" "1"
-		"logicalpos" "[0 11500]"
+		"id" "7036"
+		"classname" "prop_dynamic"
+		"AlwaysTransmit" "0"
+		"angles" "0 315 90"
+		"DisableBoneFollowers" "0"
+		"disablereceiveshadows" "0"
+		"disableshadows" "0"
+		"ExplodeDamage" "0"
+		"ExplodeRadius" "0"
+		"fademaxdist" "0"
+		"fademindist" "-1"
+		"fadescale" "1"
+		"HoldAnimation" "0"
+		"MaxAnimTime" "10"
+		"maxdxlevel" "0"
+		"MinAnimTime" "5"
+		"mindxlevel" "0"
+		"model" "models/env/ryberg/outside/outside_oilpipelinestraight/outside_oilpipelinestraight.mdl"
+		"PerformanceMode" "0"
+		"pressuredelay" "0"
+		"RandomAnimation" "0"
+		"renderamt" "255"
+		"rendercolor" "220 150 220"
+		"renderfx" "0"
+		"rendermode" "0"
+		"SetBodyGroup" "0"
+		"skin" "0"
+		"solid" "6"
+		"spawnflags" "0"
+		"StartDisabled" "0"
+		"targetname" "scenery_tile_turn1b"
+		"origin" "594.033 128.249 -31"
+		editor
+		{
+			"color" "220 30 220"
+			"visgroupid" "13"
+			"visgroupshown" "0"
+			"visgroupautoshown" "1"
+			"logicalpos" "[0 11500]"
+		}
 	}
 }
 entity
@@ -24319,424 +24125,464 @@ entity
 		"logicalpos" "[0 11500]"
 	}
 }
-entity
+hidden
 {
-	"id" "7107"
-	"classname" "prop_dynamic"
-	"AlwaysTransmit" "0"
-	"angles" "0 255 90"
-	"DisableBoneFollowers" "0"
-	"disablereceiveshadows" "0"
-	"disableshadows" "0"
-	"ExplodeDamage" "0"
-	"ExplodeRadius" "0"
-	"fademaxdist" "0"
-	"fademindist" "-1"
-	"fadescale" "1"
-	"HoldAnimation" "0"
-	"MaxAnimTime" "10"
-	"maxdxlevel" "0"
-	"MinAnimTime" "5"
-	"mindxlevel" "0"
-	"model" "models/env/ryberg/outside/outside_oilpipelinestraight/outside_oilpipelinestraight.mdl"
-	"PerformanceMode" "0"
-	"pressuredelay" "0"
-	"RandomAnimation" "0"
-	"renderamt" "255"
-	"rendercolor" "220 150 220"
-	"renderfx" "0"
-	"rendermode" "0"
-	"SetBodyGroup" "0"
-	"skin" "0"
-	"solid" "6"
-	"spawnflags" "0"
-	"StartDisabled" "0"
-	"targetname" "scenery_tile_turn1b"
-	"origin" "409.823 -577.951 -31"
-	editor
+	entity
 	{
-		"color" "220 30 220"
-		"visgroupshown" "1"
-		"visgroupautoshown" "1"
-		"logicalpos" "[0 11500]"
+		"id" "7107"
+		"classname" "prop_dynamic"
+		"AlwaysTransmit" "0"
+		"angles" "0 255 90"
+		"DisableBoneFollowers" "0"
+		"disablereceiveshadows" "0"
+		"disableshadows" "0"
+		"ExplodeDamage" "0"
+		"ExplodeRadius" "0"
+		"fademaxdist" "0"
+		"fademindist" "-1"
+		"fadescale" "1"
+		"HoldAnimation" "0"
+		"MaxAnimTime" "10"
+		"maxdxlevel" "0"
+		"MinAnimTime" "5"
+		"mindxlevel" "0"
+		"model" "models/env/ryberg/outside/outside_oilpipelinestraight/outside_oilpipelinestraight.mdl"
+		"PerformanceMode" "0"
+		"pressuredelay" "0"
+		"RandomAnimation" "0"
+		"renderamt" "255"
+		"rendercolor" "220 150 220"
+		"renderfx" "0"
+		"rendermode" "0"
+		"SetBodyGroup" "0"
+		"skin" "0"
+		"solid" "6"
+		"spawnflags" "0"
+		"StartDisabled" "0"
+		"targetname" "scenery_tile_turn1b"
+		"origin" "409.823 -577.951 -31"
+		editor
+		{
+			"color" "220 30 220"
+			"visgroupid" "13"
+			"visgroupshown" "0"
+			"visgroupautoshown" "1"
+			"logicalpos" "[0 11500]"
+		}
 	}
 }
-entity
+hidden
 {
-	"id" "7194"
-	"classname" "prop_dynamic"
-	"AlwaysTransmit" "0"
-	"angles" "0 315 90"
-	"DisableBoneFollowers" "0"
-	"disablereceiveshadows" "0"
-	"disableshadows" "0"
-	"ExplodeDamage" "0"
-	"ExplodeRadius" "0"
-	"fademaxdist" "0"
-	"fademindist" "-1"
-	"fadescale" "1"
-	"HoldAnimation" "0"
-	"MaxAnimTime" "10"
-	"maxdxlevel" "0"
-	"MinAnimTime" "5"
-	"mindxlevel" "0"
-	"model" "models/env/ryberg/outside/outside_oilpipelinestraight/outside_oilpipelinestraight.mdl"
-	"PerformanceMode" "0"
-	"pressuredelay" "0"
-	"RandomAnimation" "0"
-	"renderamt" "255"
-	"rendercolor" "220 150 220"
-	"renderfx" "0"
-	"rendermode" "0"
-	"SetBodyGroup" "0"
-	"skin" "0"
-	"solid" "6"
-	"spawnflags" "0"
-	"StartDisabled" "0"
-	"targetname" "scenery_tile_turn1b"
-	"origin" "-189.967 589.019 -287"
-	editor
+	entity
 	{
-		"color" "220 30 220"
-		"visgroupshown" "1"
-		"visgroupautoshown" "1"
-		"logicalpos" "[0 11500]"
+		"id" "7194"
+		"classname" "prop_dynamic"
+		"AlwaysTransmit" "0"
+		"angles" "0 315 90"
+		"DisableBoneFollowers" "0"
+		"disablereceiveshadows" "0"
+		"disableshadows" "0"
+		"ExplodeDamage" "0"
+		"ExplodeRadius" "0"
+		"fademaxdist" "0"
+		"fademindist" "-1"
+		"fadescale" "1"
+		"HoldAnimation" "0"
+		"MaxAnimTime" "10"
+		"maxdxlevel" "0"
+		"MinAnimTime" "5"
+		"mindxlevel" "0"
+		"model" "models/env/ryberg/outside/outside_oilpipelinestraight/outside_oilpipelinestraight.mdl"
+		"PerformanceMode" "0"
+		"pressuredelay" "0"
+		"RandomAnimation" "0"
+		"renderamt" "255"
+		"rendercolor" "220 150 220"
+		"renderfx" "0"
+		"rendermode" "0"
+		"SetBodyGroup" "0"
+		"skin" "0"
+		"solid" "6"
+		"spawnflags" "0"
+		"StartDisabled" "0"
+		"targetname" "scenery_tile_turn1b"
+		"origin" "-189.967 589.019 -287"
+		editor
+		{
+			"color" "220 30 220"
+			"visgroupid" "13"
+			"visgroupshown" "0"
+			"visgroupautoshown" "1"
+			"logicalpos" "[0 11500]"
+		}
 	}
 }
-entity
+hidden
 {
-	"id" "7297"
-	"classname" "prop_dynamic"
-	"AlwaysTransmit" "0"
-	"angles" "0 315 90"
-	"DisableBoneFollowers" "0"
-	"disablereceiveshadows" "0"
-	"disableshadows" "0"
-	"ExplodeDamage" "0"
-	"ExplodeRadius" "0"
-	"fademaxdist" "0"
-	"fademindist" "-1"
-	"fadescale" "1"
-	"HoldAnimation" "0"
-	"MaxAnimTime" "10"
-	"maxdxlevel" "0"
-	"MinAnimTime" "5"
-	"mindxlevel" "0"
-	"model" "models/env/ryberg/outside/outside_oilpipelinestraight/outside_oilpipelinestraight.mdl"
-	"PerformanceMode" "0"
-	"pressuredelay" "0"
-	"RandomAnimation" "0"
-	"renderamt" "255"
-	"rendercolor" "220 150 220"
-	"renderfx" "0"
-	"rendermode" "0"
-	"SetBodyGroup" "0"
-	"skin" "0"
-	"solid" "6"
-	"spawnflags" "0"
-	"StartDisabled" "0"
-	"targetname" "scenery_tile_turn1b"
-	"origin" "594.033 128.249 -287"
-	editor
+	entity
 	{
-		"color" "220 30 220"
-		"visgroupshown" "1"
-		"visgroupautoshown" "1"
-		"logicalpos" "[0 11500]"
+		"id" "7297"
+		"classname" "prop_dynamic"
+		"AlwaysTransmit" "0"
+		"angles" "0 315 90"
+		"DisableBoneFollowers" "0"
+		"disablereceiveshadows" "0"
+		"disableshadows" "0"
+		"ExplodeDamage" "0"
+		"ExplodeRadius" "0"
+		"fademaxdist" "0"
+		"fademindist" "-1"
+		"fadescale" "1"
+		"HoldAnimation" "0"
+		"MaxAnimTime" "10"
+		"maxdxlevel" "0"
+		"MinAnimTime" "5"
+		"mindxlevel" "0"
+		"model" "models/env/ryberg/outside/outside_oilpipelinestraight/outside_oilpipelinestraight.mdl"
+		"PerformanceMode" "0"
+		"pressuredelay" "0"
+		"RandomAnimation" "0"
+		"renderamt" "255"
+		"rendercolor" "220 150 220"
+		"renderfx" "0"
+		"rendermode" "0"
+		"SetBodyGroup" "0"
+		"skin" "0"
+		"solid" "6"
+		"spawnflags" "0"
+		"StartDisabled" "0"
+		"targetname" "scenery_tile_turn1b"
+		"origin" "594.033 128.249 -287"
+		editor
+		{
+			"color" "220 30 220"
+			"visgroupid" "13"
+			"visgroupshown" "0"
+			"visgroupautoshown" "1"
+			"logicalpos" "[0 11500]"
+		}
 	}
 }
-entity
+hidden
 {
-	"id" "7324"
-	"classname" "prop_dynamic"
-	"AlwaysTransmit" "0"
-	"angles" "0 255 90"
-	"DisableBoneFollowers" "0"
-	"disablereceiveshadows" "0"
-	"disableshadows" "0"
-	"ExplodeDamage" "0"
-	"ExplodeRadius" "0"
-	"fademaxdist" "0"
-	"fademindist" "-1"
-	"fadescale" "1"
-	"HoldAnimation" "0"
-	"MaxAnimTime" "10"
-	"maxdxlevel" "0"
-	"MinAnimTime" "5"
-	"mindxlevel" "0"
-	"model" "models/env/ryberg/outside/outside_oilpipelinestraight/outside_oilpipelinestraight.mdl"
-	"PerformanceMode" "0"
-	"pressuredelay" "0"
-	"RandomAnimation" "0"
-	"renderamt" "255"
-	"rendercolor" "220 150 220"
-	"renderfx" "0"
-	"rendermode" "0"
-	"SetBodyGroup" "0"
-	"skin" "0"
-	"solid" "6"
-	"spawnflags" "0"
-	"StartDisabled" "0"
-	"targetname" "scenery_tile_turn1b"
-	"origin" "409.823 -577.951 -287"
-	editor
+	entity
 	{
-		"color" "220 30 220"
-		"visgroupshown" "1"
-		"visgroupautoshown" "1"
-		"logicalpos" "[0 11500]"
+		"id" "7324"
+		"classname" "prop_dynamic"
+		"AlwaysTransmit" "0"
+		"angles" "0 255 90"
+		"DisableBoneFollowers" "0"
+		"disablereceiveshadows" "0"
+		"disableshadows" "0"
+		"ExplodeDamage" "0"
+		"ExplodeRadius" "0"
+		"fademaxdist" "0"
+		"fademindist" "-1"
+		"fadescale" "1"
+		"HoldAnimation" "0"
+		"MaxAnimTime" "10"
+		"maxdxlevel" "0"
+		"MinAnimTime" "5"
+		"mindxlevel" "0"
+		"model" "models/env/ryberg/outside/outside_oilpipelinestraight/outside_oilpipelinestraight.mdl"
+		"PerformanceMode" "0"
+		"pressuredelay" "0"
+		"RandomAnimation" "0"
+		"renderamt" "255"
+		"rendercolor" "220 150 220"
+		"renderfx" "0"
+		"rendermode" "0"
+		"SetBodyGroup" "0"
+		"skin" "0"
+		"solid" "6"
+		"spawnflags" "0"
+		"StartDisabled" "0"
+		"targetname" "scenery_tile_turn1b"
+		"origin" "409.823 -577.951 -287"
+		editor
+		{
+			"color" "220 30 220"
+			"visgroupid" "13"
+			"visgroupshown" "0"
+			"visgroupautoshown" "1"
+			"logicalpos" "[0 11500]"
+		}
 	}
 }
-entity
+hidden
 {
-	"id" "7393"
-	"classname" "prop_dynamic"
-	"AlwaysTransmit" "0"
-	"angles" "0 225 0"
-	"DisableBoneFollowers" "0"
-	"disablereceiveshadows" "0"
-	"disableshadows" "0"
-	"ExplodeDamage" "0"
-	"ExplodeRadius" "0"
-	"fademaxdist" "0"
-	"fademindist" "-1"
-	"fadescale" "1"
-	"HoldAnimation" "0"
-	"MaxAnimTime" "10"
-	"maxdxlevel" "0"
-	"MinAnimTime" "5"
-	"mindxlevel" "0"
-	"model" "models/props/de_nuke/hr_nuke/nuke_forklift/nuke_forklift_base.mdl"
-	"PerformanceMode" "0"
-	"pressuredelay" "0"
-	"RandomAnimation" "0"
-	"renderamt" "255"
-	"rendercolor" "220 190 220"
-	"renderfx" "0"
-	"rendermode" "0"
-	"SetBodyGroup" "0"
-	"skin" "0"
-	"solid" "6"
-	"spawnflags" "0"
-	"StartDisabled" "0"
-	"targetname" "scenery_tile_turn1b"
-	"origin" "-192 -160 -62.7921"
-	editor
+	entity
 	{
-		"color" "220 30 220"
-		"visgroupshown" "1"
-		"visgroupautoshown" "1"
-		"logicalpos" "[0 11500]"
+		"id" "7393"
+		"classname" "prop_dynamic"
+		"AlwaysTransmit" "0"
+		"angles" "0 225 0"
+		"DisableBoneFollowers" "0"
+		"disablereceiveshadows" "0"
+		"disableshadows" "0"
+		"ExplodeDamage" "0"
+		"ExplodeRadius" "0"
+		"fademaxdist" "0"
+		"fademindist" "-1"
+		"fadescale" "1"
+		"HoldAnimation" "0"
+		"MaxAnimTime" "10"
+		"maxdxlevel" "0"
+		"MinAnimTime" "5"
+		"mindxlevel" "0"
+		"model" "models/props/de_nuke/hr_nuke/nuke_forklift/nuke_forklift_base.mdl"
+		"PerformanceMode" "0"
+		"pressuredelay" "0"
+		"RandomAnimation" "0"
+		"renderamt" "255"
+		"rendercolor" "220 190 220"
+		"renderfx" "0"
+		"rendermode" "0"
+		"SetBodyGroup" "0"
+		"skin" "0"
+		"solid" "6"
+		"spawnflags" "0"
+		"StartDisabled" "0"
+		"targetname" "scenery_tile_turn1b"
+		"origin" "-192 -160 -62.7921"
+		editor
+		{
+			"color" "220 30 220"
+			"visgroupid" "13"
+			"visgroupshown" "0"
+			"visgroupautoshown" "1"
+			"logicalpos" "[0 11500]"
+		}
 	}
 }
-entity
+hidden
 {
-	"id" "7409"
-	"classname" "prop_dynamic"
-	"AlwaysTransmit" "0"
-	"angles" "0 225 0"
-	"DisableBoneFollowers" "0"
-	"disablereceiveshadows" "0"
-	"disableshadows" "0"
-	"ExplodeDamage" "0"
-	"ExplodeRadius" "0"
-	"fademaxdist" "0"
-	"fademindist" "-1"
-	"fadescale" "1"
-	"HoldAnimation" "0"
-	"MaxAnimTime" "10"
-	"maxdxlevel" "0"
-	"MinAnimTime" "5"
-	"mindxlevel" "0"
-	"model" "models/props/de_nuke/hr_nuke/nuke_forklift/nuke_forklift_fork.mdl"
-	"PerformanceMode" "0"
-	"pressuredelay" "0"
-	"RandomAnimation" "0"
-	"renderamt" "255"
-	"rendercolor" "220 150 220"
-	"renderfx" "0"
-	"rendermode" "0"
-	"SetBodyGroup" "0"
-	"skin" "0"
-	"solid" "6"
-	"spawnflags" "0"
-	"StartDisabled" "0"
-	"targetname" "scenery_tile_turn1b"
-	"origin" "-192 -160 -62.7921"
-	editor
+	entity
 	{
-		"color" "220 30 220"
-		"visgroupshown" "1"
-		"visgroupautoshown" "1"
-		"logicalpos" "[0 11500]"
+		"id" "7409"
+		"classname" "prop_dynamic"
+		"AlwaysTransmit" "0"
+		"angles" "0 225 0"
+		"DisableBoneFollowers" "0"
+		"disablereceiveshadows" "0"
+		"disableshadows" "0"
+		"ExplodeDamage" "0"
+		"ExplodeRadius" "0"
+		"fademaxdist" "0"
+		"fademindist" "-1"
+		"fadescale" "1"
+		"HoldAnimation" "0"
+		"MaxAnimTime" "10"
+		"maxdxlevel" "0"
+		"MinAnimTime" "5"
+		"mindxlevel" "0"
+		"model" "models/props/de_nuke/hr_nuke/nuke_forklift/nuke_forklift_fork.mdl"
+		"PerformanceMode" "0"
+		"pressuredelay" "0"
+		"RandomAnimation" "0"
+		"renderamt" "255"
+		"rendercolor" "220 150 220"
+		"renderfx" "0"
+		"rendermode" "0"
+		"SetBodyGroup" "0"
+		"skin" "0"
+		"solid" "6"
+		"spawnflags" "0"
+		"StartDisabled" "0"
+		"targetname" "scenery_tile_turn1b"
+		"origin" "-192 -160 -62.7921"
+		editor
+		{
+			"color" "220 30 220"
+			"visgroupid" "13"
+			"visgroupshown" "0"
+			"visgroupautoshown" "1"
+			"logicalpos" "[0 11500]"
+		}
 	}
 }
-entity
+hidden
 {
-	"id" "7439"
-	"classname" "prop_dynamic"
-	"AlwaysTransmit" "0"
-	"angles" "0 135 0"
-	"DisableBoneFollowers" "0"
-	"disablereceiveshadows" "0"
-	"disableshadows" "0"
-	"ExplodeDamage" "0"
-	"ExplodeRadius" "0"
-	"fademaxdist" "0"
-	"fademindist" "-1"
-	"fadescale" "1"
-	"HoldAnimation" "0"
-	"MaxAnimTime" "10"
-	"maxdxlevel" "0"
-	"MinAnimTime" "5"
-	"mindxlevel" "0"
-	"model" "models/props/miscdeco/pallet/pallet.mdl"
-	"PerformanceMode" "0"
-	"pressuredelay" "0"
-	"RandomAnimation" "0"
-	"renderamt" "255"
-	"rendercolor" "220 150 220"
-	"renderfx" "0"
-	"rendermode" "0"
-	"SetBodyGroup" "0"
-	"skin" "0"
-	"solid" "0"
-	"spawnflags" "0"
-	"StartDisabled" "0"
-	"targetname" "scenery_tile_turn1b"
-	"origin" "-112 -240 -60"
-	editor
+	entity
 	{
-		"color" "220 30 220"
-		"visgroupshown" "1"
-		"visgroupautoshown" "1"
-		"logicalpos" "[0 11500]"
+		"id" "7439"
+		"classname" "prop_dynamic"
+		"AlwaysTransmit" "0"
+		"angles" "0 135 0"
+		"DisableBoneFollowers" "0"
+		"disablereceiveshadows" "0"
+		"disableshadows" "0"
+		"ExplodeDamage" "0"
+		"ExplodeRadius" "0"
+		"fademaxdist" "0"
+		"fademindist" "-1"
+		"fadescale" "1"
+		"HoldAnimation" "0"
+		"MaxAnimTime" "10"
+		"maxdxlevel" "0"
+		"MinAnimTime" "5"
+		"mindxlevel" "0"
+		"model" "models/props/miscdeco/pallet/pallet.mdl"
+		"PerformanceMode" "0"
+		"pressuredelay" "0"
+		"RandomAnimation" "0"
+		"renderamt" "255"
+		"rendercolor" "220 150 220"
+		"renderfx" "0"
+		"rendermode" "0"
+		"SetBodyGroup" "0"
+		"skin" "0"
+		"solid" "0"
+		"spawnflags" "0"
+		"StartDisabled" "0"
+		"targetname" "scenery_tile_turn1b"
+		"origin" "-112 -240 -60"
+		editor
+		{
+			"color" "220 30 220"
+			"visgroupid" "13"
+			"visgroupshown" "0"
+			"visgroupautoshown" "1"
+			"logicalpos" "[0 11500]"
+		}
 	}
 }
-entity
+hidden
 {
-	"id" "7478"
-	"classname" "prop_dynamic"
-	"AlwaysTransmit" "0"
-	"angles" "0 135 0"
-	"DisableBoneFollowers" "0"
-	"disablereceiveshadows" "0"
-	"disableshadows" "0"
-	"ExplodeDamage" "0"
-	"ExplodeRadius" "0"
-	"fademaxdist" "0"
-	"fademindist" "-1"
-	"fadescale" "1"
-	"HoldAnimation" "0"
-	"MaxAnimTime" "10"
-	"maxdxlevel" "0"
-	"MinAnimTime" "5"
-	"mindxlevel" "0"
-	"model" "models/props/de_nuke/hr_nuke/metal_crate_001/metal_crate_002_64_low.mdl"
-	"PerformanceMode" "0"
-	"pressuredelay" "0"
-	"RandomAnimation" "0"
-	"renderamt" "255"
-	"rendercolor" "220 190 220"
-	"renderfx" "0"
-	"rendermode" "0"
-	"SetBodyGroup" "0"
-	"skin" "0"
-	"solid" "6"
-	"spawnflags" "0"
-	"StartDisabled" "0"
-	"targetname" "scenery_tile_turn1b"
-	"origin" "-132 -224 -56"
-	editor
+	entity
 	{
-		"color" "220 30 220"
-		"visgroupshown" "1"
-		"visgroupautoshown" "1"
-		"logicalpos" "[0 11500]"
+		"id" "7478"
+		"classname" "prop_dynamic"
+		"AlwaysTransmit" "0"
+		"angles" "0 135 0"
+		"DisableBoneFollowers" "0"
+		"disablereceiveshadows" "0"
+		"disableshadows" "0"
+		"ExplodeDamage" "0"
+		"ExplodeRadius" "0"
+		"fademaxdist" "0"
+		"fademindist" "-1"
+		"fadescale" "1"
+		"HoldAnimation" "0"
+		"MaxAnimTime" "10"
+		"maxdxlevel" "0"
+		"MinAnimTime" "5"
+		"mindxlevel" "0"
+		"model" "models/props/de_nuke/hr_nuke/metal_crate_001/metal_crate_002_64_low.mdl"
+		"PerformanceMode" "0"
+		"pressuredelay" "0"
+		"RandomAnimation" "0"
+		"renderamt" "255"
+		"rendercolor" "220 190 220"
+		"renderfx" "0"
+		"rendermode" "0"
+		"SetBodyGroup" "0"
+		"skin" "0"
+		"solid" "6"
+		"spawnflags" "0"
+		"StartDisabled" "0"
+		"targetname" "scenery_tile_turn1b"
+		"origin" "-132 -224 -56"
+		editor
+		{
+			"color" "220 30 220"
+			"visgroupid" "13"
+			"visgroupshown" "0"
+			"visgroupautoshown" "1"
+			"logicalpos" "[0 11500]"
+		}
 	}
 }
-entity
+hidden
 {
-	"id" "7505"
-	"classname" "prop_dynamic"
-	"AlwaysTransmit" "0"
-	"angles" "0 135 0"
-	"DisableBoneFollowers" "0"
-	"disablereceiveshadows" "0"
-	"disableshadows" "0"
-	"ExplodeDamage" "0"
-	"ExplodeRadius" "0"
-	"fademaxdist" "0"
-	"fademindist" "-1"
-	"fadescale" "1"
-	"HoldAnimation" "0"
-	"MaxAnimTime" "10"
-	"maxdxlevel" "0"
-	"MinAnimTime" "5"
-	"mindxlevel" "0"
-	"model" "models/props/de_nuke/hr_nuke/metal_crate_001/metal_crate_004_32x64_low.mdl"
-	"PerformanceMode" "0"
-	"pressuredelay" "0"
-	"RandomAnimation" "0"
-	"renderamt" "255"
-	"rendercolor" "220 190 220"
-	"renderfx" "0"
-	"rendermode" "0"
-	"SetBodyGroup" "0"
-	"skin" "0"
-	"solid" "6"
-	"spawnflags" "0"
-	"StartDisabled" "0"
-	"targetname" "scenery_tile_turn1b"
-	"origin" "-96 -260 -56"
-	editor
+	entity
 	{
-		"color" "220 30 220"
-		"visgroupshown" "1"
-		"visgroupautoshown" "1"
-		"logicalpos" "[0 11500]"
+		"id" "7505"
+		"classname" "prop_dynamic"
+		"AlwaysTransmit" "0"
+		"angles" "0 135 0"
+		"DisableBoneFollowers" "0"
+		"disablereceiveshadows" "0"
+		"disableshadows" "0"
+		"ExplodeDamage" "0"
+		"ExplodeRadius" "0"
+		"fademaxdist" "0"
+		"fademindist" "-1"
+		"fadescale" "1"
+		"HoldAnimation" "0"
+		"MaxAnimTime" "10"
+		"maxdxlevel" "0"
+		"MinAnimTime" "5"
+		"mindxlevel" "0"
+		"model" "models/props/de_nuke/hr_nuke/metal_crate_001/metal_crate_004_32x64_low.mdl"
+		"PerformanceMode" "0"
+		"pressuredelay" "0"
+		"RandomAnimation" "0"
+		"renderamt" "255"
+		"rendercolor" "220 190 220"
+		"renderfx" "0"
+		"rendermode" "0"
+		"SetBodyGroup" "0"
+		"skin" "0"
+		"solid" "6"
+		"spawnflags" "0"
+		"StartDisabled" "0"
+		"targetname" "scenery_tile_turn1b"
+		"origin" "-96 -260 -56"
+		editor
+		{
+			"color" "220 30 220"
+			"visgroupid" "13"
+			"visgroupshown" "0"
+			"visgroupautoshown" "1"
+			"logicalpos" "[0 11500]"
+		}
 	}
 }
-entity
+hidden
 {
-	"id" "7565"
-	"classname" "prop_dynamic"
-	"AlwaysTransmit" "0"
-	"angles" "0 135 0"
-	"DisableBoneFollowers" "0"
-	"disablereceiveshadows" "0"
-	"disableshadows" "0"
-	"ExplodeDamage" "0"
-	"ExplodeRadius" "0"
-	"fademaxdist" "0"
-	"fademindist" "-1"
-	"fadescale" "1"
-	"HoldAnimation" "0"
-	"MaxAnimTime" "10"
-	"maxdxlevel" "0"
-	"MinAnimTime" "5"
-	"mindxlevel" "0"
-	"model" "models/props/de_inferno/hr_i/barrel_b/barrel_b.mdl"
-	"PerformanceMode" "0"
-	"pressuredelay" "0"
-	"RandomAnimation" "0"
-	"renderamt" "255"
-	"rendercolor" "220 150 220"
-	"renderfx" "0"
-	"rendermode" "0"
-	"SetBodyGroup" "0"
-	"skin" "0"
-	"solid" "6"
-	"spawnflags" "0"
-	"StartDisabled" "0"
-	"targetname" "scenery_tile_turn1b"
-	"origin" "-211 -140 -5"
-	editor
+	entity
 	{
-		"color" "220 30 220"
-		"visgroupshown" "1"
-		"visgroupautoshown" "1"
-		"logicalpos" "[0 11500]"
+		"id" "7565"
+		"classname" "prop_dynamic"
+		"AlwaysTransmit" "0"
+		"angles" "0 135 0"
+		"DisableBoneFollowers" "0"
+		"disablereceiveshadows" "0"
+		"disableshadows" "0"
+		"ExplodeDamage" "0"
+		"ExplodeRadius" "0"
+		"fademaxdist" "0"
+		"fademindist" "-1"
+		"fadescale" "1"
+		"HoldAnimation" "0"
+		"MaxAnimTime" "10"
+		"maxdxlevel" "0"
+		"MinAnimTime" "5"
+		"mindxlevel" "0"
+		"model" "models/props/de_inferno/hr_i/barrel_b/barrel_b.mdl"
+		"PerformanceMode" "0"
+		"pressuredelay" "0"
+		"RandomAnimation" "0"
+		"renderamt" "255"
+		"rendercolor" "220 150 220"
+		"renderfx" "0"
+		"rendermode" "0"
+		"SetBodyGroup" "0"
+		"skin" "0"
+		"solid" "6"
+		"spawnflags" "0"
+		"StartDisabled" "0"
+		"targetname" "scenery_tile_turn1b"
+		"origin" "-211 -140 -5"
+		editor
+		{
+			"color" "220 30 220"
+			"visgroupid" "13"
+			"visgroupshown" "0"
+			"visgroupautoshown" "1"
+			"logicalpos" "[0 11500]"
+		}
 	}
 }
 entity
@@ -24954,7 +24800,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 225 110"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -25030,7 +24876,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 225 110"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -25106,7 +24952,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 225 110"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -25182,7 +25028,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 225 110"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -25258,7 +25104,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 225 110"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -25334,7 +25180,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 225 110"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -25410,7 +25256,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 225 110"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -25486,7 +25332,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 225 110"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -25562,7 +25408,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 225 110"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -25638,7 +25484,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 225 110"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -25714,7 +25560,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 225 110"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -25790,7 +25636,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 225 110"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -25866,7 +25712,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 225 110"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -25942,7 +25788,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 225 110"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -26018,7 +25864,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 225 110"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -26094,7 +25940,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 225 110"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -26170,7 +26016,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 225 110"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -26246,7 +26092,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 225 110"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -26322,7 +26168,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 225 110"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -26398,7 +26244,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 225 110"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -26485,7 +26331,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 225 110"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -26561,7 +26407,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 225 110"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -26637,7 +26483,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 225 110"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -26713,7 +26559,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 225 110"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -26789,7 +26635,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 225 110"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -26865,7 +26711,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 225 110"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -26941,7 +26787,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 225 110"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -27017,7 +26863,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 225 110"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -27093,7 +26939,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 225 110"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -27169,7 +27015,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 225 110"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -27245,7 +27091,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 225 110"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -27321,7 +27167,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 225 110"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -27397,7 +27243,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 225 110"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -27473,7 +27319,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 225 110"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -27549,7 +27395,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 225 110"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -27625,7 +27471,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 225 110"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -27701,7 +27547,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 225 110"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -27777,7 +27623,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 225 110"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -27853,7 +27699,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 225 110"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -27929,7 +27775,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 225 110"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -28005,7 +27851,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 225 110"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -28081,7 +27927,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 225 110"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -28157,7 +28003,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 225 110"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -28233,7 +28079,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 225 110"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -28309,7 +28155,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 225 110"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -28385,7 +28231,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 225 110"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -28461,7 +28307,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 225 110"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -28537,7 +28383,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 225 110"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -28613,7 +28459,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 225 110"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -28689,7 +28535,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 225 110"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -28765,7 +28611,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 225 110"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -28841,7 +28687,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 225 110"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -28917,7 +28763,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 225 110"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -28993,7 +28839,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 225 110"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -29069,7 +28915,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 225 110"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -29145,7 +28991,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 225 110"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -29221,7 +29067,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 225 110"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -29297,7 +29143,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 225 110"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -29373,7 +29219,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 225 110"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -29449,7 +29295,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 225 110"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -29525,7 +29371,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 225 110"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -29601,7 +29447,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 225 110"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -29897,7 +29743,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 225 110"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -30061,7 +29907,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 225 110"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -30357,7 +30203,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 225 110"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -30521,7 +30367,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 225 110"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -30597,7 +30443,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 225 110"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -30673,7 +30519,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 225 110"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -30749,7 +30595,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 225 110"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -30825,7 +30671,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 225 110"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -30901,7 +30747,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 225 110"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -30977,7 +30823,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 225 110"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -31273,7 +31119,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 225 110"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -31437,7 +31283,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 225 110"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -31733,7 +31579,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 225 110"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -31897,7 +31743,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 225 110"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -32193,7 +32039,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 225 110"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -32357,7 +32203,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 225 110"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -32653,7 +32499,7 @@ entity
 		}
 		editor
 		{
-			"color" "0 225 110"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -32817,17 +32663,58 @@ entity
 		}
 		editor
 		{
-			"color" "0 225 110"
+			"color" "220 30 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
 	}
 	editor
 	{
-		"color" "0 225 110"
+		"color" "220 30 220"
 		"visgroupshown" "1"
 		"visgroupautoshown" "1"
 		"logicalpos" "[500 10000]"
+	}
+}
+entity
+{
+	"id" "10062"
+	"classname" "prop_dynamic"
+	"AlwaysTransmit" "0"
+	"angles" "0 270 0"
+	"DisableBoneFollowers" "0"
+	"disablereceiveshadows" "0"
+	"disableshadows" "0"
+	"ExplodeDamage" "0"
+	"ExplodeRadius" "0"
+	"fademaxdist" "0"
+	"fademindist" "-1"
+	"fadescale" "1"
+	"HoldAnimation" "0"
+	"MaxAnimTime" "10"
+	"maxdxlevel" "0"
+	"MinAnimTime" "5"
+	"mindxlevel" "0"
+	"model" "models/models/merged_props/instance_tile_turn1b_merged.mdl"
+	"PerformanceMode" "0"
+	"pressuredelay" "0"
+	"RandomAnimation" "0"
+	"renderamt" "255"
+	"rendercolor" "255 255 255"
+	"renderfx" "0"
+	"rendermode" "0"
+	"SetBodyGroup" "0"
+	"skin" "0"
+	"solid" "6"
+	"StartDisabled" "0"
+	"targetname" "scenery_tile_turn1b"
+	"origin" "0 0 0"
+	editor
+	{
+		"color" "220 30 220"
+		"visgroupshown" "1"
+		"visgroupautoshown" "1"
+		"logicalpos" "[0 0]"
 	}
 }
 cameras
