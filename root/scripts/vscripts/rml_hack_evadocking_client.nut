@@ -21,6 +21,7 @@ XPos <- 130.0;
 YPos <- 760.0;
 VelX <- 0.0;
 VelY <- 0.0;
+Gas <- 1.0;
 DockX <- 850.0;
 DockY <- 170.0;
 DockingHazards_t <- [];
@@ -58,7 +59,7 @@ function PaintResetButton() {
 	PaintColorRect(RESET_BTN_X, RESET_BTN_Y + RESET_BTN_H - 2, RESET_BTN_X + RESET_BTN_W, RESET_BTN_Y + RESET_BTN_H, border);
 	PaintColorRect(RESET_BTN_X, RESET_BTN_Y, RESET_BTN_X + 2, RESET_BTN_Y + RESET_BTN_H, border);
 	PaintColorRect(RESET_BTN_X + RESET_BTN_W - 2, RESET_BTN_Y, RESET_BTN_X + RESET_BTN_W, RESET_BTN_Y + RESET_BTN_H, border);
-	PaintSmallText(RESET_BTN_X + 32, RESET_BTN_Y + 12, text, "RESET");
+	PaintSmallText(RESET_BTN_X + 16, RESET_BTN_Y + 8, text, "RESET");
 }
 
 function IsResetButton(x, y) {
@@ -76,18 +77,19 @@ function UpdateFromServer() {
 	local p = self.GetString(0);
 	if (p == "") return;
 	local f = split(p, "|");
-	if (f.len() < 9) return;
+	if (f.len() < 10) return;
 	Phase = f[0];
 	Stage = f[1].tointeger();
-	XPos = f[2].tofloat();
-	YPos = f[3].tofloat();
-	VelX = f[4].tofloat();
-	VelY = f[5].tofloat();
-	DockX = f[6].tofloat();
-	DockY = f[7].tofloat();
+	Gas = f[2].tofloat();
+	XPos = f[3].tofloat();
+	YPos = f[4].tofloat();
+	VelX = f[5].tofloat();
+	VelY = f[6].tofloat();
+	DockX = f[7].tofloat();
+	DockY = f[8].tofloat();
 	DockingHazards_t = [];
-	if (f[8] != "") {
-		local hs = split(f[8], ";");
+	if (f[9] != "") {
+		local hs = split(f[9], ";");
 		for (local i = 0; i < hs.len(); i++) {
 			local v = split(hs[i], ",");
 			if (v.len() == 3) DockingHazards_t.push([v[0].tofloat(), v[1].tofloat(), v[2].tofloat()]);
@@ -141,8 +143,8 @@ function PaintPanel(x0, y0, x1, y1) {
 function Paint() {
 	UpdateFromServer();
 	PaintBackground();
-	PaintColorText(78, 48, [104, 241, 220, 255], "EVA DOCKING // THRUSTER CONTROL");
-	PaintColorText(1210, 50, Phase == "complete" ? [83, 220, 150, 255] : [120, 180, 184, 255], "STAGE " + (Phase == "complete" ? 3 : Stage + 1).tostring() + " / 3");
+	PaintColorText(78, 42, [104, 241, 220, 255], "EVA DOCKING // THRUSTER CONTROL");
+	PaintColorText(1180, 42, Phase == "complete" ? [83, 220, 150, 255] : [120, 180, 184, 255], "STAGE " + (Phase == "complete" ? 3 : Stage + 1).tostring() + " / 3");
 	PaintResetButton();
 	PaintPanel(105, 115, 1495, 760);
 	local sx = 120 + XPos * 1.1, sy = 100 + YPos * 0.78, dx = 120 + DockX * 1.1, dy = 100 + DockY * 0.78;
@@ -156,13 +158,20 @@ function Paint() {
 	PaintColorRect(sx - 15, sy - 15, sx + 15, sy + 15, [104, 241, 220, 255]);
 	PaintColorRect(sx - 5, sy - 5, sx + 5, sy + 5, [255, 255, 255, 255]);
 	PaintPanel(105, 770, 1495, 880);
-	PaintSmallText(170, 798, [120, 180, 184, 255], "VELOCITY  X " + VelX.tointeger().tostring() + "   Y " + VelY.tointeger().tostring());
-	PaintSmallText(170, 826, [130, 180, 184, 255], "BRAKE BEFORE DOCKING");
-	PaintDirectionButton(BUTTON_UP_X, BUTTON_UP_Y, "^");
-	PaintDirectionButton(BUTTON_LEFT_X, BUTTON_ROW_Y, "<");
-	PaintDirectionButton(BUTTON_DOWN_X, BUTTON_ROW_Y, "v");
-	PaintDirectionButton(BUTTON_RIGHT_X, BUTTON_ROW_Y, ">");
+	PaintSmallText(170, 784, [130, 180, 184, 255], "GAS");
+	PaintSmallText(240, 784, GetGasColor(), ( Gas * 100.0 ).tointeger() + "%" );
+	PaintSmallText(170, 812, [120, 180, 184, 255], "VELOCITY  X " + VelX.tointeger().tostring() + "   Y " + VelY.tointeger().tostring());
+	PaintSmallText(170, 840, [130, 180, 184, 255], "BRAKE BEFORE DOCKING");
+	PaintDirectionButton(BUTTON_UP_X, BUTTON_UP_Y, "⇧");
+	PaintDirectionButton(BUTTON_LEFT_X, BUTTON_ROW_Y, "⇦");
+	PaintDirectionButton(BUTTON_DOWN_X, BUTTON_ROW_Y, "⇩");
+	PaintDirectionButton(BUTTON_RIGHT_X, BUTTON_ROW_Y, "⇨");
 	if (Phase == "complete") PaintColorText(650, 820, [83, 220, 150, 255], "ALL MODULES DOCKED");
+}
+
+function GetGasColor()
+{
+	return [ 255 * ( 1.0 - Gas ), 255 * Gas, 0, 255 ];
 }
 
 function Control(table) {
@@ -181,6 +190,7 @@ function Control(table) {
 		self.SendInput(INPUT_RESET);
 		return;
 	}
+	
 	if (Phase != "running" || !edge) return;
 	local dir = -1;
 	if (x >= BUTTON_UP_X && x <= BUTTON_UP_X + BUTTON_WIDTH &&

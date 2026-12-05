@@ -80,6 +80,7 @@ function Input( nInput )
 			Stage = paths.len() - 1;
 			NextPoint = paths[Stage].len();
 			self.SetHackProgress( 1.0 );
+			EntFireByHandle( hCompArea, "FireUser2", "", 0.0, null, null );
 		}
 	}
 	SetState();

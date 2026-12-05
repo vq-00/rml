@@ -49,7 +49,7 @@ function SetState()
 		targets += t.x.tointeger().tostring() + "," + t.y.tointeger().tostring() + "," + ( t.captured ? "1" : "0" );
 	}
 	self.SetString( 0, Phase + "|" + Stage.tostring() + "|" + CapturedCount().tostring() + "|" + targets );
-	self.SetHackProgress( Phase == "complete" ? 1.0 : ( Stage + CapturedCount().tofloat() / Targets_t.len() ) / 3.0 );
+	NetProps.SetPropFloat( self, "m_flHackProgress", Phase == "complete" ? 1.0 : ( Stage + CapturedCount().tofloat() / Targets_t.len() ) / 3.0 );
 }
 
 function StartGame()
@@ -103,6 +103,7 @@ function Input( nInput )
 					Phase = "complete";
 					Stage = 2;
 					self.SetHackProgress( 1.0 );
+					EntFireByHandle( hCompArea, "FireUser2", "", 0.0, null, null );
 				}
 				else LoadStage();
 			}

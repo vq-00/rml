@@ -2,7 +2,7 @@ versioninfo
 {
 	"editorversion" "400"
 	"editorbuild" "7397"
-	"mapversion" "27"
+	"mapversion" "29"
 	"formatversion" "100"
 	"prefab" "0"
 }
@@ -20,7 +20,7 @@ viewsettings
 world
 {
 	"id" "1"
-	"mapversion" "27"
+	"mapversion" "29"
 	"classname" "worldspawn"
 	"detailmaterial" "detail/detailsprites"
 	"detailvbsp" "detail.vbsp"
@@ -121,7 +121,7 @@ entity
 	"wait" "1"
 	connections
 	{
-		"OnComputerActivated" "hack1RunScriptCodeself.SetInteracter(activator)0-1"
+		"OnUser2" "counter_hacksAdd101"
 	}
 	solid
 	{
@@ -780,7 +780,7 @@ entity
 	"wait" "1"
 	connections
 	{
-		"OnComputerActivated" "hack2RunScriptCodeself.SetInteracter(activator)0-1"
+		"OnUser2" "counter_hacksAdd101"
 	}
 	solid
 	{
@@ -941,7 +941,7 @@ entity
 	"wait" "1"
 	connections
 	{
-		"OnComputerActivated" "hack3RunScriptCodeself.SetInteracter(activator)0-1"
+		"OnUser2" "counter_hacksAdd101"
 	}
 	solid
 	{
@@ -1102,7 +1102,7 @@ entity
 	"wait" "1"
 	connections
 	{
-		"OnComputerActivated" "hack4RunScriptCodeself.SetInteracter(activator)0-1"
+		"OnUser2" "counter_hacksAdd101"
 	}
 	solid
 	{
@@ -1263,7 +1263,7 @@ entity
 	"wait" "1"
 	connections
 	{
-		"OnComputerActivated" "hack8RunScriptCodeself.SetInteracter(activator)0-1"
+		"OnUser2" "counter_hacksAdd101"
 	}
 	solid
 	{
@@ -1424,7 +1424,7 @@ entity
 	"wait" "1"
 	connections
 	{
-		"OnComputerActivated" "hack7RunScriptCodeself.SetInteracter(activator)0-1"
+		"OnUser2" "counter_hacksAdd101"
 	}
 	solid
 	{
@@ -1585,7 +1585,7 @@ entity
 	"wait" "1"
 	connections
 	{
-		"OnComputerActivated" "hack6RunScriptCodeself.SetInteracter(activator)0-1"
+		"OnUser2" "counter_hacksAdd101"
 	}
 	solid
 	{
@@ -1746,7 +1746,7 @@ entity
 	"wait" "1"
 	connections
 	{
-		"OnComputerActivated" "hack5RunScriptCodeself.SetInteracter(activator)0-1"
+		"OnUser2" "counter_hacksAdd101"
 	}
 	solid
 	{
@@ -1907,7 +1907,7 @@ entity
 	"wait" "1"
 	connections
 	{
-		"OnComputerActivated" "hack9RunScriptCodeself.SetInteracter(activator)0-1"
+		"OnUser2" "counter_hacksAdd101"
 	}
 	solid
 	{
@@ -2068,7 +2068,7 @@ entity
 	"wait" "1"
 	connections
 	{
-		"OnComputerActivated" "hack10RunScriptCodeself.SetInteracter(activator)0-1"
+		"OnUser2" "counter_hacksAdd101"
 	}
 	solid
 	{
@@ -2229,7 +2229,7 @@ entity
 	"wait" "1"
 	connections
 	{
-		"OnComputerActivated" "hack11RunScriptCodeself.SetInteracter(activator)0-1"
+		"OnUser2" "counter_hacksAdd101"
 	}
 	solid
 	{
@@ -2390,7 +2390,7 @@ entity
 	"wait" "1"
 	connections
 	{
-		"OnComputerActivated" "hack12RunScriptCodeself.SetInteracter(activator)0-1"
+		"OnUser2" "counter_hacksAdd101"
 	}
 	solid
 	{
@@ -2551,7 +2551,7 @@ entity
 	"wait" "1"
 	connections
 	{
-		"OnComputerActivated" "hack13RunScriptCodeself.SetInteracter(activator)0-1"
+		"OnUser2" "counter_hacksAdd101"
 	}
 	solid
 	{
@@ -2712,7 +2712,7 @@ entity
 	"wait" "1"
 	connections
 	{
-		"OnComputerActivated" "hack14RunScriptCodeself.SetInteracter(activator)0-1"
+		"OnUser2" "counter_hacksAdd101"
 	}
 	solid
 	{
@@ -2873,7 +2873,7 @@ entity
 	"wait" "1"
 	connections
 	{
-		"OnComputerActivated" "hack15RunScriptCodeself.SetInteracter(activator)0-1"
+		"OnUser2" "counter_hacksAdd101"
 	}
 	solid
 	{
@@ -3034,7 +3034,7 @@ entity
 	"wait" "1"
 	connections
 	{
-		"OnComputerActivated" "hack16RunScriptCodeself.SetInteracter(activator)0-1"
+		"OnUser2" "counter_hacksAdd101"
 	}
 	solid
 	{
@@ -3175,6 +3175,66 @@ entity
 		"visgroupshown" "1"
 		"visgroupautoshown" "1"
 		"logicalpos" "[0 0]"
+	}
+}
+entity
+{
+	"id" "796"
+	"classname" "logic_auto"
+	"spawnflags" "1"
+	connections
+	{
+		"OnMapSpawn" "rd_computer_vscriptRunScriptCodehCompArea <- Entities.FindByClassnameNearest(`trigger_asw_computer_area`,self.GetOrigin(),256.0)1-1"
+	}
+	"origin" "-94.5024 -217.588 26.014"
+	editor
+	{
+		"color" "220 30 220"
+		"visgroupshown" "1"
+		"visgroupautoshown" "1"
+		"logicalpos" "[0 0]"
+	}
+}
+entity
+{
+	"id" "805"
+	"classname" "asw_objective_triggered"
+	"objectivetitle" "COmplete hacks"
+	"Optional" "1"
+	"SetMaxProgress" "16"
+	"SetProgress" "0"
+	"SetShowPercentage" "0"
+	"targetname" "obj_hacks"
+	"Visible" "1"
+	"origin" "-31.9362 -373.624 -38"
+	editor
+	{
+		"color" "220 30 220"
+		"visgroupshown" "1"
+		"visgroupautoshown" "1"
+		"logicalpos" "[0 500]"
+	}
+}
+entity
+{
+	"id" "820"
+	"classname" "math_counter"
+	"max" "16"
+	"min" "0"
+	"StartDisabled" "0"
+	"startvalue" "0"
+	"targetname" "counter_hacks"
+	connections
+	{
+		"OutValue" "obj_hacksSetProgress0-1"
+	}
+	"origin" "-32 -344 -38"
+	editor
+	{
+		"color" "220 30 220"
+		"visgroupshown" "1"
+		"visgroupautoshown" "1"
+		"logicalpos" "[0 500]"
 	}
 }
 cameras

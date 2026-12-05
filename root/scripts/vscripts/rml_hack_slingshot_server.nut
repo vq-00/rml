@@ -47,7 +47,7 @@ function SetState()
 		"|" + fields[Stage][0].tointeger().tostring() + "," + fields[Stage][1].tointeger().tostring() +
 		"," + fields[Stage][2].tointeger().tostring() + "," + fields[Stage][3].tointeger().tostring() +
 		"," + fields[Stage][4].tointeger().tostring() + "|" + trail );
-	self.SetHackProgress( Phase == "complete" ? 1.0 : Stage.tofloat() / fields.len() );
+	NetProps.SetPropFloat( self, "m_flHackProgress", Phase == "complete" ? 1.0 : Stage.tofloat() / fields.len() );
 }
 
 function Launch()
@@ -103,7 +103,8 @@ function Think()
 			{
 				Phase = "complete";
 				Flying = false;
-				self.SetHackProgress( 1.0 );
+				NetProps.SetPropFloat( self, "m_flHackProgress", 1.0 );
+				EntFireByHandle( hCompArea, "FireUser2", "", 0.0, null, null );
 			}
 			else { Stage++; Angle = 45; Power = 3; ResetShot(); }
 		}

@@ -107,6 +107,7 @@ function Input( nInput )
 		{
 			Phase = "complete";
 			self.SetHackProgress( 1.0 );
+			EntFireByHandle( hCompArea, "FireUser2", "", 0.0, null, null );
 		}
 		else { Stage++; Bonds_t = []; }
 	}
