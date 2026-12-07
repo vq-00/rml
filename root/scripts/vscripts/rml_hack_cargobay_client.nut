@@ -5,9 +5,10 @@ const INPUT_RESET = 512;
 const INPUT_PLACE = 10000;
 const INPUT_REMOVE = 90000;
 const BOARD_SIZE = 6;
-const HOLD_GRID_X = 805.0;
+const HOLD_GRID_X = 793.0;
 const HOLD_GRID_Y = 230.0;
-const HOLD_CELL_SIZE = 78.0;
+const HOLD_CELL_WIDTH = 104.0;
+const HOLD_CELL_HEIGHT = 78.0;
 const RESET_BTN_X = 1425.0;
 const RESET_BTN_Y = 30.0;
 const RESET_BTN_W = 105.0;
@@ -240,12 +241,12 @@ function PaintPanel(x0, y0, x1, y1) {
 
 function PaintPlacementPreview() {
 	if (Phase != "running" || SelectedPiece < 0 ||
-		MouseDesignX < HOLD_GRID_X || MouseDesignX >= HOLD_GRID_X + BOARD_SIZE * HOLD_CELL_SIZE ||
-		MouseDesignY < HOLD_GRID_Y || MouseDesignY >= HOLD_GRID_Y + BOARD_SIZE * HOLD_CELL_SIZE)
+		MouseDesignX < HOLD_GRID_X || MouseDesignX >= HOLD_GRID_X + BOARD_SIZE * HOLD_CELL_WIDTH ||
+		MouseDesignY < HOLD_GRID_Y || MouseDesignY >= HOLD_GRID_Y + BOARD_SIZE * HOLD_CELL_HEIGHT)
 		return;
 
-	local col = ((MouseDesignX - HOLD_GRID_X) / HOLD_CELL_SIZE).tointeger();
-	local row = ((MouseDesignY - HOLD_GRID_Y) / HOLD_CELL_SIZE).tointeger();
+	local col = ((MouseDesignX - HOLD_GRID_X) / HOLD_CELL_WIDTH).tointeger();
+	local row = ((MouseDesignY - HOLD_GRID_Y) / HOLD_CELL_HEIGHT).tointeger();
 	local valid = CanPreviewPlace(SelectedPiece, row, col, SelectedRotation);
 	local cells = GetCells(SelectedPiece, SelectedRotation);
 	local edge = valid ? [90, 235, 180, 230] : [255, 100, 86, 230];
@@ -253,9 +254,9 @@ function PaintPlacementPreview() {
 	for (local i = 0; i < cells.len(); i++) {
 		local cellRow = row + cells[i][1], cellCol = col + cells[i][0];
 		if (cellRow < 0 || cellRow >= BOARD_SIZE || cellCol < 0 || cellCol >= BOARD_SIZE) continue;
-		local x = HOLD_GRID_X + cellCol * HOLD_CELL_SIZE, y = HOLD_GRID_Y + cellRow * HOLD_CELL_SIZE;
-		PaintColorRect(x + 2, y + 2, x + 70, y + 70, edge);
-		PaintColorRect(x + 6, y + 6, x + 66, y + 66, fill);
+		local x = HOLD_GRID_X + cellCol * HOLD_CELL_WIDTH, y = HOLD_GRID_Y + cellRow * HOLD_CELL_HEIGHT;
+		PaintColorRect(x + 2, y + 2, x + HOLD_CELL_WIDTH - 8, y + HOLD_CELL_HEIGHT - 8, edge);
+		PaintColorRect(x + 6, y + 6, x + HOLD_CELL_WIDTH - 12, y + HOLD_CELL_HEIGHT - 12, fill);
 	}
 }
 
@@ -298,22 +299,25 @@ function Paint() {
 			PaintSmallText(435, oy + 30, [95, 130, 140, 255], "IN MANIFEST");
 	}
 	for (local r = 0; r < BOARD_SIZE; r++)for (local c = 0; c < BOARD_SIZE; c++) {
-		local x = HOLD_GRID_X + c * HOLD_CELL_SIZE, y = HOLD_GRID_Y + r * HOLD_CELL_SIZE;
+		local x = HOLD_GRID_X + c * HOLD_CELL_WIDTH, y = HOLD_GRID_Y + r * HOLD_CELL_HEIGHT;
 		local blocked = IsBlockedCell(r * BOARD_SIZE + c);
-		PaintColorRect(x, y, x + 72, y + 72, blocked ? [91, 48, 34, 255] : [23, 48, 58, 255]);
-		PaintColorRect(x + 3, y + 3, x + 69, y + 69, blocked ? [42, 29, 29, 255] : [8, 22, 30, 255]);
+		PaintColorRect(x, y, x + HOLD_CELL_WIDTH - 6, y + HOLD_CELL_HEIGHT - 6,
+			blocked ? [91, 48, 34, 255] : [23, 48, 58, 255]);
+		PaintColorRect(x + 3, y + 3, x + HOLD_CELL_WIDTH - 9, y + HOLD_CELL_HEIGHT - 9,
+			blocked ? [42, 29, 29, 255] : [8, 22, 30, 255]);
 		if (blocked) {
-			PaintColorRect(x + 25, y + 34, x + 47, y + 38, [185, 90, 60, 255]);
-			PaintColorRect(x + 34, y + 25, x + 38, y + 47, [185, 90, 60, 255]);
+			local centerX = x + HOLD_CELL_WIDTH * 0.5, centerY = y + HOLD_CELL_HEIGHT * 0.5;
+			PaintColorRect(centerX - 11, centerY - 2, centerX + 11, centerY + 2, [185, 90, 60, 255]);
+			PaintColorRect(centerX - 2, centerY - 11, centerX + 2, centerY + 11, [185, 90, 60, 255]);
 		}
 	}
 	for (local id = 0; id < CargoPieces_t.len(); id++)if (CargoPieces_t[id].placed) {
 		local cells = GetCells(id, CargoPieces_t[id].rotation);
 		for (local j = 0; j < cells.len(); j++) {
-			local x = HOLD_GRID_X + (CargoPieces_t[id].col + cells[j][0]) * HOLD_CELL_SIZE;
-			local y = HOLD_GRID_Y + (CargoPieces_t[id].row + cells[j][1]) * HOLD_CELL_SIZE;
-			PaintColorRect(x + 4, y + 4, x + 68, y + 68, [22, 38, 52, 255]);
-			PaintColorRect(x + 8, y + 8, x + 64, y + 64, MODULE_COLORS[id]);
+			local x = HOLD_GRID_X + (CargoPieces_t[id].col + cells[j][0]) * HOLD_CELL_WIDTH;
+			local y = HOLD_GRID_Y + (CargoPieces_t[id].row + cells[j][1]) * HOLD_CELL_HEIGHT;
+			PaintColorRect(x + 4, y + 4, x + HOLD_CELL_WIDTH - 10, y + HOLD_CELL_HEIGHT - 10, [22, 38, 52, 255]);
+			PaintColorRect(x + 12, y + 10, x + HOLD_CELL_WIDTH - 12, y + HOLD_CELL_HEIGHT - 10, MODULE_COLORS[id]);
 		}
 	}
 	PaintPlacementPreview();
@@ -352,10 +356,10 @@ function Control(table) {
 		SelectedRotation = (SelectedRotation + 1) % 4;
 		return;
 	}
-	if (newRight && x >= HOLD_GRID_X && x < HOLD_GRID_X + BOARD_SIZE * HOLD_CELL_SIZE &&
-		y >= HOLD_GRID_Y && y < HOLD_GRID_Y + BOARD_SIZE * HOLD_CELL_SIZE) {
-		local col = ((x - HOLD_GRID_X) / HOLD_CELL_SIZE).tointeger();
-		local row = ((y - HOLD_GRID_Y) / HOLD_CELL_SIZE).tointeger();
+	if (newRight && x >= HOLD_GRID_X && x < HOLD_GRID_X + BOARD_SIZE * HOLD_CELL_WIDTH &&
+		y >= HOLD_GRID_Y && y < HOLD_GRID_Y + BOARD_SIZE * HOLD_CELL_HEIGHT) {
+		local col = ((x - HOLD_GRID_X) / HOLD_CELL_WIDTH).tointeger();
+		local row = ((y - HOLD_GRID_Y) / HOLD_CELL_HEIGHT).tointeger();
 		local pieceId = FindPlacedPiece(row, col);
 		if (pieceId >= 0) self.SendInput(INPUT_REMOVE + pieceId);
 		return;
@@ -375,10 +379,10 @@ function Control(table) {
 		}
 		return;
 	}
-	if (SelectedPiece < 0 || x < HOLD_GRID_X || x >= HOLD_GRID_X + BOARD_SIZE * HOLD_CELL_SIZE ||
-		y < HOLD_GRID_Y || y >= HOLD_GRID_Y + BOARD_SIZE * HOLD_CELL_SIZE) return;
-	local col = ((x - HOLD_GRID_X) / HOLD_CELL_SIZE).tointeger();
-	local row = ((y - HOLD_GRID_Y) / HOLD_CELL_SIZE).tointeger();
+	if (SelectedPiece < 0 || x < HOLD_GRID_X || x >= HOLD_GRID_X + BOARD_SIZE * HOLD_CELL_WIDTH ||
+		y < HOLD_GRID_Y || y >= HOLD_GRID_Y + BOARD_SIZE * HOLD_CELL_HEIGHT) return;
+	local col = ((x - HOLD_GRID_X) / HOLD_CELL_WIDTH).tointeger();
+	local row = ((y - HOLD_GRID_Y) / HOLD_CELL_HEIGHT).tointeger();
 	if (row < 0 || row >= BOARD_SIZE || col < 0 || col >= BOARD_SIZE) return;
 	self.SendInput(INPUT_PLACE + SelectedPiece * 10000 + SelectedRotation * 1000 + row * 100 + col * 10);
 }
