@@ -206,7 +206,7 @@ function SetState()
 	self.SetString( 0, Phase + "|" + Stage.tostring() + "|" + PieceCount.tostring() + "|" + blocks + "|" + placements );
 	local placed = 0;
 	for ( local i = 0; i < Pieces_t.len(); i++ ) if ( Pieces_t[i].placed ) placed++;
-	self.SetHackProgress( Phase == "complete" ? 1.0 : ( Stage + placed.tofloat() / PieceCount ) / 3.0 );
+	NetProps.SetPropFloat( self, "m_flHackProgress", Phase == "complete" ? 1.0 : ( Stage + placed.tofloat() / PieceCount ) / 3.0 );
 }
 
 function StartGame()

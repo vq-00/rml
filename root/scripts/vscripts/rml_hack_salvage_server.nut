@@ -1,6 +1,7 @@
 const INPUT_START = 1;
 const INPUT_RESET = 512;
 const INPUT_CAPTURE = 1000000;
+const LOCK_SPEED_INCREASE_PER_STAGE = 0.25;
 
 Phase <- "running";
 Stage <- 0;
@@ -36,11 +37,12 @@ function LoadStage()
 function UpdateTargets()
 {
 	local now = Time();
+	local speedMultiplier = 3.0 + Stage * LOCK_SPEED_INCREASE_PER_STAGE;
 	for ( local i = 0; i < Targets_t.len(); i++ )
 	{
 		local t = Targets_t[i];
-		t.x = t.baseX + sin( now * ( 0.38 + Stage * 0.05 ) + t.phase ) * t.amp;
-		t.y = t.baseY + cos( now * ( 0.31 + Stage * 0.04 ) + t.phase ) * t.amp;
+		t.x = t.baseX + sin( now * 0.38 * speedMultiplier + t.phase ) * t.amp;
+		t.y = t.baseY + cos( now * 0.31 * speedMultiplier + t.phase ) * t.amp;
 	}
 }
 
@@ -81,7 +83,7 @@ function Think()
 		UpdateTargets();
 		SetState();
 	}
-	return 0.05;
+	return 0;
 }
 
 function Input( nInput )
