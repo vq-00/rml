@@ -191,8 +191,8 @@ function Input( nInput )
 	}
 	
 	SetState();
-	
-	self.SetHackProgress( fPercentage );
+
+	NetProps.SetPropFloat( self, "m_flHackProgress", fPercentage );
 }
 
 

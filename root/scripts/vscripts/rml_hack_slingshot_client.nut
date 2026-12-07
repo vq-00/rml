@@ -25,6 +25,8 @@ YPos <- 760.0;
 Flying <- false;
 SlingshotField_t <- [];
 TrajectoryTrail_t <- [];
+Asteroids_t <- [];
+bAsteroidImpact <- false;
 bSentStart <- false;
 bLeftMouseDown <- false;
 bHoverReset <- false;
@@ -91,6 +93,19 @@ function PlotY(worldY) {
 	return PLAYFIELD_Y + worldY / WORLD_H * PLAYFIELD_H;
 }
 
+function PaintAsteroid(asteroid) {
+	local cx = PlotX(asteroid[0]), cy = PlotY(asteroid[1]);
+	local rx = asteroid[2] * PLAYFIELD_W / WORLD_W, ry = asteroid[2] * PLAYFIELD_H / WORLD_H;
+	local rock = [110, 119, 124, 255], highlight = [157, 165, 165, 255], shadow = [55, 66, 72, 255];
+	PaintColorRect(cx - rx * 0.55, cy - ry * 0.8, cx + rx * 0.55, cy + ry * 0.8, shadow);
+	PaintColorRect(cx - rx * 0.8, cy - ry * 0.55, cx + rx * 0.8, cy + ry * 0.55, shadow);
+	PaintColorRect(cx - rx * 0.45, cy - ry * 0.65, cx + rx * 0.45, cy + ry * 0.65, rock);
+	PaintColorRect(cx - rx * 0.7, cy - ry * 0.4, cx + rx * 0.7, cy + ry * 0.4, rock);
+	PaintColorRect(cx - rx * 0.45, cy - ry * 0.45, cx + rx * 0.25, cy - ry * 0.15, highlight);
+	PaintColorRect(cx + rx * 0.1, cy + ry * 0.05, cx + rx * 0.4, cy + ry * 0.3, shadow);
+	PaintColorRect(cx - rx * 0.25, cy + ry * 0.25, cx - rx * 0.05, cy + ry * 0.4, shadow);
+}
+
 function PredictTrajectory() {
 	local points = [];
 	if (Phase != "running" || Flying || SlingshotField_t.len() != 5) return points;
@@ -135,6 +150,7 @@ function UpdateFromServer() {
 	Flying = f[6] == "1";
 	SlingshotField_t = [];
 	TrajectoryTrail_t = [];
+	Asteroids_t = [];
 	local fs = split(f[7], ",");
 	for (local i = 0; i < fs.len(); i++)SlingshotField_t.push(fs[i].tofloat());
 	if (f[8] != "" && f[8] != "-") {
@@ -144,6 +160,15 @@ function UpdateFromServer() {
 			if (xy.len() == 2) TrajectoryTrail_t.push([xy[0].tofloat(), xy[1].tofloat()]);
 		}
 	}
+	if (f.len() > 9 && f[9] != "" && f[9] != "-") {
+		local asteroids = split(f[9], ";");
+		for (local i = 0; i < asteroids.len(); i++) {
+			local values = split(asteroids[i], ",");
+			if (values.len() == 3)
+				Asteroids_t.push([values[0].tofloat(), values[1].tofloat(), values[2].tofloat()]);
+		}
+	}
+	bAsteroidImpact = f.len() > 10 && f[10] == "1";
 	if (Phase != "standby") bSentStart = true;
 }
 
@@ -196,6 +221,8 @@ function Paint() {
 	PaintColorText(1110, 30, Phase == "complete" ? [83, 220, 150, 255] : [120, 180, 184, 255], "TARGET " + (Phase == "complete" ? 3 : Stage + 1).tostring() + " / 3");
 	PaintResetButton();
 	PaintPanel(110, 125, 1490, 745);
+	PaintSmallText(PLAYFIELD_X + 18, PLAYFIELD_Y + 12, [160, 180, 184, 255],
+		"DRIFTING ASTEROIDS // CONTACT RESTARTS STAGE");
 	for (local x = PLAYFIELD_X + 260.0; x < PLAYFIELD_X + PLAYFIELD_W; x += 260.0) {
 		PaintColorRect(x, PLAYFIELD_Y, x + 1, PLAYFIELD_Y + PLAYFIELD_H, [18, 42, 52, 80]);
 	}
@@ -211,6 +238,7 @@ function Paint() {
 		PaintColorRect(tx - 48, ty - 36, tx + 48, ty + 36, [83, 220, 150, 255]);
 		PaintColorRect(tx - 29, ty - 22, tx + 29, ty + 22, [8, 22, 30, 255]);
 	}
+	for (local i = 0; i < Asteroids_t.len(); i++) PaintAsteroid(Asteroids_t[i]);
 	local preview = PredictTrajectory();
 	for (local i = 1; i < preview.len(); i++) {
 		local px = PlotX(preview[i][0]), py = PlotY(preview[i][1]);
@@ -240,6 +268,12 @@ function Paint() {
 	PaintColorText(1065 + 2, 790 - 6, [104, 241, 220, 255], "+");
 	PaintColorRect(1200, 780, 1460, 830, Flying ? [40, 42, 45, 255] : [25, 70, 45, 255]);
 	PaintColorText(1265 - 20, 790 - 6, [255, 255, 255, 255], Flying ? "IN FLIGHT" : "LAUNCH");
+	if (bAsteroidImpact) {
+		PaintColorRect(500, 395, 1100, 485, [48, 28, 20, 245]);
+		PaintColorRect(500, 395, 1100, 399, [244, 139, 73, 255]);
+		PaintCenteredText(800.0, 430.0, [255, 190, 130, 255], "ASTEROID IMPACT");
+		PaintCenteredText(800.0, 465.0, [230, 215, 198, 255], "STAGE RESTARTED");
+	}
 	if (Phase == "complete") PaintComplete();
 }
 

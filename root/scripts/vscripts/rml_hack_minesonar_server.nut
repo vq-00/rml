@@ -91,7 +91,7 @@ function SetState()
 	}
 	self.SetString( 0, Phase + "|" + Stage.tostring() + "|" + Lives.tostring() + "|" +
 		( HitPending ? "1" : "0" ) + "|" + cells );
-	self.SetHackProgress( Phase == "complete" ? 1.0 : resolved.tofloat() / CELL_COUNT );
+	NetProps.SetPropFloat( self, "m_flHackProgress", Phase == "complete" ? 1.0 : resolved.tofloat() / CELL_COUNT );
 }
 
 function Think()
@@ -159,7 +159,7 @@ function Input( nInput )
 	if ( IsSolved() )
 	{
 		Phase = "complete";
-		self.SetHackProgress( 1.0 );
+		NetProps.SetPropFloat( self, "m_flHackProgress", 1.0 );
 		EntFireByHandle( hCompArea, "FireUser2", "", 0.0, null, null );
 	}
 	SetState();

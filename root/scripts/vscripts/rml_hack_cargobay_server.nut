@@ -266,7 +266,7 @@ function Input( nInput )
 			if ( Stage + 1 >= 3 )
 			{
 				Phase = "complete";
-				self.SetHackProgress( 1.0 );
+				NetProps.SetPropFloat( self, "m_flHackProgress", 1.0 );
 				EntFireByHandle( hCompArea, "FireUser2", "", 0.0, null, null );
 			}
 			else { Stage++; LoadStage(); }

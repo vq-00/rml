@@ -2,15 +2,43 @@ const INPUT_START = 1;
 const INPUT_RESET = 512;
 const INPUT_BOND = 2048;
 
-stageValences <- [
-	[ 1, 2, 1 ],
-	[ 1, 2, 2, 1 ],
-	[ 1, 3, 1, 2, 1 ]
-];
+STAGE_ATOM_COUNTS <- [ 3, 4, 5 ];
+ATOM_MAX_VALENCES <- [ 1, 4, 2, 3, 2 ];
+stageValences <- [];
 
 Phase <- "running";
 Stage <- 0;
 Bonds_t <- [];
+
+function GeneratePuzzle()
+{
+	local previousValences = stageValences, generatedValences = [];
+	for ( local stage = 0; stage < STAGE_ATOM_COUNTS.len(); stage++ )
+	{
+		local atomCount = STAGE_ATOM_COUNTS[stage];
+		local valences = [], valid = false;
+		while ( !valid )
+		{
+			valences = [];
+			for ( local atom = 0; atom < atomCount; atom++ ) valences.push( 1 );
+			for ( local i = 0; i < atomCount - 2; i++ )
+				valences[RandomInt( 0, atomCount - 1 )]++;
+			valid = true;
+			for ( local atom = 0; atom < atomCount; atom++ )
+				if ( valences[atom] > ATOM_MAX_VALENCES[atom] ) valid = false;
+			if ( valid && stage < previousValences.len() &&
+				valences.len() == previousValences[stage].len() )
+			{
+				local same = true;
+				for ( local atom = 0; atom < atomCount; atom++ )
+					if ( valences[atom] != previousValences[stage][atom] ) same = false;
+				if ( same ) valid = false;
+			}
+		}
+		generatedValences.push( valences );
+	}
+	stageValences = generatedValences;
+}
 
 function Degree( atom )
 {
@@ -71,7 +99,8 @@ function SetState()
 	local satisfied = 0;
 	for ( local i = 0; i < stageValences[Stage].len(); i++ )
 		if ( Degree(i) == stageValences[Stage][i] ) satisfied++;
-	self.SetHackProgress( Phase == "complete" ? 1.0 : ( Stage + satisfied.tofloat() / stageValences[Stage].len() ) / 3.0 );
+	NetProps.SetPropFloat( self, "m_flHackProgress", Phase == "complete" ? 1.0 :  ( ( Stage + satisfied.tofloat() / stageValences[Stage].len() ) / 3.0 ) / 3.0 );
+	
 }
 
 function Input( nInput )
@@ -82,6 +111,7 @@ function Input( nInput )
 		Phase = "running";
 		Stage = 0;
 		Bonds_t = [];
+		GeneratePuzzle();
 		SetState();
 		return;
 	}
@@ -106,7 +136,7 @@ function Input( nInput )
 		if ( Stage + 1 >= stageValences.len() )
 		{
 			Phase = "complete";
-			self.SetHackProgress( 1.0 );
+			NetProps.SetPropFloat( self, "m_flHackProgress", 1.0 );
 			EntFireByHandle( hCompArea, "FireUser2", "", 0.0, null, null );
 		}
 		else { Stage++; Bonds_t = []; }
@@ -114,4 +144,5 @@ function Input( nInput )
 	SetState();
 }
 
+GeneratePuzzle();
 SetState();

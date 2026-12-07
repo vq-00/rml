@@ -11,12 +11,24 @@ function LoadStage()
 {
 	Targets_t = [];
 	local count = 3 + Stage * 2;
+	local slots = [
+		[ 220.0, 230.0 ], [ 500.0, 230.0 ], [ 780.0, 230.0 ],
+		[ 220.0, 450.0 ], [ 500.0, 450.0 ], [ 780.0, 450.0 ],
+		[ 220.0, 670.0 ], [ 500.0, 670.0 ], [ 780.0, 670.0 ]
+	];
+	for ( local i = slots.len() - 1; i > 0; i-- )
+	{
+		local j = RandomInt( 0, i );
+		local slot = slots[i];
+		slots[i] = slots[j];
+		slots[j] = slot;
+	}
 	for ( local i = 0; i < count; i++ )
 		Targets_t.push({
-			baseX = 180.0 + ( i % 3 ) * 310.0,
-			baseY = 250.0 + ( i % 2 ) * 300.0,
-			phase = i * 1.73 + Stage * 0.9,
-			amp = 45.0 + Stage * 12.0,
+			baseX = slots[i][0] + RandomFloat( -20.0, 20.0 ),
+			baseY = slots[i][1] + RandomFloat( -20.0, 20.0 ),
+			phase = RandomFloat( 0.0, 6.283185 ),
+			amp = RandomFloat( 30.0, 50.0 + Stage * 5.0 ),
 			x = 0.0, y = 0.0, captured = false
 		});
 }
@@ -102,7 +114,7 @@ function Input( nInput )
 				{
 					Phase = "complete";
 					Stage = 2;
-					self.SetHackProgress( 1.0 );
+					NetProps.SetPropFloat( self, "m_flHackProgress", 1.0 );
 					EntFireByHandle( hCompArea, "FireUser2", "", 0.0, null, null );
 				}
 				else LoadStage();

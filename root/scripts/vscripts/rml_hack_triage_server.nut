@@ -2,10 +2,11 @@ const INPUT_START = 1;
 const INPUT_RESET = 512;
 const INPUT_ASSIGN = 2048;
 
-caseStages <- [
-	[ [4,5,1,2], [0,1,3,0], [2,3,2,1] ],
-	[ [2,3,2,1], [0,1,4,0], [4,5,1,2], [6,7,3,0] ],
-	[ [4,5,3,2], [0,1,5,0], [8,9,2,2], [2,3,4,1], [6,7,2,0], [2,11,1,1] ]
+CASE_COUNTS <- [ 3, 4, 6 ];
+SYMPTOM_POOLS <- [
+	[ 0, 1, 6, 7 ],
+	[ 2, 3, 5, 10 ],
+	[ 4, 8, 9, 11 ]
 ];
 symptomNames <- [ "BLEEDING", "FRACTURE", "FEVER", "COUGH", "TOXIN", "RASH", "BURN", "SHOCK", "LOW O2", "CHEMICAL", "NAUSEA", "EXPOSURE" ];
 bayNames <- [ "TRAUMA", "INFECTION", "TOXICOLOGY" ];
@@ -17,15 +18,53 @@ Cases_t <- [];
 BayCounts_t <- [ 0, 0, 0 ];
 Feedback <- -1;
 
+function ShuffleArray(values)
+{
+	for ( local i = values.len() - 1; i > 0; i-- )
+	{
+		local j = RandomInt( 0, i );
+		local value = values[i];
+		values[i] = values[j];
+		values[j] = value;
+	}
+}
+
 function LoadStage()
 {
 	Cases_t = [];
 	BayCounts_t = [ 0, 0, 0 ];
-	for ( local i = 0; i < caseStages[Stage].len(); i++ )
+	local count = CASE_COUNTS[Stage];
+	local baySlots = [ 0, 0, 1, 1, 2, 2 ];
+	local acuities = [];
+	ShuffleArray( baySlots );
+	for ( local i = 1; i <= count; i++ ) acuities.push( i );
+	ShuffleArray( acuities );
+
+	local symptomPairs = [ [], [], [] ];
+	for ( local bay = 0; bay < SYMPTOM_POOLS.len(); bay++ )
 	{
-		local c = caseStages[Stage][i];
-		Cases_t.push({ symptomA = c[0], symptomB = c[1], acuity = c[2], bay = c[3], assigned = false });
+		local pool = SYMPTOM_POOLS[bay];
+		for ( local i = 0; i < pool.len(); i++ )
+			for ( local j = i + 1; j < pool.len(); j++ )
+				symptomPairs[bay].push([ pool[i], pool[j] ]);
+		ShuffleArray( symptomPairs[bay] );
 	}
+
+	local pairIndexes = [ 0, 0, 0 ];
+	for ( local i = 0; i < count; i++ )
+	{
+		local bay = baySlots[i];
+		local pair = symptomPairs[bay][pairIndexes[bay]];
+		pairIndexes[bay]++;
+		Cases_t.push({
+			symptomA = pair[0],
+			symptomB = pair[1],
+			acuity = acuities[i],
+			bay = bay,
+			assigned = false
+		});
+	}
+	ShuffleArray( Cases_t );
 }
 
 function AllAssigned()
@@ -56,7 +95,7 @@ function SetState()
 		BayCounts_t[1].tostring() + "," + BayCounts_t[2].tostring() + "|" + Feedback.tostring() + "|" + cases );
 	local assigned = 0;
 	for ( local i = 0; i < Cases_t.len(); i++ ) if ( Cases_t[i].assigned ) assigned++;
-	self.SetHackProgress( Phase == "complete" ? 1.0 : ( Stage + assigned.tofloat() / Cases_t.len() ) / 3.0 );
+	NetProps.SetPropFloat( self, "m_flHackProgress", Phase == "complete" ? 1.0 : ( Stage + assigned.tofloat() / Cases_t.len() ) / 3.0 );
 }
 
 function Input( nInput )
@@ -94,10 +133,10 @@ function Input( nInput )
 	}
 	if ( AllAssigned() )
 	{
-		if ( Stage + 1 >= caseStages.len() )
+		if ( Stage + 1 >= CASE_COUNTS.len() )
 		{
 			Phase = "complete";
-			self.SetHackProgress( 1.0 );
+			NetProps.SetPropFloat( self, "m_flHackProgress", 1.0 );
 			EntFireByHandle( hCompArea, "FireUser2", "", 0.0, null, null );
 		}
 		else { Stage++; LoadStage(); }

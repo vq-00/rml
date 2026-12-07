@@ -36,11 +36,25 @@ function GeneratePath( pointCount )
 	return result;
 }
 
+function PathsEqual( first, second )
+{
+	if ( first.len() != second.len() ) return false;
+	for ( local i = 0; i < first.len(); i++ )
+		if ( first[i][0] != second[i][0] || first[i][1] != second[i][1] ) return false;
+	return true;
+}
+
 function GeneratePaths()
 {
-	paths = [];
+	local previousPaths = paths, generatedPaths = [];
 	for ( local i = 0; i < PATH_POINT_COUNTS.len(); i++ )
-		paths.push(GeneratePath(PATH_POINT_COUNTS[i]));
+	{
+		local path = GeneratePath(PATH_POINT_COUNTS[i]);
+		while ( i < previousPaths.len() && PathsEqual(path, previousPaths[i]) )
+			path = GeneratePath(PATH_POINT_COUNTS[i]);
+		generatedPaths.push(path);
+	}
+	paths = generatedPaths;
 }
 
 function PathString()
@@ -59,7 +73,7 @@ function SetState()
 	self.SetString( 0, Phase + "|" + Stage.tostring() + "|" + NextPoint.tostring() + "|" + PathString() );
 	local done = NextPoint;
 	for ( local i = 0; i < Stage; i++ ) done += paths[i].len();
-	self.SetHackProgress( done.tofloat() / 21.0 );
+	NetProps.SetPropFloat( self, "m_flHackProgress", done.tofloat() / 21.0 );
 }
 
 function StartGame()
@@ -108,7 +122,7 @@ function Input( nInput )
 			Phase = "complete";
 			Stage = paths.len() - 1;
 			NextPoint = paths[Stage].len();
-			self.SetHackProgress( 1.0 );
+			NetProps.SetPropFloat( self, "m_flHackProgress", 1.0 );
 			EntFireByHandle( hCompArea, "FireUser2", "", 0.0, null, null );
 		}
 	}
