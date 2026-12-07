@@ -2,7 +2,7 @@ const INPUT_START = 1;
 const INPUT_RESET = 512;
 const INPUT_CAPTURE = 1000000;
 
-Phase <- "standby";
+Phase <- "running";
 Stage <- 0;
 Targets_t <- [];
 LastTick <- Time();

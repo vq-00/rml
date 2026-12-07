@@ -3,25 +3,40 @@ const INPUT_RESET = 512;
 const INPUT_REVEAL = 1000;
 const INPUT_FLAG = 2000;
 const BOARD_SIZE = 8;
+const MINE_COUNT = 8;
 CELL_COUNT <- BOARD_SIZE * BOARD_SIZE;
 
-mineLayouts <- [
-	[ 10, 21, 33, 46, 55 ],
-	[ 2, 13, 18, 27, 38, 49, 61 ],
-	[ 5, 11, 20, 26, 34, 43, 52, 59, 62 ]
-];
-
-Phase <- "standby";
+Phase <- "running";
 Stage <- 0;
+Lives <- 3;
 Cells_t <- [];
 Mines_t <- [];
+StageMinePositions_t <- [];
+HitPending <- false;
+HitResetTime <- 0.0;
+
+function GenerateStage()
+{
+	local available = [];
+	for ( local i = 0; i < CELL_COUNT; i++ ) available.push(i);
+	StageMinePositions_t = [];
+	for ( local i = 0; i < MINE_COUNT; i++ )
+	{
+		local pick = RandomInt( i, CELL_COUNT - 1 );
+		local swap = available[i];
+		available[i] = available[pick];
+		available[pick] = swap;
+		StageMinePositions_t.push(available[i]);
+	}
+}
 
 function LoadStage()
 {
 	Cells_t = [];
 	Mines_t = [];
 	for ( local i = 0; i < CELL_COUNT; i++ ) { Cells_t.push(-1); Mines_t.push(false); }
-	for ( local i = 0; i < mineLayouts[Stage].len(); i++ ) Mines_t[mineLayouts[Stage][i]] = true;
+	for ( local i = 0; i < StageMinePositions_t.len(); i++ )
+		Mines_t[StageMinePositions_t[i]] = true;
 }
 
 function AdjacentMines( idx )
@@ -67,13 +82,34 @@ function IsSolved()
 function SetState()
 {
 	local cells = "";
+	local resolved = 0;
 	for ( local i = 0; i < Cells_t.len(); i++ )
 	{
 		if ( i > 0 ) cells += ",";
 		cells += Cells_t[i].tostring();
+		if ( ( Cells_t[i] >= 0 && Cells_t[i] <= 8 ) || Cells_t[i] == -2 ) resolved++;
 	}
-	self.SetString( 0, Phase + "|" + Stage.tostring() + "|" + cells );
-	self.SetHackProgress( Phase == "complete" ? 1.0 : Stage.tofloat() / 3.0 );
+	self.SetString( 0, Phase + "|" + Stage.tostring() + "|" + Lives.tostring() + "|" +
+		( HitPending ? "1" : "0" ) + "|" + cells );
+	self.SetHackProgress( Phase == "complete" ? 1.0 : resolved.tofloat() / CELL_COUNT );
+}
+
+function Think()
+{
+	if ( HitPending && Time() >= HitResetTime )
+	{
+		HitPending = false;
+		HitResetTime = 0.0;
+		if ( Lives <= 0 )
+		{
+			Stage = 0;
+			Lives = 3;
+			GenerateStage();
+		}
+		LoadStage();
+		SetState();
+	}
+	return 0.05;
 }
 
 function Input( nInput )
@@ -83,6 +119,10 @@ function Input( nInput )
 		if ( Phase == "complete" ) return;
 		Phase = "running";
 		Stage = 0;
+		Lives = 3;
+		HitPending = false;
+		HitResetTime = 0.0;
+		GenerateStage();
 		LoadStage();
 		SetState();
 		return;
@@ -94,8 +134,21 @@ function Input( nInput )
 		return;
 	}
 	if ( Phase != "running" ) return;
+	if ( HitPending ) return;
 	if ( nInput >= INPUT_REVEAL && nInput < INPUT_REVEAL + CELL_COUNT )
-		Reveal( nInput - INPUT_REVEAL );
+	{
+		local idx = nInput - INPUT_REVEAL;
+		if ( Cells_t[idx] == -1 && Mines_t[idx] )
+		{
+			Cells_t[idx] = 9;
+			Lives--;
+			HitPending = true;
+			HitResetTime = Time() + 1.0;
+			SetState();
+			return;
+		}
+		Reveal( idx );
+	}
 	else if ( nInput >= INPUT_FLAG && nInput < INPUT_FLAG + CELL_COUNT )
 	{
 		local idx = nInput - INPUT_FLAG;
@@ -105,16 +158,14 @@ function Input( nInput )
 	else return;
 	if ( IsSolved() )
 	{
-		if ( Stage + 1 >= mineLayouts.len() )
-		{
-			Phase = "complete";
-			self.SetHackProgress( 1.0 );
-			EntFireByHandle( hCompArea, "FireUser2", "", 0.0, null, null );
-		}
-		else { Stage++; LoadStage(); }
+		Phase = "complete";
+		self.SetHackProgress( 1.0 );
+		EntFireByHandle( hCompArea, "FireUser2", "", 0.0, null, null );
 	}
 	SetState();
 }
 
+GenerateStage();
 LoadStage();
 SetState();
+AddThinkToEnt( self, "Think" );

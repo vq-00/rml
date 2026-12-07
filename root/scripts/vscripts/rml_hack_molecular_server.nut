@@ -8,7 +8,7 @@ stageValences <- [
 	[ 1, 3, 1, 2, 1 ]
 ];
 
-Phase <- "standby";
+Phase <- "running";
 Stage <- 0;
 Bonds_t <- [];
 

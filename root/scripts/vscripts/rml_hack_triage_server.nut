@@ -11,7 +11,7 @@ symptomNames <- [ "BLEEDING", "FRACTURE", "FEVER", "COUGH", "TOXIN", "RASH", "BU
 bayNames <- [ "TRAUMA", "INFECTION", "TOXICOLOGY" ];
 bayCaps <- [ 2, 2, 2 ];
 
-Phase <- "standby";
+Phase <- "running";
 Stage <- 0;
 Cases_t <- [];
 BayCounts_t <- [ 0, 0, 0 ];

@@ -11,7 +11,7 @@ fields <- [
 	[ 610.0, 610.0, 950.0, 300.0, 2300000.0 ]
 ];
 
-Phase <- "standby";
+Phase <- "running";
 Stage <- 0;
 Angle <- 45;
 Power <- 3;

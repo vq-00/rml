@@ -7,6 +7,9 @@ const RESET_BTN_X = 1425.0;
 const RESET_BTN_Y = 30.0;
 const RESET_BTN_W = 105.0;
 const RESET_BTN_H = 40.0;
+COLOR_WARN_GREEN    <- [  83, 220, 150, 255 ];
+COLOR_HEADER_TEXT   <- [ 104, 241, 220, 255 ];
+COLOR_HEADER_STATUS <- [ 120, 180, 184, 255 ];
 SYMPTOM_NAMES <- ["BLEEDING", "FRACTURE", "FEVER", "COUGH", "TOXIN", "RASH", "BURN", "SHOCK", "LOW O2", "CHEMICAL", "NAUSEA", "EXPOSURE"];
 BAY_NAMES <- ["TRAUMA", "INFECTION", "TOXICOLOGY"];
 Phase <- "standby";
@@ -49,7 +52,7 @@ function PaintResetButton() {
 	PaintColorRect(RESET_BTN_X, RESET_BTN_Y + RESET_BTN_H - 2, RESET_BTN_X + RESET_BTN_W, RESET_BTN_Y + RESET_BTN_H, border);
 	PaintColorRect(RESET_BTN_X, RESET_BTN_Y, RESET_BTN_X + 2, RESET_BTN_Y + RESET_BTN_H, border);
 	PaintColorRect(RESET_BTN_X + RESET_BTN_W - 2, RESET_BTN_Y, RESET_BTN_X + RESET_BTN_W, RESET_BTN_Y + RESET_BTN_H, border);
-	PaintSmallText(RESET_BTN_X + 32, RESET_BTN_Y + 12, text, "RESET");
+	PaintSmallText(RESET_BTN_X + 8, RESET_BTN_Y + 12, text, "RESET");
 }
 
 function IsResetButton(x, y) {
@@ -125,8 +128,8 @@ function PaintPanel(x0, y0, x1, y1) {
 function Paint() {
 	UpdateFromServer();
 	PaintBackground();
-	PaintColorText(78, 48, [104, 241, 220, 255], "MEDBAY TRIAGE // CASE ALLOCATION");
-	PaintColorText(1220, 50, Phase == "complete" ? [83, 220, 150, 255] : [120, 180, 184, 255], "ROUND " + (Phase == "complete" ? 3 : Stage + 1).tostring() + " / 3");
+	PaintColorText(78, 28, [104, 241, 220, 255], "MEDBAY TRIAGE // CASE ALLOCATION");
+	PaintColorText(1120, 28, Phase == "complete" ? [83, 220, 150, 255] : [120, 180, 184, 255], "ROUND " + (Phase == "complete" ? 3 : Stage + 1).tostring() + " / 3");
 	PaintResetButton();
 	PaintSmallText(95, 115, [130, 180, 184, 255], "READ BOTH SYMPTOMS; ASSIGN EVERY CASE TO A COMPATIBLE BAY. PRIORITIZE HIGH ACUITY.");
 	PaintPanel(80, 165, 950, 760);
@@ -134,12 +137,12 @@ function Paint() {
 	PaintColorText(105, 180, [104, 241, 220, 255], "PATIENT QUEUE");
 	PaintColorText(1005, 180, [104, 241, 220, 255], "TREATMENT BAYS");
 	for (local i = 0; i < TriageCases_t.len(); i++) {
-		local y = 225 + i * 82, c = TriageCases_t[i];
+		local y = 245 + i * 82, c = TriageCases_t[i];
 		PaintColorRect(105, y - 10, 920, y + 61, SelectedCase == i ? [22, 54, 66, 255] : [12, 30, 38, 255]);
 		PaintColorRect(115, y - 2, 123, y + 51, c.assigned ? [83, 220, 150, 255] : [240, 200, 80, 255]);
-		PaintColorText(145, y, [120, 180, 184, 255], "CASE " + (i + 1).tostring() + "  ACUITY " + c.acuity.tostring());
-		PaintSmallText(145, y + 29, [220, 232, 232, 255], SYMPTOM_NAMES[c.symA] + " + " + SYMPTOM_NAMES[c.symB]);
-		if (c.assigned) PaintColorText(730, y + 10, [83, 220, 150, 255], "STABILIZED");
+		PaintColorText(145, y - 10, [120, 180, 184, 255], "CASE " + (i + 1).tostring() + "  ACUITY " + c.acuity.tostring());
+		PaintSmallText(145 + 3, y + 36, [220, 232, 232, 255], SYMPTOM_NAMES[c.symA] + " + " + SYMPTOM_NAMES[c.symB]);
+		if (c.assigned) PaintColorText(730 - 80, y + 4, [83, 220, 150, 255], "STABILIZED");
 		else if (Feedback == i + 100) PaintColorText(735, y + 10, [240, 100, 90, 255], "ACUITY ORDER");
 		else if (Feedback == i) PaintColorText(735, y + 10, [240, 100, 90, 255], "RECHECK BAY");
 	}
@@ -152,7 +155,45 @@ function Paint() {
 		PaintSmallText(1040, y + 78, [130, 180, 184, 255], b == 0 ? "BLEED / FRACTURE / BURN" : (b == 1 ? "FEVER / RESPIRATORY" : "TOXIN / CHEMICAL"));
 	}
 	PaintSmallText(110, 790, [120, 180, 184, 255], SelectedCase >= 0 ? "SELECTED CASE " + (SelectedCase + 1).tostring() + " - CLICK A BAY" : "SELECT A CASE, THEN ASSIGN IT TO A BAY");
-	if (Phase == "complete") PaintColorText(620, 830, [83, 220, 150, 255], "ALL PATIENTS STABILIZED");
+	
+	if (Phase == "complete") {
+		local view = GetDesignView();
+		PaintComplete( view )
+	}
+}
+
+function GetDesignView()
+{
+	local viewW = ScreenHeight().tofloat() * 0.65 * 1024.0 / 768.0;
+	local viewH = ScreenHeight().tofloat() * 0.65;
+	return [ 0.0, 0.0, viewW, viewH ];
+}
+
+function X( view, value ) { return view[0] + value / DESIGN_W * view[2]; }
+function Y( view, value ) { return view[1] + value / DESIGN_H * view[3]; }
+
+function PaintColorRect2( view, x0, y0, x1, y1, color )
+{
+	self.PaintRectangle( X( view, x0 ), Y( view, y0 ), X( view, x1 ), Y( view, y1 ),
+		color[0], color[1], color[2], color[3] );
+}
+
+function PaintComplete( view )
+{
+	local x0 = 350, x1 = 1250, y0 = 90, y1 = 176;
+	PaintColorRect2( view, x0, y0, x1, y1, [ 8, 45, 42, 250 ] );
+	PaintColorRect2( view, x0, y0, x1, y0 + 3, COLOR_WARN_GREEN );
+	PaintColorRect2( view, x0, y1 - 3, x1, y1, COLOR_WARN_GREEN );
+	PaintCenteredText( view, ( x0 + x1 ) * 0.5, y0 + 26, COLOR_HEADER_TEXT, "ALL PATIENTS STABILIZED" );
+	PaintCenteredText( view, ( x0 + x1 ) * 0.5, y0 + 62, COLOR_HEADER_STATUS, "GOOD JOB" );
+}
+
+function PaintCenteredText( view, cx, cy, color, text )
+{
+	local w = self.GetTextWide( FONT_DEFAULTLARGE, text );
+	local h = self.GetFontTall( FONT_DEFAULTLARGE );
+	self.PaintText( X( view, cx ) - w * 0.5, Y( view, cy ) - h * 0.5,
+		color[0], color[1], color[2], color[3], FONT_DEFAULTLARGE, text );
 }
 
 function Control(table) {

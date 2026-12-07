@@ -13,35 +13,36 @@ shapeDefs <- [
 	[ [0,0], [0,1], [1,1], [2,1], [2,2] ]
 ];
 
-Phase <- "standby";
+Phase <- "running";
 Stage <- 0;
 PieceCount <- 3;
 Pieces_t <- [];
 Blocked_t <- [];
 
-function LoadStage()
+function ShuffleArray(values)
 {
-	PieceCount = 4 + Stage;
-	Pieces_t = [];
-	for ( local i = 0; i < PieceCount; i++ )
-		Pieces_t.push({ shape = shapeDefs[i], placed = false, row = 0, col = 0, rotation = 0 });
-	Blocked_t = [];
-	if ( Stage >= 1 ) Blocked_t = [ 8, 20 ];
-	if ( Stage >= 2 ) Blocked_t = [ 8, 14, 20, 26 ];
+	for ( local i = values.len() - 1; i > 0; i-- )
+	{
+		local j = RandomInt( 0, i );
+		local value = values[i];
+		values[i] = values[j];
+		values[j] = value;
+	}
 }
 
-function GetCells( piece, rotation )
+function GetShapeCells( shapeId, rotation )
 {
+	local shape = shapeDefs[shapeId];
 	local result = [];
 	local maxX = 0, maxY = 0;
-	for ( local i = 0; i < piece.shape.len(); i++ )
+	for ( local i = 0; i < shape.len(); i++ )
 	{
-		if ( piece.shape[i][0] > maxX ) maxX = piece.shape[i][0];
-		if ( piece.shape[i][1] > maxY ) maxY = piece.shape[i][1];
+		if ( shape[i][0] > maxX ) maxX = shape[i][0];
+		if ( shape[i][1] > maxY ) maxY = shape[i][1];
 	}
-	for ( local i = 0; i < piece.shape.len(); i++ )
+	for ( local i = 0; i < shape.len(); i++ )
 	{
-		local x = piece.shape[i][0], y = piece.shape[i][1];
+		local x = shape[i][0], y = shape[i][1];
 		local currentMaxX = maxX, currentMaxY = maxY;
 		for ( local r = 0; r < rotation; r++ )
 		{
@@ -54,6 +55,107 @@ function GetCells( piece, rotation )
 		result.push([x,y]);
 	}
 	return result;
+}
+
+function GetCells( piece, rotation )
+{
+	return GetShapeCells( piece.shape, rotation );
+}
+
+function FindPacking( order, depth, occupied )
+{
+	if ( depth >= order.len() ) return true;
+
+	local pieceId = order[depth];
+	local rotations = [ 0, 1, 2, 3 ];
+	local positions = [];
+	for ( local i = 0; i < BOARD_SIZE * BOARD_SIZE; i++ ) positions.push( i );
+	ShuffleArray( rotations );
+	ShuffleArray( positions );
+
+	for ( local i = 0; i < rotations.len(); i++ )
+	{
+		local rotation = rotations[i];
+		local cells = GetShapeCells( Pieces_t[pieceId].shape, rotation );
+		for ( local j = 0; j < positions.len(); j++ )
+		{
+			local row = ( positions[j] / BOARD_SIZE ).tointeger();
+			local col = positions[j] % BOARD_SIZE;
+			local cellIndexes = [];
+			local fits = true;
+			for ( local k = 0; k < cells.len(); k++ )
+			{
+				local cellRow = row + cells[k][1], cellCol = col + cells[k][0];
+				if ( cellRow >= BOARD_SIZE || cellCol >= BOARD_SIZE )
+				{
+					fits = false;
+					break;
+				}
+				local index = cellRow * BOARD_SIZE + cellCol;
+				if ( occupied[index] )
+				{
+					fits = false;
+					break;
+				}
+				cellIndexes.push( index );
+			}
+			if ( !fits ) continue;
+
+			for ( local k = 0; k < cellIndexes.len(); k++ ) occupied[cellIndexes[k]] = true;
+			if ( FindPacking( order, depth + 1, occupied ) ) return true;
+			for ( local k = 0; k < cellIndexes.len(); k++ ) occupied[cellIndexes[k]] = false;
+		}
+	}
+	return false;
+}
+
+function LoadStage()
+{
+	PieceCount = 4 + Stage;
+	local shapeIds = [ 0, 1, 2, 3, 4, 5 ];
+	ShuffleArray( shapeIds );
+	Pieces_t = [];
+	local order = [];
+	for ( local i = 0; i < PieceCount; i++ )
+	{
+		Pieces_t.push({
+			shape = shapeIds[i],
+			placed = false,
+			row = 0,
+			col = 0,
+			rotation = RandomInt( 0, 3 )
+		});
+		order.push( i );
+	}
+
+	for ( local i = 0; i < order.len(); i++ )
+	{
+		for ( local j = i + 1; j < order.len(); j++ )
+		{
+			local first = shapeDefs[Pieces_t[order[i]].shape].len();
+			local second = shapeDefs[Pieces_t[order[j]].shape].len();
+			if ( second > first )
+			{
+				local id = order[i];
+				order[i] = order[j];
+				order[j] = id;
+			}
+		}
+	}
+
+	local occupied = [];
+	for ( local i = 0; i < BOARD_SIZE * BOARD_SIZE; i++ ) occupied.push( false );
+	if ( !FindPacking( order, 0, occupied ) )
+		throw "Cargo Bay could not generate a solvable hold layout";
+
+	local emptyCells = [];
+	for ( local i = 0; i < occupied.len(); i++ )
+		if ( !occupied[i] ) emptyCells.push( i );
+	ShuffleArray( emptyCells );
+	Blocked_t = [];
+	local blockedCount = Stage + 2;
+	if ( blockedCount > emptyCells.len() ) blockedCount = emptyCells.len();
+	for ( local i = 0; i < blockedCount; i++ ) Blocked_t.push( emptyCells[i] );
 }
 
 function IsBlocked( row, col )
@@ -91,8 +193,8 @@ function SetState()
 	{
 		if ( i > 0 ) placements += ";";
 		local p = Pieces_t[i];
-		placements += ( p.placed ? "1" : "0" ) + "," + p.row.tostring() + "," +
-			p.col.tostring() + "," + p.rotation.tostring();
+		placements += p.shape.tostring() + "," + ( p.placed ? "1" : "0" ) + "," +
+			p.row.tostring() + "," + p.col.tostring() + "," + p.rotation.tostring();
 	}
 	local blocks = "";
 	for ( local i = 0; i < Blocked_t.len(); i++ )
@@ -134,8 +236,12 @@ function Input( nInput )
 	if ( Phase != "running" ) return;
 	if ( nInput >= INPUT_REMOVE && nInput < INPUT_REMOVE + PieceCount )
 	{
-		Pieces_t[nInput - INPUT_REMOVE].placed = false;
-		SetState();
+		local pieceId = nInput - INPUT_REMOVE;
+		if ( Pieces_t[pieceId].placed )
+		{
+			Pieces_t[pieceId].placed = false;
+			SetState();
+		}
 		return;
 	}
 	if ( nInput < INPUT_PLACE || nInput >= INPUT_REMOVE ) return;
@@ -146,6 +252,7 @@ function Input( nInput )
 	local row = ( details / 100 ).tointeger() % 10;
 	local col = ( details / 10 ).tointeger() % 10;
 	if ( id < 0 || id >= PieceCount || rotation > 3 || row >= BOARD_SIZE || col >= BOARD_SIZE ) return;
+	if ( Pieces_t[id].placed ) return;
 	if ( CanPlace(id,row,col,rotation) )
 	{
 		Pieces_t[id].placed = true;

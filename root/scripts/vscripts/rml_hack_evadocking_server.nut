@@ -5,7 +5,7 @@ const INPUT_THRUST = 2048;
 docks <- [];
 hazards <- [];
 
-Phase <- "standby";
+Phase <- "running";
 Stage <- 0;
 XPos <- 130.0;
 YPos <- 420.0;

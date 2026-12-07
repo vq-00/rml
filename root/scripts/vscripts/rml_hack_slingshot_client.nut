@@ -11,6 +11,7 @@ const PLAYFIELD_W = 1300.0;
 const PLAYFIELD_H = 570.0;
 const WORLD_W = 1200.0;
 const WORLD_H = 900.0;
+const AIM_PREVIEW_STEPS = 40;
 const RESET_BTN_X = 1425.0;
 const RESET_BTN_Y = 30.0;
 const RESET_BTN_W = 105.0;
@@ -48,6 +49,22 @@ function PaintSmallText(x, y, c, s) {
 	self.PaintText(DesignX(x), DesignY(y), c[0], c[1], c[2], c[3], FONT_SMALL, s);
 }
 
+function PaintCenteredText(cx, cy, c, s) {
+	local textW = self.GetTextWide(FONT_DEFAULTLARGE, s);
+	local textH = self.GetFontTall(FONT_DEFAULTLARGE);
+	self.PaintText(DesignX(cx) - textW * 0.5, DesignY(cy) - textH * 0.5,
+		c[0], c[1], c[2], c[3], FONT_DEFAULTLARGE, s);
+}
+
+function PaintComplete() {
+	local x0 = 300.0, x1 = 1300.0, y0 = 385.0, y1 = 515.0;
+	PaintColorRect(x0, y0, x1, y1, [8, 45, 42, 250]);
+	PaintColorRect(x0, y0, x1, y0 + 4, [83, 220, 150, 255]);
+	PaintColorRect(x0, y1 - 4, x1, y1, [83, 220, 150, 255]);
+	PaintCenteredText(800.0, 425.0, [104, 241, 220, 255], "TARGETS ACQUIRED");
+	PaintCenteredText(800.0, 475.0, [160, 220, 195, 255], "ALL PROBES ON TARGET");
+}
+
 function PaintResetButton() {
 	local disabled = Phase == "complete";
 	local bg = disabled ? [28, 32, 35, 255] : (bHoverReset ? [140, 55, 55, 255] : [75, 30, 30, 255]);
@@ -58,7 +75,7 @@ function PaintResetButton() {
 	PaintColorRect(RESET_BTN_X, RESET_BTN_Y + RESET_BTN_H - 2, RESET_BTN_X + RESET_BTN_W, RESET_BTN_Y + RESET_BTN_H, border);
 	PaintColorRect(RESET_BTN_X, RESET_BTN_Y, RESET_BTN_X + 2, RESET_BTN_Y + RESET_BTN_H, border);
 	PaintColorRect(RESET_BTN_X + RESET_BTN_W - 2, RESET_BTN_Y, RESET_BTN_X + RESET_BTN_W, RESET_BTN_Y + RESET_BTN_H, border);
-	PaintSmallText(RESET_BTN_X + 32, RESET_BTN_Y + 12, text, "RESET");
+	PaintSmallText(RESET_BTN_X + 8, RESET_BTN_Y + 12, text, "RESET");
 }
 
 function IsResetButton(x, y) {
@@ -72,6 +89,36 @@ function PlotX(worldX) {
 
 function PlotY(worldY) {
 	return PLAYFIELD_Y + worldY / WORLD_H * PLAYFIELD_H;
+}
+
+function PredictTrajectory() {
+	local points = [];
+	if (Phase != "running" || Flying || SlingshotField_t.len() != 5) return points;
+
+	local x = 120.0, y = 760.0;
+	local radians = Angle.tofloat() * 3.14159265 / 180.0;
+	local speed = 120.0 + Power * 45.0;
+	local vx = cos(radians) * speed, vy = -sin(radians) * speed;
+	points.push([x, y]);
+
+	for (local i = 0; i < AIM_PREVIEW_STEPS; i++) {
+		local dx = SlingshotField_t[0] - x, dy = SlingshotField_t[1] - y;
+		local distSq = dx * dx + dy * dy;
+		if (distSq < 100.0) distSq = 100.0;
+		local dist = sqrt(distSq);
+		local accel = SlingshotField_t[4] / distSq;
+		vx += dx / dist * accel * 0.05;
+		vy += dy / dist * accel * 0.05;
+		x += vx * 0.05;
+		y += vy * 0.05;
+
+		local tx = x - SlingshotField_t[2], ty = y - SlingshotField_t[3];
+		if (x < 0.0 || x > WORLD_W || y < 0.0 || y > WORLD_H) break;
+		local atTarget = tx * tx + ty * ty < 48.0 * 48.0;
+		if (i % 2 == 0 || atTarget) points.push([x, y]);
+		if (atTarget) break;
+	}
+	return points;
 }
 
 function UpdateFromServer() {
@@ -145,8 +192,8 @@ function PaintPanel(x0, y0, x1, y1) {
 function Paint() {
 	UpdateFromServer();
 	PaintBackground();
-	PaintColorText(78, 48, [104, 241, 220, 255], "ORBITAL SLINGSHOT // GRAVITY LAB");
-	PaintColorText(1210, 50, Phase == "complete" ? [83, 220, 150, 255] : [120, 180, 184, 255], "TARGET " + (Phase == "complete" ? 3 : Stage + 1).tostring() + " / 3");
+	PaintColorText(78, 28, [104, 241, 220, 255], "ORBITAL SLINGSHOT // GRAVITY LAB");
+	PaintColorText(1110, 30, Phase == "complete" ? [83, 220, 150, 255] : [120, 180, 184, 255], "TARGET " + (Phase == "complete" ? 3 : Stage + 1).tostring() + " / 3");
 	PaintResetButton();
 	PaintPanel(110, 125, 1490, 745);
 	for (local x = PLAYFIELD_X + 260.0; x < PLAYFIELD_X + PLAYFIELD_W; x += 260.0) {
@@ -164,6 +211,11 @@ function Paint() {
 		PaintColorRect(tx - 48, ty - 36, tx + 48, ty + 36, [83, 220, 150, 255]);
 		PaintColorRect(tx - 29, ty - 22, tx + 29, ty + 22, [8, 22, 30, 255]);
 	}
+	local preview = PredictTrajectory();
+	for (local i = 1; i < preview.len(); i++) {
+		local px = PlotX(preview[i][0]), py = PlotY(preview[i][1]);
+		PaintColorRect(px - 3, py - 3, px + 3, py + 3, [67, 179, 205, 190]);
+	}
 	for (local i = 1; i < TrajectoryTrail_t.len(); i++) {
 		local ax = PlotX(TrajectoryTrail_t[i - 1][0]), ay = PlotY(TrajectoryTrail_t[i - 1][1]);
 		local bx = PlotX(TrajectoryTrail_t[i][0]), by = PlotY(TrajectoryTrail_t[i][1]);
@@ -176,19 +228,19 @@ function Paint() {
 	local sx = PlotX(XPos), sy = PlotY(YPos);
 	PaintColorRect(sx - 15, sy - 11, sx + 15, sy + 11, [255, 255, 255, 255]);
 	PaintPanel(110, 770, 1490, 850);
-	PaintSmallText(145, 785, [120, 180, 184, 255], "ANGLE " + Angle.tostring() + " DEG");
+	PaintSmallText(145, 785 + 12, [120, 180, 184, 255], "ANGLE " + Angle.tostring() + " DEG");
 	PaintColorRect(440, 780, 520, 830, [18, 40, 52, 255]);
-	PaintColorText(465, 790, [104, 241, 220, 255], "-");
+	PaintColorText(465 + 10, 790 - 6, [104, 241, 220, 255], "-");
 	PaintColorRect(530, 780, 610, 830, [18, 40, 52, 255]);
-	PaintColorText(555, 790, [104, 241, 220, 255], "+");
-	PaintSmallText(700, 785, [120, 180, 184, 255], "POWER " + Power.tostring());
+	PaintColorText(555 + 2, 790 - 6, [104, 241, 220, 255], "+");
+	PaintSmallText(700, 785 + 12, [120, 180, 184, 255], "POWER " + Power.tostring());
 	PaintColorRect(950, 780, 1030, 830, [18, 40, 52, 255]);
-	PaintColorText(975, 790, [104, 241, 220, 255], "-");
+	PaintColorText(975 + 10, 790 - 6, [104, 241, 220, 255], "-");
 	PaintColorRect(1040, 780, 1120, 830, [18, 40, 52, 255]);
-	PaintColorText(1065, 790, [104, 241, 220, 255], "+");
-	PaintColorRect(1220, 780, 1430, 830, Flying ? [40, 42, 45, 255] : [25, 70, 45, 255]);
-	PaintColorText(1265, 790, [255, 255, 255, 255], Flying ? "IN FLIGHT" : "LAUNCH");
-	if (Phase == "complete") PaintColorText(615, 810, [83, 220, 150, 255], "ALL PROBES ON TARGET");
+	PaintColorText(1065 + 2, 790 - 6, [104, 241, 220, 255], "+");
+	PaintColorRect(1200, 780, 1460, 830, Flying ? [40, 42, 45, 255] : [25, 70, 45, 255]);
+	PaintColorText(1265 - 20, 790 - 6, [255, 255, 255, 255], Flying ? "IN FLIGHT" : "LAUNCH");
+	if (Phase == "complete") PaintComplete();
 }
 
 function Control(table) {

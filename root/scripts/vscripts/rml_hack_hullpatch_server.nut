@@ -4,16 +4,44 @@ const INPUT_DOWN = 2;
 const INPUT_UP = 3;
 const INPUT_MOVE = 3000;
 
-paths <- [
-	[ [120,520], [230,445], [345,410], [455,455], [570,520] ],
-	[ [100,470], [220,385], [340,410], [455,330], [590,360], [720,300], [850,360] ],
-	[ [100,590], [220,500], [330,535], [450,430], [570,470], [690,360], [810,390], [930,280], [980,320] ]
-];
+PATH_POINT_COUNTS <- [ 5, 7, 9 ];
 
-Phase <- "standby";
+Phase <- "running";
 Stage <- 0;
 NextPoint <- 0;
 StrokeActive <- false;
+paths <- [];
+
+function GeneratePath( pointCount )
+{
+	local result = [];
+	local previousY = RandomInt( 280, 720 );
+	for ( local i = 0; i < pointCount; i++ )
+	{
+		local x = 80;
+		if ( i == pointCount - 1 ) x = 920;
+		else if ( i > 0 ) x = 80 + ( 820 * i / ( pointCount - 1 ) ).tointeger() + RandomInt( -30, 30 );
+
+		local y = previousY;
+		if ( i > 0 )
+		{
+			local minY = previousY - 150, maxY = previousY + 150;
+			if ( minY < 200 ) minY = 200;
+			if ( maxY > 800 ) maxY = 800;
+			y = RandomInt( minY, maxY );
+		}
+		result.push([x, y]);
+		previousY = y;
+	}
+	return result;
+}
+
+function GeneratePaths()
+{
+	paths = [];
+	for ( local i = 0; i < PATH_POINT_COUNTS.len(); i++ )
+		paths.push(GeneratePath(PATH_POINT_COUNTS[i]));
+}
 
 function PathString()
 {
@@ -40,6 +68,7 @@ function StartGame()
 	Stage = 0;
 	NextPoint = 0;
 	StrokeActive = false;
+	GeneratePaths();
 	SetState();
 }
 
@@ -86,4 +115,5 @@ function Input( nInput )
 	SetState();
 }
 
+GeneratePaths();
 SetState();

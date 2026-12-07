@@ -38,6 +38,22 @@ function PaintSmallText(x, y, c, s) {
 	self.PaintText(DesignX(x), DesignY(y), c[0], c[1], c[2], c[3], FONT_SMALL, s);
 }
 
+function PaintCenteredText(cx, cy, c, s) {
+	local textW = self.GetTextWide(FONT_DEFAULTLARGE, s);
+	local textH = self.GetFontTall(FONT_DEFAULTLARGE);
+	self.PaintText(DesignX(cx) - textW * 0.5, DesignY(cy) - textH * 0.5,
+		c[0], c[1], c[2], c[3], FONT_DEFAULTLARGE, s);
+}
+
+function PaintComplete() {
+	local x0 = 300.0, x1 = 1300.0, y0 = 385.0, y1 = 515.0;
+	PaintColorRect(x0, y0, x1, y1, [8, 45, 42, 250]);
+	PaintColorRect(x0, y0, x1, y0 + 4, [83, 220, 150, 255]);
+	PaintColorRect(x0, y1 - 4, x1, y1, [83, 220, 150, 255]);
+	PaintCenteredText(800.0, 425.0, [104, 241, 220, 255], "COMPOUND VERIFIED");
+	PaintCenteredText(800.0, 475.0, [160, 220, 195, 255], "REACTION SEQUENCE COMPLETE");
+}
+
 function PaintResetButton() {
 	local disabled = Phase == "complete";
 	local bg = disabled ? [28, 32, 35, 255] : (bHoverReset ? [140, 55, 55, 255] : [75, 30, 30, 255]);
@@ -48,7 +64,7 @@ function PaintResetButton() {
 	PaintColorRect(RESET_BTN_X, RESET_BTN_Y + RESET_BTN_H - 2, RESET_BTN_X + RESET_BTN_W, RESET_BTN_Y + RESET_BTN_H, border);
 	PaintColorRect(RESET_BTN_X, RESET_BTN_Y, RESET_BTN_X + 2, RESET_BTN_Y + RESET_BTN_H, border);
 	PaintColorRect(RESET_BTN_X + RESET_BTN_W - 2, RESET_BTN_Y, RESET_BTN_X + RESET_BTN_W, RESET_BTN_Y + RESET_BTN_H, border);
-	PaintSmallText(RESET_BTN_X + 32, RESET_BTN_Y + 12, text, "RESET");
+	PaintSmallText(RESET_BTN_X + 8, RESET_BTN_Y + 12, text, "RESET");
 }
 
 function IsResetButton(x, y) {
@@ -135,8 +151,8 @@ function PaintPanel(x0, y0, x1, y1) {
 function Paint() {
 	UpdateFromServer();
 	PaintBackground();
-	PaintColorText(78, 48, [104, 241, 220, 255], "MOLECULAR FORGE // COMPOUND SYNTHESIS");
-	PaintColorText(1210, 50, Phase == "complete" ? [83, 220, 150, 255] : [120, 180, 184, 255], "REACTION " + (Phase == "complete" ? 3 : Stage + 1).tostring() + " / 3");
+	PaintColorText(78, 28, [104, 241, 220, 255], "MOLECULAR FORGE // COMPOUND SYNTHESIS");
+	PaintColorText(1110, 28, Phase == "complete" ? [83, 220, 150, 255] : [120, 180, 184, 255], "REACTION " + (Phase == "complete" ? 3 : Stage + 1).tostring() + " / 3");
 	PaintResetButton();
 	PaintSmallText(200, 125, [130, 180, 184, 255], "CONNECT ATOMS TO MATCH VALENCE  |  CLICK AN EXISTING BOND TO REMOVE IT");
 	PaintPanel(130, 180, 1470, 760);
@@ -156,7 +172,7 @@ function Paint() {
 		PaintSmallText(p[0] - 24, p[1] + 10, col, deg.tostring() + " / " + AtomValences_t[i].tostring());
 	}
 	PaintSmallText(245, 795, [120, 180, 184, 255], "CLICK TWO ATOMS TO BOND  |  CLICK AN EXISTING BOND TO REMOVE IT");
-	if (Phase == "complete") PaintColorText(630, 830, [83, 220, 150, 255], "COMPOUND VERIFIED");
+	if (Phase == "complete") PaintComplete();
 }
 
 function Control(table) {
