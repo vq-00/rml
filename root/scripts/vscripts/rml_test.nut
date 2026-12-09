@@ -683,6 +683,7 @@ function MapPostSpawn()
 		hCustomHack.__KeyValueFromString( "client_vscript", "rml_hack_" + strRandomHack + "_client.nut" );
 		hCustomHack.Spawn();
 		hCustomHack.Activate();
+		hCustomHack.SetParent( hCompArea );
 		hCustomHack.GetScriptScope().hCompArea <- hCompArea;
 		
 		NetProps.SetPropEntity( hCompArea, "m_hCustomHack", hCustomHack );
@@ -832,6 +833,24 @@ function OnGameplayStart()
 		
 		hMarine.GetScriptScope().RMLThink();
 	}
+	
+	local hClientCMD = Entities.FindByClassname( null, "point_broadcastclientcommand" );
+	if ( !hClientCMD )
+	{
+		hClientCMD = Entities.CreateByClassname( "point_broadcastclientcommand" );
+		hClientCMD.Activate();
+		hClientCMD.Spawn();
+	}
+	
+	hClientCMD.ValidateScriptScope();
+	hClientCMD.GetScriptScope().Think <- function()
+	{
+		// https://github.com/vq-00/rml/issues/20
+		EntFireByHandle( self, "Command", "r_drawmodeldecals 0", 0.0, null, null );
+		return 1.0;
+	}
+	
+	AddThinkToEnt( hClientCMD, "Think" );
 }
 
 hSelf <- self;

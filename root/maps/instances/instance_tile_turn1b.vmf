@@ -2,7 +2,7 @@ versioninfo
 {
 	"editorversion" "400"
 	"editorbuild" "7397"
-	"mapversion" "94"
+	"mapversion" "95"
 	"formatversion" "100"
 	"prefab" "0"
 }
@@ -32,7 +32,7 @@ viewsettings
 world
 {
 	"id" "1"
-	"mapversion" "94"
+	"mapversion" "95"
 	"classname" "worldspawn"
 	"detailmaterial" "detail/detailsprites"
 	"detailvbsp" "detail.vbsp"
@@ -1037,6 +1037,10 @@ entity
 	"Template01" "tile_turn1b"
 	"Template02" "scenery_tile_turn1b"
 	"Template03" "clip_tile_turn1b"
+	connections
+	{
+		"OnEntitySpawned" "scenery_tile_turn1bFireUser10-1"
+	}
 	"origin" "-111.71 -66.9299 448"
 	editor
 	{
@@ -2474,7 +2478,7 @@ entity
 	connections
 	{
 		"OnButtonActivated" "counter_powerAdd10-1"
-		"OnButtonActivated" "!selfRunScriptCodeEntFireByHandle( Entities.FindByClassnameNearest( `prop_dynamic`, self.GetOrigin() + Vector( 0.0, 0.0, -128.0 ), 512.0 ), `Skin`, `1`, 0.0, null, null )0-1"
+		"OnButtonActivated" "!selfRunScriptCodeEntFireByHandle( Entities.FindByNameNearest( `prop_turn1b_capsule`, self.GetOrigin(), 512.0 ), `Skin`, `1`, 0.0, null, null )0-1"
 		"OnButtonActivated" "!selfRunScriptCodeself.Destroy()0.05-1"
 		"OnButtonActivated" "!selfRunScriptCodeEntFireByHandle( Entities.FindByClassnameNearest( `asw_marker`, self.GetOrigin(), 512.0 ), `SetComplete`, ``, 0.0, null, null )0-1"
 		"OnButtonActivated" "asw_spawnerRunScriptCodeif ( `ActivateHoldout` in self.GetScriptScope() ){ ActivateHoldout( caller ) }0.05-1"
@@ -23742,6 +23746,10 @@ entity
 	"spawnflags" "0"
 	"StartDisabled" "0"
 	"targetname" "scenery_tile_turn1b"
+	connections
+	{
+		"OnUser1" "!selfRunScriptCodeself.SetName(`prop_turn1b_capsule`)01"
+	}
 	"origin" "-20 -20 -63.4726"
 	editor
 	{
