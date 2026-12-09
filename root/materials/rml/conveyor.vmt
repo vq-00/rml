@@ -1,0 +1,27 @@
+LightmappedGeneric
+{
+	$basetexture "swarm\BSP\ConveyorBSP"
+	$bumpmap "swarm\BSP\ConveyorBSP_normal"
+	$surfaceprop metalgrate
+	$scrollrate 0.25
+
+	Proxies
+	{
+		MaterialModify
+		{
+			"dummy" 0
+		}
+		TextureScroll
+		{
+			texturescrollvar $baseTextureTransform
+			texturescrollrate $scrollrate
+			texturescrollangle 90.00
+		}
+		TextureScroll
+		{
+			texturescrollvar $bumptransform
+			texturescrollrate $scrollrate
+			texturescrollangle 90.00
+		}
+	}
+}
