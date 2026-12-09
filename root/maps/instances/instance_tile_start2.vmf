@@ -2,7 +2,7 @@ versioninfo
 {
 	"editorversion" "400"
 	"editorbuild" "7397"
-	"mapversion" "51"
+	"mapversion" "54"
 	"formatversion" "100"
 	"prefab" "0"
 }
@@ -20,7 +20,7 @@ viewsettings
 world
 {
 	"id" "1"
-	"mapversion" "51"
+	"mapversion" "54"
 	"classname" "worldspawn"
 	"detailmaterial" "detail/detailsprites"
 	"detailvbsp" "detail.vbsp"
@@ -8270,7 +8270,7 @@ entity
 	"SpawnIntervalJitter" "25"
 	"speedscalesp" "1.0"
 	"StartBurrowed" "1"
-	"targetname" "scenery_tile_start"
+	"targetname" "scenery_tile_start2"
 	"teslablesp" "1"
 	"UnburrowActivity" "ACT_CLIMB_OFF_RAIL_76"
 	"UnburrowIdleActivity" "ACT_CLIMB_OFF_RAIL_76_IDLE"
@@ -8317,7 +8317,7 @@ entity
 	"SpawnIntervalJitter" "25"
 	"speedscalesp" "1.0"
 	"StartBurrowed" "1"
-	"targetname" "scenery_tile_start"
+	"targetname" "scenery_tile_start2"
 	"teslablesp" "1"
 	"UnburrowActivity" "ACT_CLIMB_OFF_RAIL_76"
 	"UnburrowIdleActivity" "ACT_CLIMB_OFF_RAIL_76_IDLE"
@@ -8673,18 +8673,16 @@ entity
 entity
 {
 	"id" "7015"
-	"classname" "prop_dynamic_override"
+	"classname" "prop_dynamic"
 	"angles" "0 0 0"
 	"disableshadows" "1"
 	"ExplodeDamage" "0"
 	"ExplodeRadius" "0"
 	"fademindist" "-1"
 	"fadescale" "1"
-	"health" "0"
 	"MaxAnimTime" "10"
 	"MinAnimTime" "5"
 	"model" "models/swarmprops/MiscDeco/ReactorCoreHologramMesh3.mdl"
-	"parentname" "HoloMover"
 	"PerformanceMode" "0"
 	"pressuredelay" "0"
 	"RandomAnimation" "0"
@@ -8692,7 +8690,13 @@ entity
 	"rendercolor" "255 255 255"
 	"SetBodyGroup" "0"
 	"solid" "0"
-	"origin" "412 -28.03 -327.254"
+	"StartDisabled" "0"
+	"targetname" "scenery_tile_start2"
+	connections
+	{
+		"OnUser1" "!selfSetParentEntities.FindByClassnameNearest(`func_rotating`, self.GetOrigin(), 512.0)0-1"
+	}
+	"origin" "412 -24 -8"
 	editor
 	{
 		"color" "220 30 220"
