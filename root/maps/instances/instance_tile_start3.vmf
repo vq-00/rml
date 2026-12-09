@@ -2,7 +2,7 @@ versioninfo
 {
 	"editorversion" "400"
 	"editorbuild" "7397"
-	"mapversion" "39"
+	"mapversion" "40"
 	"formatversion" "100"
 	"prefab" "0"
 }
@@ -20,7 +20,7 @@ viewsettings
 world
 {
 	"id" "1"
-	"mapversion" "39"
+	"mapversion" "40"
 	"classname" "worldspawn"
 	"detailmaterial" "detail/detailsprites"
 	"detailvbsp" "detail.vbsp"
@@ -13219,7 +13219,7 @@ world
 		side
 		{
 			"id" "4411"
-			"plane" "(68 -540 -328) (160 -540 -328) (160 -288 -328)"
+			"plane" "(68 -540 -416) (160 -540 -416) (160 -288 -416)"
 			"material" "TOOLS/TOOLSNODRAW"
 			"uaxis" "[0 1 0 4] 4"
 			"vaxis" "[1 0 0 36] 4"
@@ -13230,7 +13230,7 @@ world
 		side
 		{
 			"id" "4410"
-			"plane" "(160 -540 -328) (68 -540 -328) (68 -540 -296)"
+			"plane" "(160 -540 -416) (68 -540 -416) (68 -540 -296)"
 			"material" "TOOLS/TOOLSNODRAW"
 			"uaxis" "[-1 0 0 -36] 4"
 			"vaxis" "[0 0 -1 -22] 4"
@@ -13241,7 +13241,7 @@ world
 		side
 		{
 			"id" "4409"
-			"plane" "(68 -288 -328) (160 -288 -328) (160 -288 -296)"
+			"plane" "(68 -288 -416) (160 -288 -416) (160 -288 -296)"
 			"material" "TOOLS/TOOLSNODRAW"
 			"uaxis" "[-1 0 0 -36] 4"
 			"vaxis" "[0 0 -1 -22] 4"
@@ -13252,7 +13252,7 @@ world
 		side
 		{
 			"id" "4408"
-			"plane" "(160 -288 -328) (160 -540 -328) (160 -540 -296)"
+			"plane" "(160 -288 -416) (160 -540 -416) (160 -540 -296)"
 			"material" "TOOLS/TOOLSNODRAW"
 			"uaxis" "[0 1 0 4] 4"
 			"vaxis" "[0 0 -1 -22] 4"
@@ -13263,7 +13263,7 @@ world
 		side
 		{
 			"id" "4407"
-			"plane" "(68 -540 -328) (68 -288 -328) (68 -288 -296)"
+			"plane" "(68 -540 -416) (68 -288 -416) (68 -288 -296)"
 			"material" "TOOLS/TOOLSNOLIGHT"
 			"uaxis" "[0 1 0 4] 4"
 			"vaxis" "[0 0 -1 4] 4"
