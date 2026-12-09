@@ -2,7 +2,7 @@ versioninfo
 {
 	"editorversion" "400"
 	"editorbuild" "7397"
-	"mapversion" "41"
+	"mapversion" "42"
 	"formatversion" "100"
 	"prefab" "0"
 }
@@ -14,13 +14,13 @@ viewsettings
 	"bSnapToGrid" "1"
 	"bShowGrid" "1"
 	"bShowLogicalGrid" "0"
-	"nGridSpacing" "8"
+	"nGridSpacing" "32"
 	"bShow3DGrid" "0"
 }
 world
 {
 	"id" "1"
-	"mapversion" "41"
+	"mapversion" "42"
 	"classname" "worldspawn"
 	"detailmaterial" "detail/detailsprites"
 	"detailvbsp" "detail.vbsp"
@@ -13462,11 +13462,11 @@ world
 		{
 			"id" "4440"
 			"plane" "(192 -704 -448) (160 -704 -448) (160 -704 -136)"
-			"material" "TOOLS/TOOLSNODRAW"
-			"uaxis" "[-1 0 0 -36] 4"
-			"vaxis" "[0 0 -1 -22] 4"
+			"material" "CONCRETE/CONCRETEWALL080A"
+			"uaxis" "[-1 0 0 -119] 0.35"
+			"vaxis" "[0 0 -1 -394] 0.35"
 			"rotation" "0"
-			"lightmapscale" "256"
+			"lightmapscale" "16"
 			"smoothing_groups" "0"
 		}
 		side
