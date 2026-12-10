@@ -537,6 +537,7 @@ function DeleteMap()
 	DoEntFire( "asw_marker", "Disable", "", 0.0, null, null );
 	DoEntFire( "counter_*", "SetValue", "0", 0.0, null, null );
 	DoEntFire( "objmarker_escape", "Disable", "", 0.0, null, null );
+	DoEntFire( "bl_barrel", "Kill", "", 0.0, null, null );
 	
 	//asw_clearhouse equivalent
 	DoEntFire( "asw_drone", "Kill", "", 0.0, null, null );
