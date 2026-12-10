@@ -25,6 +25,8 @@ function GetTileFromWorldCoordinates( vecPos )
 
 function PlaceTileInPlace( x, y, fRotate, strTile )
 {
+	getroottable()[ "RMLTileRotations_t" ][y][x] = fRotate;
+
 	// get new tile handle
 	local bFound = false;
 	local hNewTile = null;
@@ -436,6 +438,15 @@ function BuildLayout( Layout_t )
 	local nSizeY = Layout_t.len();
 	local nSizeX = Layout_t[0].len();
 
+	local TileRotations_t = [];
+	for ( local y = 0; y < nSizeY; y++ )
+	{
+		TileRotations_t.push( [] );
+		for ( local x = 0; x < nSizeX; x++ )
+			TileRotations_t[y].push( -1.0 );
+	}
+	getroottable()[ "RMLTileRotations_t" ] <- TileRotations_t;
+
 	for ( local y = 0; y < nSizeY; y++ )
 	{
 		for ( local x = 0; x < nSizeX; x++ )
@@ -647,7 +658,7 @@ function _SpawnMap( nSeed )
 
 CustomHacks_t <-
 [
-	"binary",
+	/*"binary",
 	"coolant",
 	"cargobay",
 	"evadocking",
@@ -662,11 +673,51 @@ CustomHacks_t <-
 	"salvage",
 	"slingshot",
 	"triage",
-	"waveform"
+	"waveform",*/
+	"minimap"
 ];
+
+function BuildMinimapOverviewData()
+{
+	local TileTypeIndex_t =
+	{
+		empty = 0,
+		bgdeco = 1,
+		start = 2,
+		straight = 3,
+		turn = 4,
+		end = 5,
+		branchstart = 6,
+		branchend = 7
+	};
+	local Alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
+	local Layout_t = getroottable()[ "MapInfo_t" ][2];
+	local Rotations_t = getroottable()[ "RMLTileRotations_t" ];
+	local Data = "";
+
+	for ( local y = 0; y < MAP_MAX_SIZE_Y; y++ )
+	{
+		for ( local x = 0; x < MAP_MAX_SIZE_X; x++ )
+		{
+			local strTileType = FindTileType( Layout_t, x, y );
+			local fRotation = Rotations_t[y][x];
+			if ( fRotation < 0.0 )
+				throw "RML minimap is missing a generated tile rotation";
+
+			local nRotation = ( ( fRotation / 360.0 * 32.0 + 0.5 ).tointeger() ) % 32;
+			local nCell = TileTypeIndex_t[ strTileType ] * 32 + nRotation;
+			Data += Alphabet[ nCell >> 2 ].tochar();
+			Data += Alphabet[ nCell & 3 ].tochar();
+		}
+	}
+
+	return Data;
+}
 
 function MapPostSpawn()
 {
+	local strMinimapData = BuildMinimapOverviewData();
+
 // complete hacks objective
 	local hMarker = null;
 	local nCompAreas = 0;
@@ -685,6 +736,8 @@ function MapPostSpawn()
 		hCustomHack.Spawn();
 		hCustomHack.Activate();
 		hCustomHack.SetParent( hCompArea );
+		if ( strRandomHack == "minimap" )
+			hCustomHack.SetString( 0, strMinimapData );
 		hCustomHack.GetScriptScope().hCompArea <- hCompArea;
 		
 		NetProps.SetPropEntity( hCompArea, "m_hCustomHack", hCustomHack );
