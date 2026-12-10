@@ -658,7 +658,7 @@ function _SpawnMap( nSeed )
 
 CustomHacks_t <-
 [
-	/*"binary",
+	"binary",
 	"coolant",
 	"cargobay",
 	"evadocking",
@@ -673,8 +673,8 @@ CustomHacks_t <-
 	"salvage",
 	"slingshot",
 	"triage",
-	"waveform",*/
-	"minimap"
+	"waveform"
+	//,"minimap"
 ];
 
 function BuildMinimapOverviewData()
@@ -901,6 +901,7 @@ function OnGameplayStart()
 	{
 		// https://github.com/vq-00/rml/issues/20
 		EntFireByHandle( self, "Command", "r_drawmodeldecals 0", 0.0, null, null );
+		EntFireByHandle( self, "Command", "rd_draw_minimap 0", 0.0, null, null );
 		return 1.0;
 	}
 	
