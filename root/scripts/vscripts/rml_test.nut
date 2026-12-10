@@ -26,7 +26,7 @@ function GetTileFromWorldCoordinates( vecPos )
 function PlaceTileInPlace( x, y, fRotate, strTile )
 {
 	getroottable()[ "RMLTileRotations_t" ][y][x] = fRotate;
-
+	
 	// get new tile handle
 	local bFound = false;
 	local hNewTile = null;
@@ -437,7 +437,7 @@ function BuildLayout( Layout_t )
 {
 	local nSizeY = Layout_t.len();
 	local nSizeX = Layout_t[0].len();
-
+	
 	local TileRotations_t = [];
 	for ( local y = 0; y < nSizeY; y++ )
 	{
@@ -549,6 +549,7 @@ function DeleteMap()
 	DoEntFire( "counter_*", "SetValue", "0", 0.0, null, null );
 	DoEntFire( "objmarker_escape", "Disable", "", 0.0, null, null );
 	DoEntFire( "bl_barrel", "Kill", "", 0.0, null, null );
+	DoEntFire( "hud_rmlminimap", "Kill", "", 0.0, null, null );
 	
 	//asw_clearhouse equivalent
 	DoEntFire( "asw_drone", "Kill", "", 0.0, null, null );
@@ -674,50 +675,11 @@ CustomHacks_t <-
 	"slingshot",
 	"triage",
 	"waveform"
-	//,"minimap"
 ];
 
-function BuildMinimapOverviewData()
-{
-	local TileTypeIndex_t =
-	{
-		empty = 0,
-		bgdeco = 1,
-		start = 2,
-		straight = 3,
-		turn = 4,
-		end = 5,
-		branchstart = 6,
-		branchend = 7
-	};
-	local Alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
-	local Layout_t = getroottable()[ "MapInfo_t" ][2];
-	local Rotations_t = getroottable()[ "RMLTileRotations_t" ];
-	local Data = "";
-
-	for ( local y = 0; y < MAP_MAX_SIZE_Y; y++ )
-	{
-		for ( local x = 0; x < MAP_MAX_SIZE_X; x++ )
-		{
-			local strTileType = FindTileType( Layout_t, x, y );
-			local fRotation = Rotations_t[y][x];
-			if ( fRotation < 0.0 )
-				throw "RML minimap is missing a generated tile rotation";
-
-			local nRotation = ( ( fRotation / 360.0 * 32.0 + 0.5 ).tointeger() ) % 32;
-			local nCell = TileTypeIndex_t[ strTileType ] * 32 + nRotation;
-			Data += Alphabet[ nCell >> 2 ].tochar();
-			Data += Alphabet[ nCell & 3 ].tochar();
-		}
-	}
-
-	return Data;
-}
 
 function MapPostSpawn()
 {
-	local strMinimapData = BuildMinimapOverviewData();
-
 // complete hacks objective
 	local hMarker = null;
 	local nCompAreas = 0;
@@ -736,8 +698,6 @@ function MapPostSpawn()
 		hCustomHack.Spawn();
 		hCustomHack.Activate();
 		hCustomHack.SetParent( hCompArea );
-		if ( strRandomHack == "minimap" )
-			hCustomHack.SetString( 0, strMinimapData );
 		hCustomHack.GetScriptScope().hCompArea <- hCompArea;
 		
 		NetProps.SetPropEntity( hCompArea, "m_hCustomHack", hCustomHack );
@@ -857,6 +817,23 @@ function MapPostSpawn()
 		hNewEgg.Activate();
 		hEgg.Destroy();
 	}
+	
+	BuildMinimapOverviewData();
+	
+	local hMarine = null;
+	while ( hMarine = Entities.FindByClassname( hMarine, "asw_marine" ) )
+	{
+		local hHud = Entities.CreateByClassname( "rd_hud_vscript" );
+		hHud.__KeyValueFromString( "client_vscript", "rml_hud_minimap.nut" );
+		hHud.SetName( "hud_rmlminimap" );
+		hHud.Spawn();
+		hHud.Activate();
+		hHud.SetEntity( 0, hMarine );
+		hHud.SetFloat( 0, 90.0 );
+		if ( strMinimapData.len() == 200 )
+			hHud.SetString( 0, strMinimapData );
+		hMarine.GetScriptScope().hRmlHudMinimap <- hHud;
+	}
 }
 
 function OnGameplayStart()
@@ -906,6 +883,85 @@ function OnGameplayStart()
 	}
 	
 	AddThinkToEnt( hClientCMD, "Think" );
+
+	BuildMinimapOverviewData();
+
+	local hMarine = null;
+	while ( hMarine = Entities.FindByClassname( hMarine, "asw_marine" ) )
+	{
+		local hHud = Entities.CreateByClassname( "rd_hud_vscript" );
+		hHud.__KeyValueFromString( "client_vscript", "rml_hud_minimap.nut" );
+		hHud.SetName( "hud_rmlminimap" );
+		hHud.Spawn();
+		hHud.Activate();
+		hHud.SetEntity( 0, hMarine );
+		hHud.SetFloat( 0, 90.0 );
+		if ( strMinimapData.len() == 200 )
+			hHud.SetString( 0, strMinimapData );
+		hMarine.GetScriptScope().hRmlHudMinimap <- hHud;
+	}
+
+	AddThinkToEnt( hSelf, "RmlHudMinimapThink" );
+}
+
+strMinimapData <- "";
+
+function BuildMinimapOverviewData()
+{
+	local TileTypeIndex_t =
+	{
+		empty = 0,
+		bgdeco = 1,
+		start = 2,
+		straight = 3,
+		turn = 4,
+		end = 5,
+		branchstart = 6,
+		branchend = 7
+	};
+	local Alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
+	local Layout_t = getroottable()[ "MapInfo_t" ][2];
+	local Rotations_t = getroottable()[ "RMLTileRotations_t" ];
+	local Data = "";
+
+	for ( local y = 0; y < MAP_MAX_SIZE_Y; y++ )
+	{
+		for ( local x = 0; x < MAP_MAX_SIZE_X; x++ )
+		{
+			local strTileType = FindTileType( Layout_t, x, y );
+			local fRotation = Rotations_t[y][x];
+			if ( fRotation < 0.0 )
+				throw "RML minimap is missing a generated tile rotation";
+
+			local nRotation = ( ( fRotation / 360.0 * 32.0 + 0.5 ).tointeger() ) % 32;
+			local nCell = TileTypeIndex_t[ strTileType ] * 32 + nRotation;
+			Data += Alphabet[ nCell >> 2 ].tochar();
+			Data += Alphabet[ nCell & 3 ].tochar();
+		}
+	}
+
+	strMinimapData <- Data;
+}
+
+function RmlHudMinimapThink()
+{
+	local hMarine = null;
+	while ( hMarine = Entities.FindByClassname( hMarine, "asw_marine" ) )
+	{
+		if ( !( "hRmlHudMinimap" in hMarine.GetScriptScope() ) || !hMarine.GetScriptScope().hRmlHudMinimap.IsValid() )
+			continue;
+
+		local hPlayer = hMarine.GetCommander();
+		if ( hPlayer && hPlayer.IsValid() )
+		{
+			local yaw = NetProps.GetPropFloat( hPlayer, "m_flMovementAxisYaw" );
+			while ( yaw < 0.0 ) yaw += 360.0;
+			while ( yaw >= 360.0 ) yaw -= 360.0;
+			hMarine.GetScriptScope().hRmlHudMinimap.SetFloat( 0, yaw );
+		}
+	}
+
+	return 0.05;
 }
 
 hSelf <- self;
