@@ -65,11 +65,19 @@ function SetConveyorSpeed( strConveyor, fSpeed )
 	{
 		fLeftConveyorSpeed <- fConveyorTextureLength * fSpeed * fThinkTime;
 		fLeftVerticalSpeed <- 320.0 * fSpeed * fThinkTime;
+		
+		local fMinTime = 20.0 / pow( fLeftVerticalSpeed, 0.75 ) / fThinkTime / fConveyorTextureLength;
+		local fMaxTime = fMinTime * 1.75;
+		fNextBarrelSpawnLeftTime <- Time() + RandomFloat( fMinTime, fMaxTime );
 	}
 	else
 	{
 		fRightConveyorSpeed <- fConveyorTextureLength * fSpeed * fThinkTime;
 		fRightVerticalSpeed <- 320.0 * fSpeed * fThinkTime;
+		
+		local fMinTime = 20.0 / pow( fRightVerticalSpeed, 0.75 ) / fThinkTime / fConveyorTextureLength;
+		local fMaxTime = fMinTime * 1.75;
+		fNextBarrelSpawnRightTime <- Time() + RandomFloat( fMinTime, fMaxTime );
 	}
 }
 

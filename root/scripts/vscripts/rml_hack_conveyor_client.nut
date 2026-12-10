@@ -10,8 +10,18 @@ const RESET_X = 1425.0;
 const RESET_Y = 30.0;
 const RESET_W = 105.0;
 const RESET_H = 40.0;
+const CONFIRM_X = 1390.0;
+const CONFIRM_Y = 700.0;
+const CONFIRM_W = 105.0;
+const CONFIRM_H = 40.0;
+const SAFETY_X = 380.0;
+const SAFETY_Y = 774.0;
+const SAFETY_W = 105.0;
+const SAFETY_H = 40.0;
 const INPUT_RESET = 512;
 const INPUT_SET_SPEED = 2000;
+const INPUT_CONFIRM_SPEED = 4000;
+const INPUT_TOGGLE_SAFETY = 8000;
 
 COLOR_BG_SHADOW <- [0, 0, 0, 155];
 COLOR_BG_FRAME <- [5, 13, 21, 255];
@@ -28,6 +38,7 @@ COLOR_DIM <- [120, 180, 184, 255];
 
 Phase <- "standby";
 Speed <- 30;
+SpeedUnc <- 30;
 ActualSpeed <- 0;
 VisualSpeed <- 0.0;
 LastAnimationTime <- Time();
@@ -43,6 +54,8 @@ PackageCount <- 0;
 bDragging <- false;
 bLeftMouseDown <- false;
 bHoverReset <- false;
+bHoverConfirm <- false;
+bSafetyOn <- true;
 
 function GetDesignView()
 {
@@ -147,12 +160,13 @@ function PaintBelt(view)
 	PaintRect(view, right - 24, top - 3, right - 14, bottom + 3, [113, 133, 138, 255]);
 	PaintRect(view, left + 18, top + 2, right - 18, top + 5, [169, 183, 183, 255]);
 	PaintRect(view, left + 18, bottom - 5, right - 18, bottom - 2, [44, 58, 64, 255]);
-	for (local i = 0; i < 8; i++) {
-		local offset = PackageTravel + i * 79.0;
+	for (local i = 0; i < 1; i++) {
+		local offset = 520.0 - PackageTravel - i * 79.0;
+		while (offset < 0.0) offset += 520.0;
 		while (offset >= 520.0) offset -= 520.0;
 		local boxX = left + 32.0 + offset;
 		local boxY = top + 42.0 + (i % 2) * 10.0;
-		local packageColor = i % 3 == 0 ? [197, 149, 76, 255] : [137, 103, 62, 255];
+		local packageColor = i % 3 == 0 ? [55, 220, 31, 255] : [38, 155, 81, 255];
 		PaintRect(view, boxX + 4, boxY + 4, boxX + 45, boxY + 37, [0, 0, 0, 120]);
 		PaintRect(view, boxX, boxY, boxX + 41, boxY + 33, packageColor);
 		PaintRect(view, boxX + 3, boxY + 3, boxX + 38, boxY + 6, [222, 183, 115, 255]);
@@ -187,7 +201,7 @@ function PaintTelemetry(view)
 	PaintText(view, 830, 130, COLOR_ACCENT, "LIVE PROCESS DATA");
 	PaintReadout(view, 830, 180, 310, "BELT SPEED", ActualSpeed.tostring() + " %", COLOR_ACCENT);
 	PaintReadout(view, 1165, 180, 320, "MOTOR CURRENT", (MotorCurrent.tofloat() / 10.0).tostring() + " A", [104, 180, 240, 255]);
-	PaintReadout(view, 830, 270, 310, "THROUGHPUT", Throughput.tostring() + " /MIN", [240, 190, 90, 255]);
+	PaintReadout(view, 830, 270, 310, "THROUGHPUT", Throughput.tostring() + " /HOUR", [240, 190, 90, 255]);
 	PaintReadout(view, 1165, 270, 320, "MOTOR TEMP", MotorTemperature.tostring() + " C", [240, 130, 110, 255]);
 	PaintSmallText(view, 830, 378, COLOR_DIM, "BELT LOAD");
 	PaintRect(view, 1245, 382, 1257, 390, [83, 220, 150, 255]);
@@ -196,30 +210,45 @@ function PaintTelemetry(view)
 	PaintRect(view, 830, 406, 830 + 660.0 * BeltLoad / 100.0, 420,
 		BeltLoad > 85 ? [235, 117, 75, 255] : [83, 220, 150, 255]);
 	PaintSmallText(view, 830, 430, COLOR_DIM, "TENSION " + BeltTension.tostring() + "%");
-	PaintSmallText(view, 1170, 430, COLOR_DIM, "PACKAGES " + PackageCount.tostring());
+	PaintSmallText(view, 1170, 430, COLOR_DIM, "SCANNED " + PackageCount.tostring());
 }
 
 function PaintSpeedControl(view)
 {
+	local nDisplayFraction = 0;
+	if ( SpeedUnc <= 100 )
+		nDisplayFraction = SpeedUnc / 2;
+	else
+		nDisplayFraction = pow( SpeedUnc + 150, 0.833 ) / 2;
+	
 	PaintPanel(view, 85, 492, 1515, 755);
 	PaintText(view, 112, 512, COLOR_ACCENT, "CONVEYOR SPEED CONTROL");
-	PaintSmallText(view, 1120, 520, COLOR_DIM, "SETPOINT  " + Speed.tostring() + " %");
+	PaintSmallText(view, 1120, 520, COLOR_DIM, "SETPOINT  " + SpeedUnc.tostring() + " %");
 	PaintSmallText(view, 148, 569, COLOR_DIM, "STOP");
-	PaintSmallText(view, 1330, 569, COLOR_DIM, "MAX");
+	PaintSmallText(view, 740, 569, COLOR_DIM, "SAFE");
 	PaintRect(view, SLIDER_X, SLIDER_Y, SLIDER_X + SLIDER_W, SLIDER_Y + 12, [18, 40, 52, 255]);
-	PaintRect(view, SLIDER_X, SLIDER_Y, SLIDER_X + SLIDER_W * Speed.tofloat() / 100.0, SLIDER_Y + 12,
-		Speed >= 90 ? [240, 190, 90, 255] : [61, 163, 157, 255]);
+	PaintRect(view, SLIDER_X, SLIDER_Y, SLIDER_X + SLIDER_W * nDisplayFraction.tofloat() / 100.0, SLIDER_Y + 12,
+		nDisplayFraction >= 40 ? [155 + nDisplayFraction, 230 - nDisplayFraction * 2, 100 - nDisplayFraction, 255] : [61, 163, 157, 255]);
 	for (local tick = 0; tick <= 10; tick++) {
 		local tx = SLIDER_X + SLIDER_W * tick / 10.0;
 		PaintRect(view, tx - 1, SLIDER_Y - 9, tx + 1, SLIDER_Y + 21, [175, 214, 207, 210]);
 	}
-	local knobX = SLIDER_X + SLIDER_W * Speed.tofloat() / 100.0;
+	local knobX = SLIDER_X + SLIDER_W * nDisplayFraction.tofloat() / 100.0;
 	PaintRect(view, knobX - 15, SLIDER_Y - 16, knobX + 15, SLIDER_Y + 29, [0, 0, 0, 170]);
 	PaintRect(view, knobX - 11, SLIDER_Y - 19, knobX + 11, SLIDER_Y + 26,
-		Speed >= 90 ? [255, 215, 120, 255] : COLOR_ACCENT);
+		nDisplayFraction >= 40 ? [155 + nDisplayFraction, 230 - nDisplayFraction * 2, 100 - nDisplayFraction, 255] : COLOR_ACCENT);
 	PaintSmallText(view, 150, 681, COLOR_DIM, "0%");
-	PaintSmallText(view, 1305, 681, COLOR_DIM, "100%");
-	PaintSmallText(view, 610, 681, [97, 137, 144, 255], "DRAG SLIDER TO ADJUST DRIVE SPEED");
+	PaintSmallText(view, 740, 681, COLOR_DIM, "100%");
+	//PaintSmallText(view, 610, 681, [97, 137, 144, 255], "DRAG SLIDER TO ADJUST DRIVE SPEED");
+	
+	if ( SpeedUnc != Speed )
+		PaintRect(view, CONFIRM_X, CONFIRM_Y, CONFIRM_X + CONFIRM_W, CONFIRM_Y + CONFIRM_H, bHoverConfirm ? [55, 140, 55, 255] : [30, 75, 30, 255]);
+	else
+		PaintRect(view, CONFIRM_X, CONFIRM_Y, CONFIRM_X + CONFIRM_W, CONFIRM_Y + CONFIRM_H, [55, 55, 55, 255]);
+	
+	PaintRect(view, CONFIRM_X, CONFIRM_Y, CONFIRM_X + CONFIRM_W, CONFIRM_Y + 2, [75, 190, 70, 255]);
+	PaintSmallText(view, CONFIRM_X + 8, CONFIRM_Y + 12,
+		Phase == "complete" ? [135, 145, 150, 255] : [215, 255, 215, 255], "APPLY");
 }
 
 function PaintFooter(view)
@@ -227,7 +256,7 @@ function PaintFooter(view)
 	PaintRect(view, 85, 779, 1515, 822, [8, 22, 29, 230]);
 	PaintRect(view, 85, 779, 1515, 781, COLOR_PANEL_BORDER);
 	PaintSmallText(view, 110, 794, COLOR_DIM, "LINE C-04");
-	PaintSmallText(view, 390, 794, [83, 220, 150, 255], "SAFETY OK");
+	PaintSmallText(view, 390, 794, bSafetyOn ? [83, 220, 150, 255] : [220, 83, 50, 255], bSafetyOn ? "SAFETY OK" : "SAFETY OFF");
 	PaintSmallText(view, 690, 794, [83, 220, 150, 255], "E-STOP OK");
 	PaintSmallText(view, 990, 794, COLOR_DIM, "TOTAL " + PackageCount.tostring());
 	PaintSmallText(view, 1300, 794, COLOR_DIM, "SIM DATA");
@@ -271,6 +300,8 @@ function UpdateFromServer()
 	Throughput = fields[6].tointeger();
 	BeltTension = fields[7].tointeger();
 	PackageCount = fields[8].tointeger();
+	SpeedUnc = fields[9].tointeger();
+	bSafetyOn = fields[10].tointeger();
 }
 
 function UpdateBeltAnimation()
@@ -289,9 +320,10 @@ function UpdateBeltAnimation()
 	local blend = dt * 5.0;
 	if (blend > 1.0) blend = 1.0;
 	VisualSpeed += (ActualSpeed.tofloat() - VisualSpeed) * blend;
-	BeltTravel += VisualSpeed * dt * 1.4;
-	PackageTravel += VisualSpeed * dt * 1.7;
+	BeltTravel -= VisualSpeed * dt * 1.4;
+	PackageTravel -= VisualSpeed * dt * 1.4;
 	while (BeltTravel >= 594.0) BeltTravel -= 594.0;
+	while (PackageTravel < 0.0) PackageTravel += 520.0;
 	while (PackageTravel >= 520.0) PackageTravel -= 520.0;
 }
 
@@ -307,10 +339,24 @@ function Control(table)
 	bLeftMouseDown = left;
 	bHoverReset = Phase != "complete" && designX >= RESET_X && designX <= RESET_X + RESET_W &&
 		designY >= RESET_Y && designY <= RESET_Y + RESET_H;
+	bHoverConfirm = Phase != "complete" && designX >= CONFIRM_X && designX <= CONFIRM_X + CONFIRM_W &&
+		designY >= CONFIRM_Y && designY <= CONFIRM_Y + CONFIRM_H;
+	local bHoverSafety = Phase != "complete" && designX >= SAFETY_X && designX <= SAFETY_X + SAFETY_W &&
+		designY >= SAFETY_Y && designY <= SAFETY_Y + SAFETY_H;
 	if (!left) bDragging = false;
 	if (Phase != "running") return;
 	if (pressed && bHoverReset) {
 		self.SendInput(INPUT_RESET);
+		bDragging = false;
+		return;
+	}
+	if (pressed && bHoverConfirm) {
+		self.SendInput(INPUT_CONFIRM_SPEED);
+		bDragging = false;
+		return;
+	}
+	if (pressed && bHoverSafety) {
+		self.SendInput(INPUT_TOGGLE_SAFETY);
 		bDragging = false;
 		return;
 	}
@@ -320,9 +366,13 @@ function Control(table)
 	if (!bDragging || !left) return;
 	local value = (designX - SLIDER_X) / SLIDER_W;
 	if (value < 0.0) value = 0.0;
-	if (value > 1.0) value = 1.0;
-	local newSpeed = (value * 100.0).tointeger();
-	if (newSpeed != Speed) self.SendInput(INPUT_SET_SPEED + newSpeed);
+	if ( bSafetyOn && value > 0.5 )	value = 0.5;
+	if ( value > 1.0 ) value = 1.0;
+	local newSpeed = 0;
+	if ( value <= 0.5 )	newSpeed = ( value * 200.0 ).tointeger();
+	else newSpeed = pow( value * 200.0, 1.2 ) - 150.0;
+	
+	self.SendInput(INPUT_SET_SPEED + newSpeed);
 }
 
 function OnUpdate()
