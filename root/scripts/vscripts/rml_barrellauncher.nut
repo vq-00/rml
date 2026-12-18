@@ -321,6 +321,7 @@ function MoveBarrel( hBarrel, Data_t )
 				hExplosionDamage.Spawn();
 				hExplosionDamage.Activate;
 				EntFireByHandle( hExplosionDamage, "Explode", "", 0.03, null, null );
+				EntFireByHandle( hExplosionDamage, "Kill", "", 0.1, null, null );
 				
 				hBarrel.Destroy();
 				
