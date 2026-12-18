@@ -2,7 +2,7 @@ versioninfo
 {
 	"editorversion" "400"
 	"editorbuild" "7397"
-	"mapversion" "38"
+	"mapversion" "39"
 	"formatversion" "100"
 	"prefab" "0"
 }
@@ -26,7 +26,7 @@ viewsettings
 world
 {
 	"id" "1"
-	"mapversion" "38"
+	"mapversion" "39"
 	"classname" "worldspawn"
 	"detailmaterial" "detail/detailsprites"
 	"detailvbsp" "detail.vbsp"
@@ -10402,6 +10402,7 @@ entity
 	"DownloadTime" "10.0"
 	"EntriesPerTumbler" "5"
 	"HackDifficulty" "5"
+	"health" "1"
 	"Locked" "1"
 	"origin" "411.63 419.63 16"
 	"playersrequired" "1"

@@ -686,6 +686,10 @@ function MapPostSpawn()
 	local hCompArea = null;
 	while ( hCompArea = Entities.FindByClassname( hCompArea, "trigger_asw_computer_area" ) )
 	{
+		// computers with random hacks need to have health set to 1 to not confuse them with pda's or other custom computers
+		if ( hCompArea.GetHealth() != 1 )
+			continue;
+		
 		nCompAreas++;
 		hMarker = Entities.FindByName( hMarker, "objmarker_hacks" );
 		EntFireByHandle( hMarker, "Enable", "", 0.0, null, null );

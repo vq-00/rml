@@ -1,4 +1,5 @@
 PrecacheModel( "models/barrel/barrel.mdl" );
+self.PrecacheSoundScript( "ASW_Explosion.Explosion_Default" );
 
 fThinkTime <- FrameTime() + 0.00001;
 
@@ -17,15 +18,17 @@ fNextBarrelSpawnRightTime <- Time() + RandomFloat( 3.5, 6.0 );
 hLeftSpawner <- null;
 hRightSpawner <- null;
 hMMC <- null;
+fLastMMCUpdateTime <- Time();
 
 vecConveyorMoveDir <- null;
-fConveyorZ <- self.GetOrigin().z;
+fConveyorZ <- null;
 
 const STAGE_FALLING = 0;
 const STAGE_CONVEYOR_FIRST = 1;
 const STAGE_SLOPE = 2;
 const STAGE_CONVEYOR_LAST = 3;
 const STAGE_ASCENDING = 4;
+const STAGE_LAUNCHED = 5;
 
 Barrels_t <- {};
 
@@ -36,6 +39,7 @@ function PostSpawn()
 	SetConveyorSpeed( "left", 0.25 );
 	SetConveyorSpeed( "right", 0.25 );
 	
+	fConveyorZ <- self.GetOrigin().z;
 	vecConveyorMoveDir <- NormalizeVector( Vector( self.GetOrigin().x - hLeftSpawner.GetOrigin().x, self.GetOrigin().y - hLeftSpawner.GetOrigin().y, 0.0 ) )
 	
 	AddThinkToEnt( self, "Think" );
@@ -43,10 +47,10 @@ function PostSpawn()
 
 EntFireByHandle( self, "RunScriptCode", "PostSpawn()", 0.1, null, null );
 
-function SetConveyorSpeed( strConveyor, fSpeed )
+function SetConveyorSpeed( strConveyor, fSpeed, bMMCOnly = false )
 {
 	if ( hMMC && hMMC.IsValid() )
-		return EntFireByHandle( self, "RunScriptCode", "SetConveyorSpeed( \"" + strConveyor + "\", " + fSpeed.tostring() + " )", 0.03, null, null );
+		return EntFireByHandle( self, "RunScriptCode", "SetConveyorSpeed( \"" + strConveyor + "\", " + fSpeed.tostring() + ", " + bMMCOnly.tostring() + " )", 0.04, null, null );
 	
 	hMMC <- Entities.CreateByClassname( "material_modify_control" );
 	hMMC.__KeyValueFromString( "materialVar", "$scrollrate" );
@@ -59,7 +63,10 @@ function SetConveyorSpeed( strConveyor, fSpeed )
 	hMMC.ValidateScriptScope();
 	hMMC.GetScriptScope().bHasActionQueued <- true;
 	EntFireByHandle( hMMC, "SetMaterialVar", fSpeed.tostring(), 0.0, null, null );
-	EntFireByHandle( hMMC, "Kill", "", 0.01, null, null );
+	EntFireByHandle( hMMC, "Kill", "", 0.02, null, null );
+
+	if ( bMMCOnly )
+		return;
 
 	if ( strConveyor == "left" )
 	{
@@ -94,6 +101,15 @@ function Think()
 		}
 		
 		MoveBarrel( hBarrel, Data_t );
+	}
+	
+	// clients need to look at the conveyor brush for the scroll speed to change, apply only the texture scroll speed change every second
+	if ( Time() - fLastMMCUpdateTime > 1.0 )
+	{
+		SetConveyorSpeed( "left", fLeftConveyorSpeed / fConveyorTextureLength / fThinkTime, true );
+		SetConveyorSpeed( "right", fRightConveyorSpeed / fConveyorTextureLength / fThinkTime, true );
+		
+		fLastMMCUpdateTime <- Time();
 	}
 
 	return fThinkTime;
@@ -132,7 +148,7 @@ function SpawnBarrel( side, spawner )
 	hBarrel.Spawn();
 	hBarrel.Activate();
 	
-	Barrels_t[ hBarrel ] <- [ side, STAGE_FALLING, fBarrelYaw ];
+	Barrels_t[ hBarrel ] <- [ side, STAGE_FALLING, fBarrelYaw, hBarrel.GetOrigin(), Time() ];
 }
 
 function MoveBarrel( hBarrel, Data_t )
@@ -156,16 +172,50 @@ function MoveBarrel( hBarrel, Data_t )
 		case STAGE_CONVEYOR_FIRST:
 		{
 			local fConveyorSpeed = Data_t[0] == "left" ? fLeftConveyorSpeed : fRightConveyorSpeed;
-			local fMovedDistance = Vector( self.GetOrigin().x * fabs( vecConveyorMoveDir.x ), self.GetOrigin().y * fabs( vecConveyorMoveDir.y ), vecOrigin.z ) - vecOrigin;
+			local fMovedDistance = Vector( ( self.GetOrigin().x - vecOrigin.x ) * fabs( vecConveyorMoveDir.x ), ( self.GetOrigin().y - vecOrigin.y ) * fabs( vecConveyorMoveDir.y ), 0.0 ).Length();
 			local fConveyorLength = 666.0; // from logic_script origin center until end of flat conveyor
-			fMovedDistance = fMovedDistance.Length();
 
-			if ( fMovedDistance < fConveyorLength + 28.0 )
+			if ( fMovedDistance < fConveyorLength )
 				return hBarrel.SetOrigin( Vector( vecOrigin.x + vecConveyorMoveDir.x * fConveyorSpeed, vecOrigin.y + vecConveyorMoveDir.y * fConveyorSpeed, vecOrigin.z ) );
 
 			hBarrel.SetOrigin( Vector( self.GetOrigin().x + vecConveyorMoveDir.x * fConveyorLength + ( Data_t[0] == "right" ? vecConveyorMoveDir.y * 448.0 : 0.0 ), self.GetOrigin().y + vecConveyorMoveDir.y * fConveyorLength + ( Data_t[0] == "right" ? vecConveyorMoveDir.x * -448.0 : 0.0 ), vecOrigin.z ) );
 			Data_t[1] = STAGE_SLOPE;
 			Barrels_t[ hBarrel ] <- Data_t;
+			
+			local fSlopeLength = 144.0; // slope total length 
+			local fSlopeRise = 56.0; // 60 units (slope total height) - 4 units (slope brush height)
+			local fConveyorYaw = atan2( vecConveyorMoveDir.y, vecConveyorMoveDir.x ) * 180.0 / PI;
+			local fSlopeAxisYaw = fConveyorYaw + 90.0;
+			local fSlopeRoll = -atan2( fSlopeRise, fSlopeLength ) * 180.0 / PI;
+			local qBarrelYaw = AngleToQuaternion( Vector( 0.0, Data_t[2], 0.0 ) );
+			local qYawToSlopeAxis = AngleToQuaternion( Vector( 0.0, fSlopeAxisYaw, 0.0 ) );
+			local qYawFromSlopeAxis = AngleToQuaternion( Vector( 0.0, -fSlopeAxisYaw, 0.0 ) );
+			local qSlopeRoll = AngleToQuaternion( Vector( 0.0, 0.0, fSlopeRoll ) );
+			local qRollAroundSlopeAxis = QuaternionMultiply(
+				QuaternionMultiply( qYawToSlopeAxis, qSlopeRoll ),
+				qYawFromSlopeAxis
+			);
+			local qFinal = QuaternionMultiply( qRollAroundSlopeAxis, qBarrelYaw );
+			local angFinal = QuaternionToAngle( qFinal );
+
+			hBarrel.SetAngles( angFinal.x, angFinal.y, angFinal.z );
+			
+			local fSpeed = Data_t[0] == "right" ? fRightConveyorSpeed / fThinkTime : fLeftConveyorSpeed / fThinkTime
+			if ( fSpeed > 700.0 && RandomInt( 0, 1 ) )
+			{
+				//fSpeed *= RandomFloat( 1.5, 2.5 );
+				
+				EntFireByHandle( hBarrel, "EnableMotion", "", 0.0, null, null );
+				local vecVelocity = vecConveyorMoveDir * fSpeed + Vector( 0.0, 0.0, fSpeed );
+				EntFireByHandle( hBarrel, "RunScriptCode", "self.SetVelocity( Vector( " + vecVelocity.x.tostring() + ", " + vecVelocity.y.tostring() + ", " + vecVelocity.z.tostring() + " ) )", 0.0, null, null );
+				
+				Data_t[1] = STAGE_LAUNCHED;
+				Data_t[3] = Vector( 0.0, 0.0, 0.0 );
+				Data_t[4] = Time();
+				Barrels_t[ hBarrel ] <- Data_t;
+				
+				return;
+			}
 			
 			return;
 		}
@@ -176,31 +226,11 @@ function MoveBarrel( hBarrel, Data_t )
 			local fSlopeRise = 56.0; // 60 units (slope total height) - 4 units (slope brush height)
 			local fSlopeRatio = fSlopeRise / fSlopeLength;
 
-			local fRisen = vecOrigin.z - fConveyorZ;
+			local fRisen = vecOrigin.z - fConveyorZ + 0.01;
 			if ( fRisen < 0.0 )
 				fRisen = 0.0;
 
 			local fDistOnSlope = fRisen / fSlopeRatio;
-			
-			// ONLY ONCE: do maths and set correct angle once on the slope, don't ask, it works
-			if ( fDistOnSlope < 0.001 )
-			{
-				local fConveyorYaw = atan2( vecConveyorMoveDir.y, vecConveyorMoveDir.x ) * 180.0 / PI;
-				local fSlopeAxisYaw = fConveyorYaw + 90.0;
-				local fSlopeRoll = -atan2( fSlopeRise, fSlopeLength ) * 180.0 / PI;
-				local qBarrelYaw = AngleToQuaternion( Vector( 0.0, Data_t[2], 0.0 ) );
-				local qYawToSlopeAxis = AngleToQuaternion( Vector( 0.0, fSlopeAxisYaw, 0.0 ) );
-				local qYawFromSlopeAxis = AngleToQuaternion( Vector( 0.0, -fSlopeAxisYaw, 0.0 ) );
-				local qSlopeRoll = AngleToQuaternion( Vector( 0.0, 0.0, fSlopeRoll ) );
-				local qRollAroundSlopeAxis = QuaternionMultiply(
-					QuaternionMultiply( qYawToSlopeAxis, qSlopeRoll ),
-					qYawFromSlopeAxis
-				);
-				local qFinal = QuaternionMultiply( qRollAroundSlopeAxis, qBarrelYaw );
-				local angFinal = QuaternionToAngle( qFinal );
-
-				hBarrel.SetAngles( angFinal.x, angFinal.y, angFinal.z );
-			}
 
 			// update Z origin of the barrel on the slope
 			if ( fDistOnSlope < fSlopeLength )
@@ -216,6 +246,23 @@ function MoveBarrel( hBarrel, Data_t )
 					vecOrigin.y + vecConveyorMoveDir.y * fConveyorSpeed,
 					fNewZ
 				) );
+			}
+
+			local fSpeed = Data_t[0] == "right" ? fRightConveyorSpeed / fThinkTime : fLeftConveyorSpeed / fThinkTime
+			if ( fSpeed > 700.0 )
+			{
+				//fSpeed *= RandomFloat( 1.5, 2.5 );
+				
+				EntFireByHandle( hBarrel, "EnableMotion", "", 0.0, null, null );
+				local vecVelocity = vecConveyorMoveDir * fSpeed + Vector( 0.0, 0.0, fSpeed );
+				EntFireByHandle( hBarrel, "RunScriptCode", "self.SetVelocity( Vector( " + vecVelocity.x.tostring() + ", " + vecVelocity.y.tostring() + ", " + vecVelocity.z.tostring() + " ) )", 0.0, null, null );
+				
+				Data_t[1] = STAGE_LAUNCHED;
+				Data_t[3] = Vector( 0.0, 0.0, 0.0 );
+				Data_t[4] = Time();
+				Barrels_t[ hBarrel ] <- Data_t;
+				
+				return;
 			}
 
 			// Reset upright when reaching the flat top conveyor
@@ -234,12 +281,10 @@ function MoveBarrel( hBarrel, Data_t )
 		case STAGE_CONVEYOR_LAST:
 		{
 			local fConveyorSpeed = Data_t[0] == "left" ? fLeftConveyorSpeed : fRightConveyorSpeed;
-			local fMovedDistance = Vector( self.GetOrigin().x * fabs( vecConveyorMoveDir.x ), self.GetOrigin().y * fabs( vecConveyorMoveDir.y ), vecOrigin.z ) - vecOrigin;
+			local fMovedDistance = Vector( ( self.GetOrigin().x - vecOrigin.x ) * fabs( vecConveyorMoveDir.x ), ( self.GetOrigin().y - vecOrigin.y ) * fabs( vecConveyorMoveDir.y ), 0.0 ).Length();
 			local fConveyorLength = 906.0; // from logic_script origin center up until center of target vaccum tube, so from center to center
-			fMovedDistance.z = 0.0;
-			fMovedDistance = fMovedDistance.Length();
 
-			if ( fMovedDistance < fConveyorLength + 28.0 )
+			if ( fMovedDistance < fConveyorLength )
 				return hBarrel.SetOrigin( Vector( vecOrigin.x + vecConveyorMoveDir.x * fConveyorSpeed, vecOrigin.y + vecConveyorMoveDir.y * fConveyorSpeed, vecOrigin.z ) );
 			
 			hBarrel.SetOrigin( Vector( self.GetOrigin().x + vecConveyorMoveDir.x * fConveyorLength + ( Data_t[0] == "right" ? vecConveyorMoveDir.y * 448.0 : 0.0 ), self.GetOrigin().y + vecConveyorMoveDir.y * fConveyorLength + ( Data_t[0] == "right" ? vecConveyorMoveDir.x * -448.0 : 0.0 ), vecOrigin.z ) );
@@ -255,6 +300,46 @@ function MoveBarrel( hBarrel, Data_t )
 				
 			hBarrel.Destroy();
 			return;
+		}
+		case STAGE_LAUNCHED:
+		{ 
+			if ( ( vecOrigin - Data_t[3] ).Length() < 4.0 )
+			{
+				local hExplosion = Entities.CreateByClassname( "asw_env_explosion" );
+				hExplosion.SetOrigin( hBarrel.GetOrigin() );
+				hExplosion.__KeyValueFromInt( "iDamage", 300 );
+				hExplosion.__KeyValueFromInt( "iRadiusOverride", 512 );
+				hExplosion.__KeyValueFromInt( "spawnflags", 1 );
+				hExplosion.__KeyValueFromString( "ExplosionSound", "ASW_Explosion.Explosion_Default" );
+				hExplosion.Spawn();
+				hExplosion.Activate();
+				EntFireByHandle( hExplosion, "Explode", "", 0.03, null, null );
+				
+				local hExplosionDamage = Entities.CreateByClassname( "env_physexplosion" );
+				hExplosionDamage.SetOrigin( hBarrel.GetOrigin() );
+				hExplosionDamage.__KeyValueFromInt( "magnitude", 90 );
+				hExplosionDamage.Spawn();
+				hExplosionDamage.Activate;
+				EntFireByHandle( hExplosionDamage, "Explode", "", 0.03, null, null );
+				
+				hBarrel.Destroy();
+				
+				return;
+			}
+			
+			local vecVelocity = hBarrel.GetVelocity();
+			local fTimeSinceLaunch = Time() - Data_t[4];
+			if ( fTimeSinceLaunch < vecVelocity.Length() * 0.0005 )
+			{
+				vecVelocity.z = vecVelocity.z - 100.0 * pow( fTimeSinceLaunch, 1.5 );
+				if ( vecVelocity.z < -1500.0 )
+					vecVelocity.z = -1500.0;
+				
+				hBarrel.SetVelocity( vecVelocity );
+			}
+			
+			Data_t[3] = vecOrigin;
+			Barrels_t[ hBarrel ] <- Data_t;
 		}
 	}
 }
