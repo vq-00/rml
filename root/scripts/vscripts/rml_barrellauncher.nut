@@ -36,8 +36,13 @@ function PostSpawn()
 {
 	hLeftSpawner <- Entities.FindByName( null, "bl_spawnarea_left" );
 	hRightSpawner <- Entities.FindByName( null, "bl_spawnarea_right" );
-	SetConveyorSpeed( "left", 0.25 );
-	SetConveyorSpeed( "right", 0.25 );
+	
+	// faster startup so its not entirely empty when spent too few time in briefing
+	SetConveyorSpeed( "left", 5.0 );
+	SetConveyorSpeed( "right", 5.0 );
+	
+	EntFireByHandle( self, "RunScriptCode", "SetConveyorSpeed( \"left\", 0.25 );", 2.0 null, null );
+	EntFireByHandle( self, "RunScriptCode", "SetConveyorSpeed( \"right\", 0.25 );", 2.0 null, null );
 	
 	fConveyorZ <- self.GetOrigin().z;
 	vecConveyorMoveDir <- NormalizeVector( Vector( self.GetOrigin().x - hLeftSpawner.GetOrigin().x, self.GetOrigin().y - hLeftSpawner.GetOrigin().y, 0.0 ) )
@@ -203,10 +208,10 @@ function MoveBarrel( hBarrel, Data_t )
 			local fSpeed = Data_t[0] == "right" ? fRightConveyorSpeed / fThinkTime : fLeftConveyorSpeed / fThinkTime
 			if ( fSpeed > 700.0 && RandomInt( 0, 1 ) )
 			{
-				//fSpeed *= RandomFloat( 1.5, 2.5 );
+				fSpeed *= RandomFloat( 1.0, 1.5 );
 				
 				EntFireByHandle( hBarrel, "EnableMotion", "", 0.0, null, null );
-				local vecVelocity = vecConveyorMoveDir * fSpeed + Vector( 0.0, 0.0, fSpeed );
+				local vecVelocity = vecConveyorMoveDir * fSpeed + Vector( 0.0, 0.0, fSpeed * 0.75 );
 				EntFireByHandle( hBarrel, "RunScriptCode", "self.SetVelocity( Vector( " + vecVelocity.x.tostring() + ", " + vecVelocity.y.tostring() + ", " + vecVelocity.z.tostring() + " ) )", 0.0, null, null );
 				
 				Data_t[1] = STAGE_LAUNCHED;
@@ -251,7 +256,7 @@ function MoveBarrel( hBarrel, Data_t )
 			local fSpeed = Data_t[0] == "right" ? fRightConveyorSpeed / fThinkTime : fLeftConveyorSpeed / fThinkTime
 			if ( fSpeed > 700.0 )
 			{
-				//fSpeed *= RandomFloat( 1.5, 2.5 );
+				fSpeed *= RandomFloat( 1.0, 1.5 );
 				
 				EntFireByHandle( hBarrel, "EnableMotion", "", 0.0, null, null );
 				local vecVelocity = vecConveyorMoveDir * fSpeed + Vector( 0.0, 0.0, fSpeed );
@@ -303,6 +308,11 @@ function MoveBarrel( hBarrel, Data_t )
 		}
 		case STAGE_LAUNCHED:
 		{ 
+			if ( Data_t[0] == "right" )
+				DoEntFire( "bl_breakable_right", "Break", "", 0.1, null, null );
+			else
+				DoEntFire( "bl_breakable_left", "Break", "", 0.1, null, null );
+			
 			if ( ( vecOrigin - Data_t[3] ).Length() < 4.0 )
 			{
 				local hExplosion = Entities.CreateByClassname( "asw_env_explosion" );

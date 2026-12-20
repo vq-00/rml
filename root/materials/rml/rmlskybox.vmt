@@ -1,0 +1,14 @@
+"Lightmappedgeneric"
+{
+	"$basetexture" "rml\rmlskybox"
+
+	Proxies
+	{
+		TextureScroll
+		{
+			texturescrollvar $baseTextureTransform
+			texturescrollrate 0.05
+			texturescrollangle 35.00
+		}
+	}
+}
