@@ -1,0 +1,25 @@
+GAME
+{
+	// belongs to MECH05
+	
+	"MailFrom1"		"From: MECH08"
+	"MailDate1"		"Date: 00002H09M"
+	"MailSubject1"	"Subject: Devils Liquid Lettuce"
+	"MailBody1A"	"I stay true to my practical science beliefs which go by something like \"you may never know something for sure until you try it\". This green acid as we call it might be a Code-25 Devils Liquid Lettuce."
+	"MailBody1B"	"Half an hour later I think I'm onto something, it definitely has something to do with the Devil from how much it burns followed by a worse than Taco Bell detox."
+	"MailBody1C"	"P.S. Whats the format for these stupid reports again?\nP.S.S. You know what nevermind, not like I will be sending them anyway, we are only interested in what MICO peeps have to say\nP.S.S.S. One more S and I will become a snake\nP.S.S.S.S. The toxic gas makes me high. Don't take your suit off. Or... join me\nP.S.S.S.S.S. SSSssSsSSsSSsSS im a snek"
+	//"MailBody1D"	"P.S.S. You know what nevermind, not like I will be sending them anyway, we are only interested in what MICO peeps have to say"
+	//"MailBody1E"	"P.S.S.S. One more S and I will become a snake"
+	//"MailBody1F"	"P.S.S.S.S. The toxic gas makes me high. Don't take your suit off. Or... join me"
+	//"MailBody1G"	"P.S.S.S.S.S. SSSssSsSSsSSsSS im a snek"
+	
+	"MailFrom3"		"To: MECH08"
+	"MailDate3"		"Date: 00002H12M"
+	"MailSubject3"	"Subject: RE: Devils Liquid Lettuce"
+	"MailBody3A"	"Schizo"
+	
+	"MailFrom4"		"To: MECH08"
+	"MailDate4"		"Date: 00002H14M"
+	"MailSubject4"	"Subject: RE: Devils Liquid Lettuce"
+	"MailBody4A"	"Glad to see that noone's taking this serious as always. The BoO is the cherry on top. Also you're supposed to repeat the P in P.S., not the S. Dumbass curvy snake"
+}

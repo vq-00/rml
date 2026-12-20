@@ -1,0 +1,21 @@
+GAME
+{
+	// belongs to QUCO01
+	
+	"MailFrom1"		"From: MECH01"
+	"MailDate1"		"Date: 00065H20M"
+	"MailSubject1"	"Subject: Conveyor"
+	"MailBody1A"	"The belts have been installed."
+	"MailBody1B"	"The only speed limit is the mechanical one and I didn't feel like finding out what it is. Installing a proper safety system takes more work and we are smart people aren't we?"
+	"MailBody1C"	"Anyway 10% should suit your needs, it should be safe until around 180% to 200% who knows. The basic safety feature when enabled won't let you go above 100%."
+	
+	"MailFrom2"		"From: MECH01"
+	"MailDate2"		"Date: 00066H59M"
+	"MailSubject2"	"Subject: RE: RE: Conveyor"
+	"MailBody2A"	"Who's your assigned operator, this new dude Misha? a.k.a. Biological Anomaly? Understandable. Fine, once I'm not busy."
+	
+	"MailFrom3"		"To: MECH01"
+	"MailDate3"		"Date: 000066H00M"
+	"MailSubject3"	"Subject: RE: Conveyor"
+	"MailBody3A"	"All looks good. I don't trust the operator assigned to me, could the speed change slider have an APPLY button?"
+}

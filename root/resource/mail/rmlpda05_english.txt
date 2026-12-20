@@ -1,0 +1,23 @@
+GAME
+{
+	// belongs to OPER06
+	
+	"MailFrom1"		"From: OPER05"
+	"MailDate1"		"Date: 00005H53M"
+	"MailSubject1"	"Subject: I counted 52 teeth"
+	"MailBody1A"	"Nobody warned me there will be wildlife. Ever since we started drilling and the alarm went off, these shark creatures came out of nowhere."
+	"MailBody1B"	"One of the nemo's found me and bit my finger off, can you ask around if anyone's got painkillers?"
+	"MailBody1C"	"The wrath of vengeance is calling, whats our plan?"
+	
+	"MailFrom2"		"From: OPER05"
+	"MailDate2"		"Date: 00039H09M"
+	"MailSubject2"	"Subject: Crook is Hooked"
+	"MailBody2A"	"Tom being the best and most laidback boss obviously gave me the green light to go forth with this stupid thing."
+	"MailBody2B"	"I can proudly claim that my local fishing skills can be expanded to industrial scale. Come over to S5 for the details."
+	"MailBody2C"	"But what do we do with the fish, do we slap it till its unconscious? I want to get back at my childhood of getting slapped with a fish in a school bathroom."
+	
+	"MailFrom3"		"To: OPER05"
+	"MailDate3"		"Date: 00005H55M"
+	"MailSubject3"	"Subject: RE: I counted 52 teeth"
+	"MailBody3A"	"Hope you're okay. As for the plan, show it some manners and put the crook on a hook."
+}

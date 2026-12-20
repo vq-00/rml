@@ -2,7 +2,7 @@ versioninfo
 {
 	"editorversion" "400"
 	"editorbuild" "7397"
-	"mapversion" "116"
+	"mapversion" "117"
 	"formatversion" "100"
 	"prefab" "0"
 }
@@ -20,13 +20,13 @@ viewsettings
 	"bSnapToGrid" "1"
 	"bShowGrid" "1"
 	"bShowLogicalGrid" "0"
-	"nGridSpacing" "32"
+	"nGridSpacing" "4"
 	"bShow3DGrid" "0"
 }
 world
 {
 	"id" "1"
-	"mapversion" "116"
+	"mapversion" "619"
 	"classname" "worldspawn"
 	"detailmaterial" "detail/detailsprites"
 	"detailvbsp" "detail.vbsp"
@@ -29790,6 +29790,25 @@ entity
 	"StartDisabled" "0"
 	"targetname" "scenery_tile_turn5"
 	"origin" "0 0 0"
+	editor
+	{
+		"color" "220 30 220"
+		"visgroupshown" "1"
+		"visgroupautoshown" "1"
+		"logicalpos" "[0 0]"
+	}
+}
+entity
+{
+	"id" "8885"
+	"classname" "info_target"
+	"angles" "0 0 0"
+	"targetname" "scenery_tile_turn5"
+	connections
+	{
+		"OnUser1" "!selfRunScriptCodeself.SetName( `target_pda` )01"
+	}
+	"origin" "-436 437.414 -60"
 	editor
 	{
 		"color" "220 30 220"

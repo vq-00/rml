@@ -2,7 +2,7 @@ versioninfo
 {
 	"editorversion" "400"
 	"editorbuild" "7397"
-	"mapversion" "51"
+	"mapversion" "52"
 	"formatversion" "100"
 	"prefab" "0"
 }
@@ -14,13 +14,13 @@ viewsettings
 	"bSnapToGrid" "1"
 	"bShowGrid" "1"
 	"bShowLogicalGrid" "0"
-	"nGridSpacing" "1"
+	"nGridSpacing" "4"
 	"bShow3DGrid" "0"
 }
 world
 {
 	"id" "1"
-	"mapversion" "51"
+	"mapversion" "52"
 	"classname" "worldspawn"
 	"detailmaterial" "detail/detailsprites"
 	"detailvbsp" "detail.vbsp"
@@ -1676,6 +1676,44 @@ entity
 		"visgroupshown" "1"
 		"visgroupautoshown" "1"
 		"logicalpos" "[0 0]"
+	}
+}
+entity
+{
+	"id" "4703"
+	"classname" "prop_dynamic"
+	"AlwaysTransmit" "0"
+	"angles" "0 60 0"
+	"DisableBoneFollowers" "0"
+	"disablereceiveshadows" "0"
+	"ExplodeDamage" "0"
+	"ExplodeRadius" "0"
+	"fademindist" "-1"
+	"fadescale" "1"
+	"HoldAnimation" "0"
+	"MaxAnimTime" "10"
+	"MinAnimTime" "5"
+	"model" "models/props_nowayhome/custom/arty_base.mdl"
+	"PerformanceMode" "0"
+	"pressuredelay" "0"
+	"RandomAnimation" "0"
+	"renderamt" "255"
+	"rendercolor" "226 208 103"
+	"renderfx" "0"
+	"rendermode" "0"
+	"SetBodyGroup" "0"
+	"skin" "0"
+	"solid" "6"
+	"StartDisabled" "0"
+	"targetname" "scenery_tile_end"
+	"origin" "443 -47.9998 64.4202"
+	editor
+	{
+		"color" "0 120 169"
+		"groupid" "4702"
+		"visgroupshown" "1"
+		"visgroupautoshown" "1"
+		"logicalpos" "[1000 8000]"
 	}
 }
 entity
@@ -30627,6 +30665,10 @@ entity
 	"Template01" "tile_end"
 	"Template02" "scenery_tile_end"
 	"Template03" "clip_tile_end"
+	connections
+	{
+		"OnUser1" "scenery_tile_endFireUser10-1"
+	}
 	"origin" "80 42.7598 448"
 	editor
 	{
@@ -31519,44 +31561,6 @@ entity
 }
 entity
 {
-	"id" "4703"
-	"classname" "prop_dynamic"
-	"AlwaysTransmit" "0"
-	"angles" "0 60 0"
-	"DisableBoneFollowers" "0"
-	"disablereceiveshadows" "0"
-	"ExplodeDamage" "0"
-	"ExplodeRadius" "0"
-	"fademindist" "-1"
-	"fadescale" "1"
-	"HoldAnimation" "0"
-	"MaxAnimTime" "10"
-	"MinAnimTime" "5"
-	"model" "models/props_nowayhome/custom/arty_base.mdl"
-	"PerformanceMode" "0"
-	"pressuredelay" "0"
-	"RandomAnimation" "0"
-	"renderamt" "255"
-	"rendercolor" "226 208 103"
-	"renderfx" "0"
-	"rendermode" "0"
-	"SetBodyGroup" "0"
-	"skin" "0"
-	"solid" "6"
-	"StartDisabled" "0"
-	"targetname" "scenery_tile_end"
-	"origin" "443 -47.9998 64.4202"
-	editor
-	{
-		"color" "0 120 169"
-		"groupid" "4702"
-		"visgroupshown" "1"
-		"visgroupautoshown" "1"
-		"logicalpos" "[1000 8000]"
-	}
-}
-entity
-{
 	"id" "4707"
 	"classname" "prop_dynamic"
 	"AlwaysTransmit" "0"
@@ -31586,7 +31590,7 @@ entity
 	"origin" "443.3 -147.57 -35.0798"
 	editor
 	{
-		"color" "0 222 239"
+		"color" "220 30 220"
 		"visgroupshown" "1"
 		"visgroupautoshown" "1"
 		"logicalpos" "[1000 1500]"
@@ -31623,7 +31627,7 @@ entity
 	"origin" "395.3 -147.57 -35.0798"
 	editor
 	{
-		"color" "0 180 145"
+		"color" "220 30 220"
 		"visgroupshown" "1"
 		"visgroupautoshown" "1"
 		"logicalpos" "[1000 1500]"
@@ -31660,7 +31664,7 @@ entity
 	"origin" "395.23 -291.59 -30.7499"
 	editor
 	{
-		"color" "0 110 203"
+		"color" "220 30 220"
 		"visgroupshown" "1"
 		"visgroupautoshown" "1"
 		"logicalpos" "[500 16000]"
@@ -31697,7 +31701,7 @@ entity
 	"origin" "443.23 -291.59 -30.7499"
 	editor
 	{
-		"color" "0 196 141"
+		"color" "220 30 220"
 		"visgroupshown" "1"
 		"visgroupautoshown" "1"
 		"logicalpos" "[500 16000]"
@@ -31734,7 +31738,7 @@ entity
 	"origin" "491.23 -291.59 -30.7499"
 	editor
 	{
-		"color" "0 214 115"
+		"color" "220 30 220"
 		"visgroupshown" "1"
 		"visgroupautoshown" "1"
 		"logicalpos" "[500 16000]"
@@ -31771,7 +31775,7 @@ entity
 	"origin" "491.3 -147.57 -35.0798"
 	editor
 	{
-		"color" "0 136 185"
+		"color" "220 30 220"
 		"visgroupshown" "1"
 		"visgroupautoshown" "1"
 		"logicalpos" "[1000 1500]"
@@ -31808,7 +31812,7 @@ entity
 	"origin" "475.79 -101.49 -65.7499"
 	editor
 	{
-		"color" "0 142 163"
+		"color" "220 30 220"
 		"visgroupshown" "1"
 		"visgroupautoshown" "1"
 		"logicalpos" "[1000 500]"
@@ -31845,7 +31849,7 @@ entity
 	"origin" "427.79 -101.49 -65.7499"
 	editor
 	{
-		"color" "0 248 113"
+		"color" "220 30 220"
 		"visgroupshown" "1"
 		"visgroupautoshown" "1"
 		"logicalpos" "[1000 500]"
@@ -31882,7 +31886,7 @@ entity
 	"origin" "379.79 -101.49 -65.7499"
 	editor
 	{
-		"color" "0 218 115"
+		"color" "220 30 220"
 		"visgroupshown" "1"
 		"visgroupautoshown" "1"
 		"logicalpos" "[1000 500]"
@@ -31919,7 +31923,7 @@ entity
 	"origin" "443 -47.9998 -79.5798"
 	editor
 	{
-		"color" "0 196 153"
+		"color" "220 30 220"
 		"visgroupshown" "1"
 		"visgroupautoshown" "1"
 		"logicalpos" "[1000 8000]"
@@ -31956,7 +31960,7 @@ entity
 	"origin" "404.495 -12.1707 64.4202"
 	editor
 	{
-		"color" "0 118 235"
+		"color" "220 30 220"
 		"visgroupshown" "1"
 		"visgroupautoshown" "1"
 		"logicalpos" "[1000 8000]"
@@ -32108,7 +32112,7 @@ entity
 	"origin" "439.22 133 -74.4198"
 	editor
 	{
-		"color" "0 126 243"
+		"color" "220 30 220"
 		"visgroupshown" "1"
 		"visgroupautoshown" "1"
 		"logicalpos" "[500 15000]"
@@ -32149,6 +32153,44 @@ entity
 		"visgroupshown" "1"
 		"visgroupautoshown" "1"
 		"logicalpos" "[1000 8000]"
+	}
+}
+entity
+{
+	"id" "12105"
+	"classname" "info_target"
+	"angles" "0 0 0"
+	"targetname" "scenery_tile_end"
+	connections
+	{
+		"OnUser1" "!selfRunScriptCodeself.SetName( `target_pda` )01"
+	}
+	"origin" "-480 47.5602 -60"
+	editor
+	{
+		"color" "220 30 220"
+		"visgroupshown" "1"
+		"visgroupautoshown" "1"
+		"logicalpos" "[0 0]"
+	}
+}
+entity
+{
+	"id" "12117"
+	"classname" "info_target"
+	"angles" "0 0 0"
+	"targetname" "scenery_tile_end"
+	connections
+	{
+		"OnUser1" "!selfRunScriptCodeself.SetName( `target_pda` )01"
+	}
+	"origin" "220 560 -60"
+	editor
+	{
+		"color" "220 30 220"
+		"visgroupshown" "1"
+		"visgroupautoshown" "1"
+		"logicalpos" "[0 0]"
 	}
 }
 cameras

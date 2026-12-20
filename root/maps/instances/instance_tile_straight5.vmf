@@ -2,7 +2,7 @@ versioninfo
 {
 	"editorversion" "400"
 	"editorbuild" "7397"
-	"mapversion" "72"
+	"mapversion" "73"
 	"formatversion" "100"
 	"prefab" "0"
 }
@@ -20,13 +20,13 @@ viewsettings
 	"bSnapToGrid" "1"
 	"bShowGrid" "1"
 	"bShowLogicalGrid" "0"
-	"nGridSpacing" "32"
+	"nGridSpacing" "4"
 	"bShow3DGrid" "0"
 }
 world
 {
 	"id" "1"
-	"mapversion" "72"
+	"mapversion" "73"
 	"classname" "worldspawn"
 	"detailmaterial" "detail/detailsprites"
 	"detailvbsp" "detail.vbsp"
@@ -1084,6 +1084,10 @@ entity
 	"Template01" "tile_straight5"
 	"Template02" "scenery_tile_straight5"
 	"Template03" "clip_tile_straight5"
+	connections
+	{
+		"OnUser1" "scenery_tile_straight5FireUser10-1"
+	}
 	"origin" "-148.239 68.73 448"
 	editor
 	{
@@ -30068,6 +30072,25 @@ entity
 	"StartDisabled" "0"
 	"targetname" "scenery_tile_straight5"
 	"origin" "0 0 0"
+	editor
+	{
+		"color" "220 30 220"
+		"visgroupshown" "1"
+		"visgroupautoshown" "1"
+		"logicalpos" "[0 0]"
+	}
+}
+entity
+{
+	"id" "30737"
+	"classname" "info_target"
+	"angles" "0 0 0"
+	"targetname" "scenery_tile_straight5"
+	connections
+	{
+		"OnUser1" "!selfRunScriptCodeself.SetName( `target_pda` )01"
+	}
+	"origin" "-488 149.857 -60"
 	editor
 	{
 		"color" "220 30 220"

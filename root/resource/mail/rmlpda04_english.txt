@@ -1,0 +1,21 @@
+GAME
+{
+	// belongs to MICO02
+	
+	"MailFrom1"		"From: MICO01"
+	"MailDate1"		"Date: 00003H16M"
+	"MailSubject1"	"Subject: Temporary Evac Plan"
+	"MailBody1A"	"Orders are to evacuate to BoO. That two-inch-aluminium-cylindrical-table shield doesn't have enough space for all of us. If you feel brave you can throw your chair at an acid leviathan"
+	
+	"MailFrom2"		"From: MECH08"
+	"MailDate2"		"Date: 00002H15M"
+	"MailSubject2"	"Subject: my report 001"
+	"MailBody2A"	"STATUS:"
+	"MailBody2B"	"DETAILS: hello. Reporting this report to report that everything is going just amazing. smiley face"
+	"MailBody2C"	"P.S. My new nickname is Snake. /report"
+	
+	"MailFrom3"		"To: MECH08"
+	"MailDate3"		"Date: 00002H16M"
+	"MailSubject3"	"Subject: RE: my report 001"
+	"MailBody3A"	"You are to report to V02, this is MICO02. No worries I will forward your crucial information, Snake. smiley tongue face"
+}

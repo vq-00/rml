@@ -1,0 +1,22 @@
+GAME
+{
+	// belongs to OPER01
+	
+	"MailFrom1"		"From: MECH02"
+	"MailDate1"		"Date: 00045H19M"
+	"MailSubject1"	"Subject: Turbine Dilemma"
+	"MailBody1A"	"Some of the turbines we brought have 20% to 40% larger blade diameter and do not fit into the sockets."
+	"MailBody1B"	"Do you want the sockets expanded or the blades shortened?"
+	
+	"MailFrom3"		"To: MECH02"
+	"MailDate3"		"Date: 000045H31M"
+	"MailSubject3"	"Subject: RE: Turbine Dilemma"
+	"MailBody3A"	"Expanded sockets would mean bigger output which we have not accounted for and will have to go through all the calculations again."
+	"MailBody3B"	"Shorten the blades, but install the non-defective turbines first. We could start it off on lower power levels and go from there."
+	
+	"MailFrom4"		"To: MECH02"
+	"MailDate4"		"Date: 000049H54M"
+	"MailSubject4"	"Subject: Small Mistake"
+	"MailBody4A"	"The turbines on odd-number sockets are spinning the wrong direction."
+	"MailBody4B"	"This is not a huge problem, those turbines output only 10% less power. My recommendation is keeping them for a bigger safety window for when defective turbines are installed, in case they produce more power than expected."
+}

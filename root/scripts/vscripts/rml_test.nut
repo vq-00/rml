@@ -23,6 +23,8 @@ function GetTileFromWorldCoordinates( vecPos )
 					];
 }
 
+nNumPlayableTiles <- 0;
+
 function PlaceTileInPlace( x, y, fRotate, strTile )
 {
 	getroottable()[ "RMLTileRotations_t" ][y][x] = fRotate;
@@ -452,6 +454,9 @@ function BuildLayout( Layout_t )
 		for ( local x = 0; x < nSizeX; x++ )
 		{
 			local strTile = FindTileType( Layout_t, x, y );
+			if ( strTile != "empty" && strTile != "bgdeco" )
+				getroottable()[ "nNumPlayableTiles" ]++;
+			
 			local strRandomVariant = PickRandomTileVariant( GetTileVariants( strTile ) );
 			
 			DoEntFire( "template_tile_" + strTile + strRandomVariant, "ForceSpawn", "", 0.0, null, null );
@@ -550,6 +555,7 @@ function DeleteMap()
 	DoEntFire( "objmarker_escape", "Disable", "", 0.0, null, null );
 	DoEntFire( "bl_barrel", "Kill", "", 0.0, null, null );
 	DoEntFire( "hud_rmlminimap", "Kill", "", 0.0, null, null );
+	DoEntFire( "prop_pda*", "AddOutput", "origin 0 0 40000", 0.0, null, null );
 	
 	//asw_clearhouse equivalent
 	DoEntFire( "asw_drone", "Kill", "", 0.0, null, null );
@@ -593,6 +599,8 @@ function DeleteMap()
 		hNode.Unlock();
 		hNode.ClearLinks();
 	}
+	
+	getroottable()[ "nNumPlayableTiles" ] <- 0;
 }
 
 MapInfo_t <- [];
@@ -838,6 +846,39 @@ function MapPostSpawn()
 			hHud.SetString( 0, strMinimapData );
 		hMarine.GetScriptScope().hRmlHudMinimap <- hHud;
 	}
+	
+	local PDAs_t = [];
+	local hPDA = null;
+	while ( hPDA = Entities.FindByName( hPDA, "prop_pda*" ) )
+		PDAs_t.push( hPDA );
+
+	local nNumPDAsToPlace = getroottable()[ "nNumPlayableTiles" ] / 8;
+	if ( nNumPDAsToPlace > 3 )
+		nNumPDAsToPlace = 3;
+		
+	if ( PDAs_t.len() < nNumPDAsToPlace )
+		nNumPDAsToPlace = PDAs_t.len();
+		
+	local PDATargets_t = [];
+	local hPDATarget = null;
+	while ( hPDATarget = Entities.FindByName( hPDATarget, "target_pda" ) )
+		PDATargets_t.push( hPDATarget );
+		
+	while ( PDATargets_t.len() > 0 && nNumPDAsToPlace > 0 )
+	{
+		local nRandTarget = RandomHQUniformIntDistribution( 0, PDATargets_t.len() - 1 );
+		local nRandPDA = RandomHQUniformIntDistribution( 0, PDAs_t.len() - 1 );
+		
+		PDAs_t[ nRandPDA ].SetOrigin( PDATargets_t[ nRandTarget ].GetOrigin() );
+		PDAs_t[ nRandPDA ].SetAngles( 0.0, RandomHQUniformFloatDistribution( 0.0, 360.0 ), 0.0 );
+		
+		PDAs_t.remove( nRandPDA );
+		PDATargets_t.remove( nRandTarget );
+		
+		nNumPDAsToPlace--;
+	}
+	
+	DoEntFire( "target_pda", "Kill", "", 0.0, null, null );
 }
 
 function OnGameplayStart()

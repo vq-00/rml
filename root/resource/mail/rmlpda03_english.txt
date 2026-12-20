@@ -1,0 +1,27 @@
+GAME
+{
+	// belongs to V02
+	
+	"MailFrom1"		"From: MICO01"
+	"MailDate1"		"Date: 00002H01M"
+	"MailSubject1"	"Subject: BHR001"
+	"MailBody1A"	"STATUS: GREEN"
+	"MailBody1B"	"DETAILS: Temperature stable, seismic activity nominal, awaiting depth scanner output."
+	
+	"MailFrom2"		"From: MICO01"
+	"MailDate2"		"Date: 00003H15M"
+	"MailSubject2"	"Subject: BHR001B"
+	"MailBody2A"	"STATUS: YELLOW"
+	"MailBody2B"	"DETAILS: Temperature rising, seismic activity through the roof, depth scanner is reporting rapidly moving objects from the core to the surface. Threat level unclear."
+	
+	"MailFrom3"		"To: MICO01"
+	"MailDate3"		"Date: 00002H03M"
+	"MailSubject3"	"Subject: RE: BHR001"
+	"MailBody3A"	"Green light on starting the machinery once assembled."
+	
+	"MailFrom4"		"To: MICO01"
+	"MailDate4"		"Date: 00003H16M"
+	"MailSubject4"	"Subject: RE: BHR001B"
+	"MailBody4A"	"Ready SEMF Emitters, shut down the machinery, temporarily evacuate everyone to BoO. We will be ready for what is coming out whether it is sentient or not."
+	"MailBody4B"	"In case of further temperatures rising, notify MECH01 to install ventilators."
+}

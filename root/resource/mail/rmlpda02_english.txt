@@ -1,0 +1,20 @@
+GAME
+{
+	// belongs to V01
+	
+	"MailFrom1"		"From: MECH07"
+	"MailDate1"		"Date: 00000H04M"
+	"MailSubject1"	"Subject: Food Break"
+	"MailBody1A"	"I know we just started Tom but I'm taking a break. Speaking of, any signs of wildlife or anything organic yet?"
+	
+	"MailFrom3"		"To: V*, MECH*, OPER*, QUCO*, MICO*"
+	"MailDate3"		"Date: 00000H02M"
+	"MailSubject3"	"Subject: SoO"
+	"MailBody3A"	"Declaring SoO, BoO is -18.794°,18.252°. Follow protocol, set clocks to 00000H00M, forward bi-hourly reports and serious questions to V02."
+	
+	"MailFrom4"		"To: V*, MECH*, OPER*, QUCO*, MICO*"
+	"MailDate4"		"Date: 00107H24M"
+	"MailSubject4"	"Subject: Setup Complete"
+	"MailBody4A"	"Setup Complete in record time of 107 hours and 19 minutes with a crew of 42 members!"
+	"MailBody4B"	"Everyone is invited to BoO for a beer. Phase 2 starts at 00125H00M."
+}

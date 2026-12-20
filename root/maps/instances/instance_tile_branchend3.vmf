@@ -2,7 +2,7 @@ versioninfo
 {
 	"editorversion" "400"
 	"editorbuild" "7397"
-	"mapversion" "52"
+	"mapversion" "53"
 	"formatversion" "100"
 	"prefab" "0"
 }
@@ -20,13 +20,13 @@ viewsettings
 	"bSnapToGrid" "1"
 	"bShowGrid" "1"
 	"bShowLogicalGrid" "0"
-	"nGridSpacing" "32"
+	"nGridSpacing" "4"
 	"bShow3DGrid" "0"
 }
 world
 {
 	"id" "1"
-	"mapversion" "52"
+	"mapversion" "53"
 	"classname" "worldspawn"
 	"detailmaterial" "detail/detailsprites"
 	"detailvbsp" "detail.vbsp"
@@ -6103,6 +6103,10 @@ entity
 	"Template01" "tile_branchend3"
 	"Template02" "scenery_tile_branchend3"
 	"Template03" "clip_tile_branchend3"
+	connections
+	{
+		"OnEntitySpawned" "scenery_tile_branchend3FireUser10-1"
+	}
 	"origin" "-109.48 151.41 448"
 	editor
 	{
@@ -7270,6 +7274,44 @@ entity
 	"StartDisabled" "0"
 	"targetname" "scenery_tile_branchend3"
 	"origin" "0 0 0"
+	editor
+	{
+		"color" "220 30 220"
+		"visgroupshown" "1"
+		"visgroupautoshown" "1"
+		"logicalpos" "[0 0]"
+	}
+}
+entity
+{
+	"id" "5476"
+	"classname" "info_target"
+	"angles" "0 0 0"
+	"targetname" "scenery_tile_branchend3"
+	connections
+	{
+		"OnUser1" "!selfRunScriptCodeself.SetName( `target_pda` )01"
+	}
+	"origin" "-288 -455.272 -60"
+	editor
+	{
+		"color" "220 30 220"
+		"visgroupshown" "1"
+		"visgroupautoshown" "1"
+		"logicalpos" "[0 0]"
+	}
+}
+entity
+{
+	"id" "5491"
+	"classname" "info_target"
+	"angles" "0 0 0"
+	"targetname" "scenery_tile_branchend3"
+	connections
+	{
+		"OnUser1" "!selfRunScriptCodeself.SetName( `target_pda` )01"
+	}
+	"origin" "0 98.7843 -60"
 	editor
 	{
 		"color" "220 30 220"
