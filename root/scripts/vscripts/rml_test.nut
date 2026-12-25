@@ -29,6 +29,13 @@ function PlaceTileInPlace( x, y, fRotate, strTile )
 {
 	getroottable()[ "RMLTileRotations_t" ][y][x] = fRotate;
 	
+	local nThreatLevel = RandomHQUniformIntDistribution( 0, 3 );
+	local nDifficulty = Convars.GetFloat( "asw_skill" ).tointeger();
+	if ( nDifficulty < 3 )
+		nThreatLevel -= 1;
+	else if ( nDifficulty == 3 && !RandomHQUniformIntDistribution( 0, 2 ) )
+		nThreatLevel -= 1;
+	
 	// get new tile handle
 	local bFound = false;
 	local hNewTile = null;
@@ -137,6 +144,7 @@ function PlaceTileInPlace( x, y, fRotate, strTile )
 		
 		hScenery.ValidateScriptScope();
 		hScenery.GetScriptScope().hParent <- hNewTile;
+		hScenery.GetScriptScope().nTileThreatLevel <- nThreatLevel;
 		
 		local hSpawnerPos = Entities.CreateByClassname( "info_target" );
 		hSpawnerPos.SetOrigin( hScenery.GetOrigin() );
@@ -837,6 +845,19 @@ function MapPostSpawn()
 	
 	BuildMinimapOverviewData();
 	
+	if ( Entities.FindByClassname( null, "asw_marine" ) )
+	{
+		local hSpawner = null;
+		while ( hSpawner = Entities.FindByClassname( hSpawner, "asw_spawner" ) )
+		{
+			if ( !hSpawner.GetScriptScope() )
+				continue;
+				
+			if ( "nTileThreatLevel" in hSpawner.GetScriptScope() && hSpawner.GetHealth() > hSpawner.GetScriptScope().nTileThreatLevel )
+				EntFireByHandle( hSpawner, "Kill", "", 0.03, null, null );
+		}
+	}
+	
 	local hMarine = null;
 	while ( hMarine = Entities.FindByClassname( hMarine, "asw_marine" ) )
 	{
@@ -954,6 +975,16 @@ function OnGameplayStart()
 	}
 
 	AddThinkToEnt( hSelf, "RmlHudMinimapThink" );
+	
+	local hSpawner = null;
+	while ( hSpawner = Entities.FindByClassname( hSpawner, "asw_spawner" ) )
+	{
+		if ( !( hSpawner.GetScriptScope() ) )
+			continue;
+			
+		if ( "nTileThreatLevel" in hSpawner.GetScriptScope() && hSpawner.GetHealth() > hSpawner.GetScriptScope().nTileThreatLevel )
+			EntFireByHandle( hSpawner, "Kill", "", 0.03, null, null );
+	}
 }
 
 strMinimapData <- "";

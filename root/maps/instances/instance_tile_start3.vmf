@@ -2,7 +2,7 @@ versioninfo
 {
 	"editorversion" "400"
 	"editorbuild" "7397"
-	"mapversion" "125"
+	"mapversion" "126"
 	"formatversion" "100"
 	"prefab" "0"
 }
@@ -20,7 +20,7 @@ viewsettings
 world
 {
 	"id" "1"
-	"mapversion" "125"
+	"mapversion" "126"
 	"classname" "worldspawn"
 	"detailmaterial" "detail/detailsprites"
 	"detailvbsp" "detail.vbsp"
@@ -11428,7 +11428,7 @@ entity
 	"reflectorsp" "0"
 	"sizescalesp" "1.0"
 	"SpawnerState" "1"
-	"SpawnIfMarinesAreNear" "1"
+	"SpawnIfMarinesAreNear" "0"
 	"SpawnInterval" "4"
 	"SpawnIntervalJitter" "25"
 	"speedscalesp" "1.0"
@@ -11439,7 +11439,7 @@ entity
 	"UnburrowIdleActivity" "ACT_CLIMB_OFF_RAIL_76_IDLE"
 	"vscripts" "rml_spawner.nut"
 	"yawoffset" "0"
-	"origin" "79.9999 -480 -63"
+	"origin" "80 -404 -63"
 	editor
 	{
 		"color" "0 0 255"
@@ -11475,7 +11475,7 @@ entity
 	"reflectorsp" "0"
 	"sizescalesp" "1.0"
 	"SpawnerState" "1"
-	"SpawnIfMarinesAreNear" "0"
+	"SpawnIfMarinesAreNear" "1"
 	"SpawnInterval" "4"
 	"SpawnIntervalJitter" "25"
 	"speedscalesp" "1.0"
@@ -11486,7 +11486,7 @@ entity
 	"UnburrowIdleActivity" "ACT_CLIMB_OFF_RAIL_76_IDLE"
 	"vscripts" "rml_spawner.nut"
 	"yawoffset" "0"
-	"origin" "-80.0001 -576 -63"
+	"origin" "-80 -588 -63"
 	editor
 	{
 		"color" "0 0 255"

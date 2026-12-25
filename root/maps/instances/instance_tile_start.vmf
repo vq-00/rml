@@ -2,7 +2,7 @@ versioninfo
 {
 	"editorversion" "400"
 	"editorbuild" "7397"
-	"mapversion" "34"
+	"mapversion" "35"
 	"formatversion" "100"
 	"prefab" "0"
 }
@@ -20,7 +20,7 @@ viewsettings
 world
 {
 	"id" "1"
-	"mapversion" "34"
+	"mapversion" "35"
 	"classname" "worldspawn"
 	"detailmaterial" "detail/detailsprites"
 	"detailvbsp" "detail.vbsp"
@@ -5696,7 +5696,7 @@ entity
 	"UnburrowIdleActivity" "ACT_CLIMB_OFF_RAIL_76_IDLE"
 	"vscripts" "rml_spawner.nut"
 	"yawoffset" "0"
-	"origin" "80 -480 -63"
+	"origin" "80 -480 -60"
 	editor
 	{
 		"color" "0 0 255"
@@ -5743,7 +5743,7 @@ entity
 	"UnburrowIdleActivity" "ACT_CLIMB_OFF_RAIL_76_IDLE"
 	"vscripts" "rml_spawner.nut"
 	"yawoffset" "0"
-	"origin" "-80 -576 -63"
+	"origin" "-80 -576 -60"
 	editor
 	{
 		"color" "0 0 255"

@@ -2,7 +2,7 @@ versioninfo
 {
 	"editorversion" "400"
 	"editorbuild" "7397"
-	"mapversion" "93"
+	"mapversion" "97"
 	"formatversion" "100"
 	"prefab" "0"
 }
@@ -26,7 +26,7 @@ viewsettings
 world
 {
 	"id" "1"
-	"mapversion" "93"
+	"mapversion" "97"
 	"classname" "worldspawn"
 	"detailmaterial" "detail/detailsprites"
 	"detailvbsp" "detail.vbsp"
@@ -28961,6 +28961,7 @@ entity
 	"flinchablesp" "1"
 	"freezablesp" "1"
 	"freezeresistancesp" "0.0"
+	"health" "1"
 	"healthbonussp" "0"
 	"InfiniteAliens" "0"
 	"LongRange" "0"
@@ -28989,7 +28990,7 @@ entity
 	{
 		"OnSpawned" "!selfRunScriptCodeEntFireByHandle(Entities.FindByClassnameNearest(`env_splash`, self.GetOrigin(), 256.0), `Splash`, ``, 1.0, null, null)0-1"
 	}
-	"origin" "128 -128 -63"
+	"origin" "128 -128 -60"
 	editor
 	{
 		"color" "0 0 255"
@@ -29012,6 +29013,7 @@ entity
 	"flinchablesp" "1"
 	"freezablesp" "1"
 	"freezeresistancesp" "0.0"
+	"health" "1"
 	"healthbonussp" "0"
 	"InfiniteAliens" "0"
 	"LongRange" "0"
@@ -29040,7 +29042,7 @@ entity
 	{
 		"OnSpawned" "!selfRunScriptCodeEntFireByHandle(Entities.FindByClassnameNearest(`env_splash`, self.GetOrigin(), 256.0), `Splash`, ``, 1.0, null, null)0-1"
 	}
-	"origin" "176 0 -63"
+	"origin" "176 0 -60"
 	editor
 	{
 		"color" "0 0 255"
@@ -29063,6 +29065,7 @@ entity
 	"flinchablesp" "1"
 	"freezablesp" "1"
 	"freezeresistancesp" "0.0"
+	"health" "2"
 	"healthbonussp" "0"
 	"InfiniteAliens" "0"
 	"LongRange" "0"
@@ -29091,7 +29094,7 @@ entity
 	{
 		"OnSpawned" "!selfRunScriptCodeEntFireByHandle(Entities.FindByClassnameNearest(`env_splash`, self.GetOrigin(), 256.0), `Splash`, ``, 1.0, null, null)0-1"
 	}
-	"origin" "128 128 -63"
+	"origin" "128 128 -60"
 	editor
 	{
 		"color" "0 0 255"
@@ -29114,6 +29117,7 @@ entity
 	"flinchablesp" "1"
 	"freezablesp" "1"
 	"freezeresistancesp" "0.0"
+	"health" "1"
 	"healthbonussp" "0"
 	"InfiniteAliens" "0"
 	"LongRange" "0"
@@ -29142,7 +29146,7 @@ entity
 	{
 		"OnSpawned" "!selfRunScriptCodeEntFireByHandle(Entities.FindByClassnameNearest(`env_splash`, self.GetOrigin(), 256.0), `Splash`, ``, 1.0, null, null)0-1"
 	}
-	"origin" "0 176 -63"
+	"origin" "0 176 -60"
 	editor
 	{
 		"color" "0 0 255"
@@ -29165,6 +29169,7 @@ entity
 	"flinchablesp" "1"
 	"freezablesp" "1"
 	"freezeresistancesp" "0.0"
+	"health" "2"
 	"healthbonussp" "0"
 	"InfiniteAliens" "0"
 	"LongRange" "0"
@@ -29193,7 +29198,7 @@ entity
 	{
 		"OnSpawned" "!selfRunScriptCodeEntFireByHandle(Entities.FindByClassnameNearest(`env_splash`, self.GetOrigin(), 256.0), `Splash`, ``, 1.0, null, null)0-1"
 	}
-	"origin" "-128 128 -63"
+	"origin" "-128 128 -60"
 	editor
 	{
 		"color" "0 0 255"
@@ -29216,6 +29221,7 @@ entity
 	"flinchablesp" "1"
 	"freezablesp" "1"
 	"freezeresistancesp" "0.0"
+	"health" "1"
 	"healthbonussp" "0"
 	"InfiniteAliens" "0"
 	"LongRange" "0"
@@ -29245,7 +29251,7 @@ entity
 	{
 		"OnSpawned" "!selfRunScriptCodeEntFireByHandle(Entities.FindByClassnameNearest(`env_splash`, self.GetOrigin(), 256.0), `Splash`, ``, 1.0, null, null)0-1"
 	}
-	"origin" "-176 0 -63"
+	"origin" "-176 0 -60"
 	editor
 	{
 		"color" "0 0 255"
@@ -29268,6 +29274,7 @@ entity
 	"flinchablesp" "1"
 	"freezablesp" "1"
 	"freezeresistancesp" "0.0"
+	"health" "2"
 	"healthbonussp" "0"
 	"InfiniteAliens" "0"
 	"LongRange" "0"
@@ -29296,7 +29303,7 @@ entity
 	{
 		"OnSpawned" "!selfRunScriptCodeEntFireByHandle(Entities.FindByClassnameNearest(`env_splash`, self.GetOrigin(), 256.0), `Splash`, ``, 1.0, null, null)0-1"
 	}
-	"origin" "-128 -128 -63"
+	"origin" "-128 -128 -60"
 	editor
 	{
 		"color" "0 0 255"
@@ -29319,6 +29326,7 @@ entity
 	"flinchablesp" "1"
 	"freezablesp" "1"
 	"freezeresistancesp" "0.0"
+	"health" "2"
 	"healthbonussp" "0"
 	"InfiniteAliens" "0"
 	"LongRange" "0"
@@ -29347,7 +29355,7 @@ entity
 	{
 		"OnSpawned" "!selfRunScriptCodeEntFireByHandle(Entities.FindByClassnameNearest(`env_splash`, self.GetOrigin(), 256.0), `Splash`, ``, 1.0, null, null)0-1"
 	}
-	"origin" "0 -176 -63"
+	"origin" "0 -176 -60"
 	editor
 	{
 		"color" "0 0 255"
@@ -30606,7 +30614,7 @@ entity
 	"scale" "32.0"
 	"spawnflags" "0"
 	"targetname" "scenery_tile_straight5"
-	"origin" "0 -116 -116"
+	"origin" "0 -116 -132"
 	editor
 	{
 		"color" "220 30 220"
@@ -30623,7 +30631,7 @@ entity
 	"scale" "32.0"
 	"spawnflags" "0"
 	"targetname" "scenery_tile_straight5"
-	"origin" "-80 -80 -116"
+	"origin" "-80 -80 -132"
 	editor
 	{
 		"color" "220 30 220"
@@ -30640,7 +30648,7 @@ entity
 	"scale" "32.0"
 	"spawnflags" "0"
 	"targetname" "scenery_tile_straight5"
-	"origin" "-116 0 -116"
+	"origin" "-116 0 -132"
 	editor
 	{
 		"color" "220 30 220"
@@ -30657,7 +30665,7 @@ entity
 	"scale" "32.0"
 	"spawnflags" "0"
 	"targetname" "scenery_tile_straight5"
-	"origin" "80 -80 -116"
+	"origin" "80 -80 -132"
 	editor
 	{
 		"color" "220 30 220"
@@ -30674,7 +30682,7 @@ entity
 	"scale" "32.0"
 	"spawnflags" "0"
 	"targetname" "scenery_tile_straight5"
-	"origin" "116 0 -116"
+	"origin" "116 0 -132"
 	editor
 	{
 		"color" "220 30 220"
@@ -30691,7 +30699,7 @@ entity
 	"scale" "32.0"
 	"spawnflags" "0"
 	"targetname" "scenery_tile_straight5"
-	"origin" "0 116 -116"
+	"origin" "0 116 -132"
 	editor
 	{
 		"color" "220 30 220"
@@ -30708,7 +30716,7 @@ entity
 	"scale" "32.0"
 	"spawnflags" "0"
 	"targetname" "scenery_tile_straight5"
-	"origin" "-80 80 -116"
+	"origin" "-80 80 -132"
 	editor
 	{
 		"color" "220 30 220"
@@ -30725,7 +30733,7 @@ entity
 	"scale" "32.0"
 	"spawnflags" "0"
 	"targetname" "scenery_tile_straight5"
-	"origin" "80 80 -116"
+	"origin" "80 80 -132"
 	editor
 	{
 		"color" "220 30 220"
@@ -31219,6 +31227,27 @@ entity
 		"visgroupshown" "1"
 		"visgroupautoshown" "1"
 		"logicalpos" "[0 -12768]"
+	}
+}
+entity
+{
+	"id" "34758"
+	"classname" "logic_timer"
+	"LowerRandomBound" "1.0"
+	"StartDisabled" "0"
+	"UpperRandomBound" "2.0"
+	"UseRandomTime" "0"
+	connections
+	{
+		"OnTimer" "env_splashSplash0-1"
+	}
+	"origin" "-103 -4.29505 95.0756"
+	editor
+	{
+		"color" "220 30 220"
+		"visgroupshown" "1"
+		"visgroupautoshown" "1"
+		"logicalpos" "[0 0]"
 	}
 }
 cameras

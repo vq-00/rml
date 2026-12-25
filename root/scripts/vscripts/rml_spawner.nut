@@ -4,7 +4,7 @@ function SpawnerThink()
 {
 	local hCloseMarine = Entities.FindByClassnameNearest( "asw_marine", self.GetOrigin(), fDist );
 	if ( !hCloseMarine )
-		return 0.1;
+		return 0.25;
 		
 	EntFireByHandle( self, "StartSpawning", "", 0.0, null, null );
 	

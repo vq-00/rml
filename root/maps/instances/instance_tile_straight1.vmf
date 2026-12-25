@@ -2,7 +2,7 @@ versioninfo
 {
 	"editorversion" "400"
 	"editorbuild" "7397"
-	"mapversion" "57"
+	"mapversion" "60"
 	"formatversion" "100"
 	"prefab" "0"
 }
@@ -26,7 +26,7 @@ viewsettings
 world
 {
 	"id" "1"
-	"mapversion" "57"
+	"mapversion" "716"
 	"classname" "worldspawn"
 	"detailmaterial" "detail/detailsprites"
 	"detailvbsp" "detail.vbsp"
@@ -5917,6 +5917,7 @@ entity
 	"flinchablesp" "1"
 	"freezablesp" "1"
 	"freezeresistancesp" "0.0"
+	"health" "1"
 	"healthbonussp" "0"
 	"InfiniteAliens" "0"
 	"LongRange" "0"
@@ -5941,7 +5942,7 @@ entity
 	"UnburrowIdleActivity" "ACT_CLIMB_OFF_RAIL_76_IDLE"
 	"vscripts" "rml_spawner.nut"
 	"yawoffset" "0"
-	"origin" "-80 0 -64"
+	"origin" "-80 0 -60"
 	editor
 	{
 		"color" "0 0 255"
@@ -5964,6 +5965,7 @@ entity
 	"flinchablesp" "1"
 	"freezablesp" "1"
 	"freezeresistancesp" "0.0"
+	"health" "1"
 	"healthbonussp" "0"
 	"InfiniteAliens" "0"
 	"LongRange" "0"
@@ -5988,7 +5990,7 @@ entity
 	"UnburrowIdleActivity" "ACT_CLIMB_OFF_RAIL_76_IDLE"
 	"vscripts" "rml_spawner.nut"
 	"yawoffset" "0"
-	"origin" "80 0 -64"
+	"origin" "80 0 -60"
 	editor
 	{
 		"color" "0 0 255"
@@ -8120,6 +8122,53 @@ entity
 		"visgroupshown" "1"
 		"visgroupautoshown" "1"
 		"logicalpos" "[0 0]"
+	}
+}
+entity
+{
+	"id" "2410"
+	"classname" "asw_spawner"
+	"AlienClass" "9"
+	"AlienOrders" "3"
+	"AllowDirectorSpawns" "0"
+	"angles" "0 210 0"
+	"ClearCheck" "1"
+	"DirectorLockTime" "4"
+	"flammablesp" "1"
+	"flinchablesp" "1"
+	"freezablesp" "1"
+	"freezeresistancesp" "0.0"
+	"health" "3"
+	"healthbonussp" "0"
+	"InfiniteAliens" "0"
+	"LongRange" "0"
+	"MaxLiveAliens" "1"
+	"maxoffset" "0 0 0"
+	"MaxSkillLevel" "0"
+	"minoffset" "0 0 0"
+	"MinSkillLevel" "0"
+	"NearDistance" "1024"
+	"NumAliens" "1"
+	"reflectorsp" "0"
+	"sizescalesp" "1.0"
+	"SpawnerState" "1"
+	"spawnflags" "0"
+	"SpawnIfMarinesAreNear" "1"
+	"SpawnInterval" "4"
+	"SpawnIntervalJitter" "25"
+	"speedscalesp" "1.0"
+	"StartBurrowed" "0"
+	"targetname" "scenery_tile_straight1"
+	"teslablesp" "1"
+	"vscripts" "rml_spawner.nut"
+	"yawoffset" "0"
+	"origin" "-32 412 -60"
+	editor
+	{
+		"color" "0 0 255"
+		"visgroupshown" "1"
+		"visgroupautoshown" "1"
+		"logicalpos" "[0 -12768]"
 	}
 }
 cameras
