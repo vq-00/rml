@@ -604,16 +604,19 @@ function DeleteMap()
 }
 
 MapInfo_t <- [];
+g_nSeed <- 0;
 
 function SpawnMap( nSeed = -1 )
 {
 	DeleteMap();
 	
 	if ( nSeed == -1 )
-		nSeed = RandomInt( 100000, 999999 );
+		g_nSeed <- RandomInt( 100000, 999999 );
+	else
+		g_nSeed <- nSeed;
 	
 	// need a delay for the engine to free previous edicts properly
-	EntFireByHandle( hSelf, "RunScriptCode", "local nSeed = " + nSeed.tostring() + ";while( !newthread( _SpawnMap ).call( nSeed ) ){ ClientPrint( null, 3, \"Failed to spawn map with seed \" + nSeed.tostring() + \", retrying with random seed\" ); nSeed = RandomHQUniformIntDistribution( 100000, 999999 ) };", 0.2, null, null );
+	EntFireByHandle( hSelf, "RunScriptCode", "while( !newthread( _SpawnMap ).call( g_nSeed ) ){ ClientPrint( null, 3, \"Failed to spawn map with seed \" + g_nSeed.tostring() + \", retrying with random seed\" ); g_nSeed <- RandomHQUniformIntDistribution( 100000, 999999 ) };", 0.2, null, null );
 	// dont build nav earlier than 0.1s after map spawn (the entfire above)
 	EntFireByHandle( hSelf, "RunScriptCode", "newthread( BuildNavigation ).call();", 0.3, null, null );
 	DoEntFire( "clip_tile_*", "Kill", "", 0.35, null, null );
@@ -622,13 +625,15 @@ function SpawnMap( nSeed = -1 )
 function _SpawnMap( nSeed )
 {
 	if ( nSeed == -1 )
-		nSeed = RandomInt( 100000, 999999 );
+		g_nSeed <- RandomInt( 100000, 999999 );
+	else
+		g_nSeed <- nSeed;
 
-	RandomHQSetSeed( nSeed );
+	RandomHQSetSeed( g_nSeed );
 	
 	DoEntFire( "brush_acid" + RandomHQUniformIntDistribution( 1, 3 ).tostring(), "Enable", "", 0.0, null, null );
 	
-	printl( "seed " + nSeed.tostring() );
+	printl( "seed " + g_nSeed.tostring() );
 	
 	local LayoutBase_t = CreateRandomLayout( MAP_MAX_SIZE_X, MAP_MAX_SIZE_Y, 10, 15 )[0];
 	
@@ -844,6 +849,7 @@ function MapPostSpawn()
 		hHud.SetFloat( 0, 90.0 );
 		if ( strMinimapData.len() == 200 )
 			hHud.SetString( 0, strMinimapData );
+		hHud.SetInt( 0, g_nSeed );
 		hMarine.GetScriptScope().hRmlHudMinimap <- hHud;
 	}
 	
@@ -943,6 +949,7 @@ function OnGameplayStart()
 		hHud.SetFloat( 0, 90.0 );
 		if ( strMinimapData.len() == 200 )
 			hHud.SetString( 0, strMinimapData );
+		hHud.SetInt( 0, g_nSeed );
 		hMarine.GetScriptScope().hRmlHudMinimap <- hHud;
 	}
 

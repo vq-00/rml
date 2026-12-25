@@ -11,6 +11,8 @@ RML_CLIP_Y1 <- 0.0;
 RML_MAP_ALPHABET_INDEX <- {};
 for ( local i = 0; i < RML_BASE64_ALPHABET.len(); i++ )
 	RML_MAP_ALPHABET_INDEX[RML_BASE64_ALPHABET[i].tochar()] <- i;
+	
+FONT_SEED <- self.LookupFont("DefaultSmall");
 
 function RmlDecodeMapCell( data, index )
 {
@@ -265,5 +267,7 @@ function Paint()
 	if ( marineRow < 0.0 ) marineRow = 0.0;
 	if ( marineRow > RML_MAP_TILE_COUNT ) marineRow = RML_MAP_TILE_COUNT;
 	RmlPaintMapBoard( size, centerX, centerY, marineCol, marineRow, rotation, data );
+	
+	self.PaintText( x0, y0 - size * 0.075 - 2, 255, 255, 255, 128, FONT_SEED, self.GetInt(0).tostring() );
 }
 
