@@ -2,7 +2,7 @@ versioninfo
 {
 	"editorversion" "400"
 	"editorbuild" "7397"
-	"mapversion" "729"
+	"mapversion" "730"
 	"formatversion" "100"
 	"prefab" "0"
 }
@@ -98,7 +98,7 @@ viewsettings
 world
 {
 	"id" "1"
-	"mapversion" "729"
+	"mapversion" "730"
 	"classname" "worldspawn"
 	"detailmaterial" "detail/detailsprites"
 	"detailvbsp" "detail.vbsp"
@@ -23861,7 +23861,7 @@ world
 		side
 		{
 			"id" "19842"
-			"plane" "(-60 -60 5104) (60 -60 5104) (60 60 5104)"
+			"plane" "(-60 60 -3600) (-60 -60 -3600) (60 -60 -3600)"
 			"material" "TOOLS/TOOLSSKIP"
 			"uaxis" "[1 0 0 16] 0.25"
 			"vaxis" "[0 -1 0 -16] 0.25"
