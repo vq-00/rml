@@ -2,7 +2,7 @@ versioninfo
 {
 	"editorversion" "400"
 	"editorbuild" "7397"
-	"mapversion" "99"
+	"mapversion" "100"
 	"formatversion" "100"
 	"prefab" "0"
 }
@@ -26,7 +26,7 @@ viewsettings
 world
 {
 	"id" "1"
-	"mapversion" "99"
+	"mapversion" "100"
 	"classname" "worldspawn"
 	"detailmaterial" "detail/detailsprites"
 	"detailvbsp" "detail.vbsp"
@@ -1086,7 +1086,7 @@ entity
 	"Template03" "clip_tile_straight5"
 	connections
 	{
-		"OnUser1" "scenery_tile_straight5FireUser10-1"
+		"OnEntitySpawned" "scenery_tile_straight5FireUser10-1"
 	}
 	"origin" "-148.239 68.73 448"
 	editor
