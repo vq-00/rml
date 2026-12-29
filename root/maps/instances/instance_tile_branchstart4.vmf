@@ -2,7 +2,7 @@ versioninfo
 {
 	"editorversion" "400"
 	"editorbuild" "7397"
-	"mapversion" "32"
+	"mapversion" "35"
 	"formatversion" "100"
 	"prefab" "0"
 }
@@ -20,7 +20,7 @@ viewsettings
 world
 {
 	"id" "1"
-	"mapversion" "32"
+	"mapversion" "35"
 	"classname" "worldspawn"
 	"detailmaterial" "detail/detailsprites"
 	"detailvbsp" "detail.vbsp"
@@ -44,8 +44,8 @@ world
 		{
 			"id" "1240"
 			"plane" "(544 84 352) (660 84 352) (660 288 352)"
-			"material" "TOOLS/TOOLSNODRAW"
-			"uaxis" "[1 0 0 0] 0.25"
+			"material" "METAL/METALGRATE016A"
+			"uaxis" "[1 0 0 0] 0.35"
 			"vaxis" "[0 -1 0 16] 0.25"
 			"rotation" "0"
 			"lightmapscale" "16"
@@ -432,7 +432,7 @@ entity
 		side
 		{
 			"id" "420"
-			"plane" "(-128 288 -64) (-128 628.566 -64) (-96 628.566 -64)"
+			"plane" "(-128 288 -64) (-128 624 -64) (-96 624 -64)"
 			"material" "METAL/METALWALL_BTS_003A"
 			"uaxis" "[0 -1 0 0] 0.25"
 			"vaxis" "[-1 0 0 -128] 0.25"
@@ -443,7 +443,7 @@ entity
 		side
 		{
 			"id" "419"
-			"plane" "(-96 628.57 -96) (-128 628.57 -96) (-128 288 -96)"
+			"plane" "(-96 624 -96) (-128 624 -96) (-128 288 -96)"
 			"material" "TOOLS/TOOLSNODRAW"
 			"uaxis" "[-1 0 0 0] 0.25"
 			"vaxis" "[0 1 0 0] 0.25"
@@ -454,7 +454,7 @@ entity
 		side
 		{
 			"id" "418"
-			"plane" "(-128 288 -96) (-128 628.566 -96) (-128 628.57 -64)"
+			"plane" "(-128 288 -96) (-128 624 -96) (-128 624 -64)"
 			"material" "METAL/METALWALL_BTS_003A"
 			"uaxis" "[0 0 1 -128] 0.25"
 			"vaxis" "[0 -1 0 -128] 0.25"
@@ -465,7 +465,7 @@ entity
 		side
 		{
 			"id" "417"
-			"plane" "(-128 628.57 -96) (-96 628.57 -96) (-96 628.57 -64)"
+			"plane" "(-128 624 -96) (-96 624 -96) (-96 624 -64)"
 			"material" "TOOLS/TOOLSNODRAW"
 			"uaxis" "[-1 0 0 0] 0.25"
 			"vaxis" "[0 0 -1 0] 0.25"
@@ -476,7 +476,7 @@ entity
 		side
 		{
 			"id" "416"
-			"plane" "(-96 628.57 -96) (-96 288 -96) (-96 288 -64)"
+			"plane" "(-96 624 -96) (-96 288 -96) (-96 288 -64)"
 			"material" "METAL/METALWALL_BTS_003A"
 			"uaxis" "[0 0 1 -128] 0.25"
 			"vaxis" "[0 -1 0 -128] 0.25"
@@ -660,7 +660,7 @@ entity
 		side
 		{
 			"id" "444"
-			"plane" "(96 628.57 -64) (128 628.57 -64) (128 512 -64)"
+			"plane" "(96 624 -64) (128 624 -64) (128 512 -64)"
 			"material" "METAL/METALWALL_BTS_003A"
 			"uaxis" "[0 -1 0 0] 0.25"
 			"vaxis" "[-1 0 0 -128] 0.25"
@@ -671,7 +671,7 @@ entity
 		side
 		{
 			"id" "443"
-			"plane" "(96 512 -96) (128 512 -96) (128 628.57 -96)"
+			"plane" "(96 512 -96) (128 512 -96) (128 624 -96)"
 			"material" "TOOLS/TOOLSNODRAW"
 			"uaxis" "[-1 0 0 0] 0.25"
 			"vaxis" "[0 1 0 0] 0.25"
@@ -682,7 +682,7 @@ entity
 		side
 		{
 			"id" "442"
-			"plane" "(128 628.57 -96) (128 512 -96) (128 512 -64)"
+			"plane" "(128 624 -96) (128 512 -96) (128 512 -64)"
 			"material" "METAL/METALWALL_BTS_003A"
 			"uaxis" "[0 0 1 -128] 0.25"
 			"vaxis" "[0 -1 0 -128] 0.25"
@@ -704,7 +704,7 @@ entity
 		side
 		{
 			"id" "440"
-			"plane" "(96 628.57 -96) (128 628.57 -96) (128 628.57 -64)"
+			"plane" "(96 624 -96) (128 624 -96) (128 624 -64)"
 			"material" "TOOLS/TOOLSNODRAW"
 			"uaxis" "[-1 0 0 0] 0.25"
 			"vaxis" "[0 0 -1 0] 0.25"
@@ -715,7 +715,7 @@ entity
 		side
 		{
 			"id" "439"
-			"plane" "(96 512 -96) (96 628.57 -96) (96 628.57 -64)"
+			"plane" "(96 512 -96) (96 624 -96) (96 624 -64)"
 			"material" "METAL/METALWALL_BTS_003A"
 			"uaxis" "[0 0 1 -128] 0.25"
 			"vaxis" "[0 -1 0 -128] 0.25"

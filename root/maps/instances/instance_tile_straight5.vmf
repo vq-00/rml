@@ -2,7 +2,7 @@ versioninfo
 {
 	"editorversion" "400"
 	"editorbuild" "7397"
-	"mapversion" "97"
+	"mapversion" "99"
 	"formatversion" "100"
 	"prefab" "0"
 }
@@ -26,7 +26,7 @@ viewsettings
 world
 {
 	"id" "1"
-	"mapversion" "97"
+	"mapversion" "99"
 	"classname" "worldspawn"
 	"detailmaterial" "detail/detailsprites"
 	"detailvbsp" "detail.vbsp"
@@ -13864,82 +13864,6 @@ entity
 	}
 	solid
 	{
-		"id" "29328"
-		side
-		{
-			"id" "11669"
-			"plane" "(0 624 -96) (96 624 -96) (96 624 -64)"
-			"material" "TOOLS/TOOLSNODRAW"
-			"uaxis" "[1 0 0 0] 0.25"
-			"vaxis" "[0 0 -1 0] 0.25"
-			"rotation" "0"
-			"lightmapscale" "16"
-			"smoothing_groups" "0"
-		}
-		side
-		{
-			"id" "11668"
-			"plane" "(96 624 -64) (96 624 -96) (96 568 -96)"
-			"material" "TOOLS/TOOLSNODRAW"
-			"uaxis" "[0 -1 0 0] 0.25"
-			"vaxis" "[0 0 -1 0] 0.25"
-			"rotation" "0"
-			"lightmapscale" "16"
-			"smoothing_groups" "0"
-		}
-		side
-		{
-			"id" "11667"
-			"plane" "(96 624 -96) (0 624 -96) (0 568 -96)"
-			"material" "METAL/METALGRATE011A"
-			"uaxis" "[-1 0 0 0] 0.25"
-			"vaxis" "[0 -1 0 0] 0.25"
-			"rotation" "0"
-			"lightmapscale" "16"
-			"smoothing_groups" "0"
-		}
-		side
-		{
-			"id" "11666"
-			"plane" "(0 568 -64) (0 624 -64) (96 624 -64)"
-			"material" "METAL/METALGRATE011A"
-			"uaxis" "[-1 0 0 0] 0.25"
-			"vaxis" "[0 -1 0 0] 0.25"
-			"rotation" "0"
-			"lightmapscale" "16"
-			"smoothing_groups" "0"
-		}
-		side
-		{
-			"id" "11665"
-			"plane" "(0 568 -96) (0 624 -96) (0 624 -64)"
-			"material" "TOOLS/TOOLSNODRAW"
-			"uaxis" "[0 1 0 0] 0.25"
-			"vaxis" "[0 0 -1 0] 0.25"
-			"rotation" "0"
-			"lightmapscale" "16"
-			"smoothing_groups" "0"
-		}
-		side
-		{
-			"id" "11664"
-			"plane" "(96 568 -64) (96 568 -96) (0 568 -96)"
-			"material" "TOOLS/TOOLSNODRAW"
-			"uaxis" "[1 0 0 0] 0.25"
-			"vaxis" "[0 0 -1 0] 0.25"
-			"rotation" "0"
-			"lightmapscale" "16"
-			"smoothing_groups" "0"
-		}
-		editor
-		{
-			"color" "220 30 220"
-			"visgroupshown" "1"
-			"visgroupautoshown" "1"
-		}
-	}
-	solid
-	{
 		"id" "29329"
 		side
 		{
@@ -14020,7 +13944,7 @@ entity
 		side
 		{
 			"id" "11681"
-			"plane" "(-96 624 -64) (-96 624 -96) (0 624 -96)"
+			"plane" "(-96 624 -64) (-96 624 -96) (96 624 -96)"
 			"material" "TOOLS/TOOLSNODRAW"
 			"uaxis" "[-1 0 0 0] 0.25"
 			"vaxis" "[0 0 -1 0] 0.25"
@@ -14042,7 +13966,7 @@ entity
 		side
 		{
 			"id" "11679"
-			"plane" "(0 624 -96) (-96 624 -96) (-96 568 -96)"
+			"plane" "(96 624 -96) (-96 624 -96) (-96 568 -96)"
 			"material" "METAL/METALGRATE011A"
 			"uaxis" "[1 0 0 0] 0.25"
 			"vaxis" "[0 -1 0 0] 0.25"
@@ -14053,7 +13977,7 @@ entity
 		side
 		{
 			"id" "11678"
-			"plane" "(-96 568 -64) (-96 624 -64) (0 624 -64)"
+			"plane" "(-96 568 -64) (-96 624 -64) (96 624 -64)"
 			"material" "METAL/METALGRATE011A"
 			"uaxis" "[1 0 0 0] 0.25"
 			"vaxis" "[0 -1 0 0] 0.25"
@@ -14064,7 +13988,7 @@ entity
 		side
 		{
 			"id" "11677"
-			"plane" "(0 624 -64) (0 624 -96) (0 568 -96)"
+			"plane" "(96 624 -64) (96 624 -96) (96 568 -96)"
 			"material" "TOOLS/TOOLSNODRAW"
 			"uaxis" "[0 1 0 0] 0.25"
 			"vaxis" "[0 0 -1 0] 0.25"
@@ -14075,7 +13999,7 @@ entity
 		side
 		{
 			"id" "11676"
-			"plane" "(0 568 -96) (-96 568 -96) (-96 568 -64)"
+			"plane" "(96 568 -96) (-96 568 -96) (-96 568 -64)"
 			"material" "TOOLS/TOOLSNODRAW"
 			"uaxis" "[1 0 0 0] 0.25"
 			"vaxis" "[0 0 -1 0] 0.25"
@@ -14168,82 +14092,6 @@ entity
 	}
 	solid
 	{
-		"id" "29342"
-		side
-		{
-			"id" "11693"
-			"plane" "(96 -624 -64) (96 -624 -96) (0 -624 -96)"
-			"material" "TOOLS/TOOLSNODRAW"
-			"uaxis" "[-1 0 0 0] 0.25"
-			"vaxis" "[0 0 -1 0] 0.25"
-			"rotation" "0"
-			"lightmapscale" "16"
-			"smoothing_groups" "0"
-		}
-		side
-		{
-			"id" "11692"
-			"plane" "(96 -568 -96) (96 -624 -96) (96 -624 -64)"
-			"material" "TOOLS/TOOLSNODRAW"
-			"uaxis" "[0 1 0 0] 0.25"
-			"vaxis" "[0 0 -1 0] 0.25"
-			"rotation" "0"
-			"lightmapscale" "16"
-			"smoothing_groups" "0"
-		}
-		side
-		{
-			"id" "11691"
-			"plane" "(0 -568 -96) (0 -624 -96) (96 -624 -96)"
-			"material" "METAL/METALGRATE011A"
-			"uaxis" "[1 0 0 0] 0.25"
-			"vaxis" "[0 -1 0 0] 0.25"
-			"rotation" "0"
-			"lightmapscale" "16"
-			"smoothing_groups" "0"
-		}
-		side
-		{
-			"id" "11690"
-			"plane" "(96 -624 -64) (0 -624 -64) (0 -568 -64)"
-			"material" "METAL/METALGRATE011A"
-			"uaxis" "[1 0 0 0] 0.25"
-			"vaxis" "[0 -1 0 0] 0.25"
-			"rotation" "0"
-			"lightmapscale" "16"
-			"smoothing_groups" "0"
-		}
-		side
-		{
-			"id" "11689"
-			"plane" "(0 -624 -64) (0 -624 -96) (0 -568 -96)"
-			"material" "TOOLS/TOOLSNODRAW"
-			"uaxis" "[0 1 0 0] 0.25"
-			"vaxis" "[0 0 -1 0] 0.25"
-			"rotation" "0"
-			"lightmapscale" "16"
-			"smoothing_groups" "0"
-		}
-		side
-		{
-			"id" "11688"
-			"plane" "(0 -568 -96) (96 -568 -96) (96 -568 -64)"
-			"material" "TOOLS/TOOLSNODRAW"
-			"uaxis" "[1 0 0 0] 0.25"
-			"vaxis" "[0 0 -1 0] 0.25"
-			"rotation" "0"
-			"lightmapscale" "16"
-			"smoothing_groups" "0"
-		}
-		editor
-		{
-			"color" "220 30 220"
-			"visgroupshown" "1"
-			"visgroupautoshown" "1"
-		}
-	}
-	solid
-	{
 		"id" "29343"
 		side
 		{
@@ -14324,7 +14172,7 @@ entity
 		side
 		{
 			"id" "11705"
-			"plane" "(0 -624 -96) (-96 -624 -96) (-96 -624 -64)"
+			"plane" "(96 -624 -96) (-96 -624 -96) (-96 -624 -64)"
 			"material" "TOOLS/TOOLSNODRAW"
 			"uaxis" "[-1 0 0 0] 0.25"
 			"vaxis" "[0 0 -1 0] 0.25"
@@ -14346,7 +14194,7 @@ entity
 		side
 		{
 			"id" "11703"
-			"plane" "(-96 -568 -96) (-96 -624 -96) (0 -624 -96)"
+			"plane" "(-96 -568 -96) (-96 -624 -96) (96 -624 -96)"
 			"material" "METAL/METALGRATE011A"
 			"uaxis" "[1 0 0 0] 0.25"
 			"vaxis" "[0 -1 0 0] 0.25"
@@ -14357,7 +14205,7 @@ entity
 		side
 		{
 			"id" "11702"
-			"plane" "(0 -624 -64) (-96 -624 -64) (-96 -568 -64)"
+			"plane" "(96 -624 -64) (-96 -624 -64) (-96 -568 -64)"
 			"material" "METAL/METALGRATE011A"
 			"uaxis" "[1 0 0 0] 0.25"
 			"vaxis" "[0 -1 0 0] 0.25"
@@ -14368,7 +14216,7 @@ entity
 		side
 		{
 			"id" "11701"
-			"plane" "(0 -568 -96) (0 -624 -96) (0 -624 -64)"
+			"plane" "(96 -568 -96) (96 -624 -96) (96 -624 -64)"
 			"material" "TOOLS/TOOLSNODRAW"
 			"uaxis" "[0 1 0 0] 0.25"
 			"vaxis" "[0 0 -1 0] 0.25"
@@ -14379,7 +14227,7 @@ entity
 		side
 		{
 			"id" "11700"
-			"plane" "(-96 -568 -64) (-96 -568 -96) (0 -568 -96)"
+			"plane" "(-96 -568 -64) (-96 -568 -96) (96 -568 -96)"
 			"material" "TOOLS/TOOLSNODRAW"
 			"uaxis" "[1 0 0 0] 0.25"
 			"vaxis" "[0 0 -1 0] 0.25"
@@ -31233,10 +31081,10 @@ entity
 {
 	"id" "34758"
 	"classname" "logic_timer"
-	"LowerRandomBound" "1.0"
+	"LowerRandomBound" "0.5"
 	"StartDisabled" "0"
-	"UpperRandomBound" "2.0"
-	"UseRandomTime" "0"
+	"UpperRandomBound" "1.0"
+	"UseRandomTime" "1"
 	connections
 	{
 		"OnTimer" "env_splashSplash0-1"
