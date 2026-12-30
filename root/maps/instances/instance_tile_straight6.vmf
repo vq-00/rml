@@ -2,7 +2,7 @@ versioninfo
 {
 	"editorversion" "400"
 	"editorbuild" "7397"
-	"mapversion" "121"
+	"mapversion" "122"
 	"formatversion" "100"
 	"prefab" "0"
 }
@@ -26,7 +26,7 @@ viewsettings
 world
 {
 	"id" "1"
-	"mapversion" "121"
+	"mapversion" "122"
 	"classname" "worldspawn"
 	"detailmaterial" "detail/detailsprites"
 	"detailvbsp" "detail.vbsp"
@@ -20965,7 +20965,7 @@ entity
 	"SpawnIntervalJitter" "25"
 	"speedscalesp" "1.0"
 	"StartBurrowed" "1"
-	"targetname" "scenery_tile_straight5"
+	"targetname" "scenery_tile_straight6"
 	"teslablesp" "1"
 	"UnburrowActivity" "ACT_CLIMB_OFF_RAIL_76"
 	"UnburrowIdleActivity" "ACT_CLIMB_OFF_RAIL_76_IDLE"
@@ -21017,7 +21017,7 @@ entity
 	"SpawnIntervalJitter" "25"
 	"speedscalesp" "1.0"
 	"StartBurrowed" "1"
-	"targetname" "scenery_tile_straight5"
+	"targetname" "scenery_tile_straight6"
 	"teslablesp" "1"
 	"UnburrowActivity" "ACT_CLIMB_OFF_RAIL_76"
 	"UnburrowIdleActivity" "ACT_CLIMB_OFF_RAIL_76_IDLE"
@@ -21069,7 +21069,7 @@ entity
 	"SpawnIntervalJitter" "25"
 	"speedscalesp" "1.0"
 	"StartBurrowed" "1"
-	"targetname" "scenery_tile_straight5"
+	"targetname" "scenery_tile_straight6"
 	"teslablesp" "1"
 	"UnburrowActivity" "ACT_CLIMB_OFF_RAIL_76"
 	"UnburrowIdleActivity" "ACT_CLIMB_OFF_RAIL_76_IDLE"
@@ -21121,7 +21121,7 @@ entity
 	"SpawnIntervalJitter" "25"
 	"speedscalesp" "1.0"
 	"StartBurrowed" "1"
-	"targetname" "scenery_tile_straight5"
+	"targetname" "scenery_tile_straight6"
 	"teslablesp" "1"
 	"UnburrowActivity" "ACT_CLIMB_OFF_RAIL_76"
 	"UnburrowIdleActivity" "ACT_CLIMB_OFF_RAIL_76_IDLE"
