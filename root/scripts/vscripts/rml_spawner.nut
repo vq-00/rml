@@ -18,6 +18,18 @@ function ActivateHoldout( hCaller )
 {
 	//if ( ( hCaller.GetOrigin() - self.GetOrigin() ).Length() > 1280.0 )
 	//	return;
+	if ( !hCaller )
+	{
+		printl("rml_spawner.nut: null caller on spawner " + self.GetName() );
+		return;
+	}
+	
+	if ( !hCaller.GetMoveParent() )
+	{
+		printl("rml_spawner.nut: null parent on caller " + hCaller );
+		return;
+	}
+	
 	if ( hCaller.GetMoveParent() != hParent )
 		return;
 		

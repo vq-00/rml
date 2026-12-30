@@ -811,21 +811,21 @@ function MapPostSpawn()
 	while ( hPropPhysics = Entities.FindByClassname( hPropPhysics, "prop_physics" ) )
 	{
 		EntFireByHandle( hPropPhysics, "ClearParent", "", 0.0, null, null );
-		EntFireByHandle( hPropPhysics, "EnableMotion", "", 0.05, null, null );
+		EntFireByHandle( hPropPhysics, "EnableMotion", "", 0.5, null, null );
 	}
 
 	local hPropAswBarrelExplosive = null;
 	while ( hPropAswBarrelExplosive = Entities.FindByClassname( hPropAswBarrelExplosive, "asw_barrel_explosive" ) )
 	{
 		EntFireByHandle( hPropAswBarrelExplosive, "ClearParent", "", 0.0, null, null );
-		EntFireByHandle( hPropAswBarrelExplosive, "EnableMotion", "", 0.05, null, null );
+		EntFireByHandle( hPropAswBarrelExplosive, "EnableMotion", "", 0.5, null, null );
 	}
 
 	local hPropAswBarrelRadioactive = null;
 	while ( hPropAswBarrelRadioactive = Entities.FindByClassname( hPropAswBarrelRadioactive, "asw_barrel_radioactive" ) )
 	{
 		EntFireByHandle( hPropAswBarrelRadioactive, "ClearParent", "", 0.0, null, null );
-		EntFireByHandle( hPropAswBarrelRadioactive, "EnableMotion", "", 0.05, null, null );
+		EntFireByHandle( hPropAswBarrelRadioactive, "EnableMotion", "", 0.5, null, null );
 	}
 	
 	local Eggs_t = [];

@@ -2,7 +2,7 @@ versioninfo
 {
 	"editorversion" "400"
 	"editorbuild" "7397"
-	"mapversion" "139"
+	"mapversion" "140"
 	"formatversion" "100"
 	"prefab" "0"
 }
@@ -38,7 +38,7 @@ viewsettings
 world
 {
 	"id" "1"
-	"mapversion" "139"
+	"mapversion" "140"
 	"classname" "worldspawn"
 	"detailmaterial" "detail/detailsprites"
 	"detailvbsp" "detail.vbsp"
@@ -876,16 +876,6 @@ world
 		editor
 		{
 			"color" "0 203 156"
-			"visgroupshown" "1"
-			"visgroupautoshown" "1"
-		}
-	}
-	group
-	{
-		"id" "20149"
-		editor
-		{
-			"color" "220 220 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -28387,13 +28377,13 @@ entity
 {
 	"id" "18066"
 	"classname" "trigger_hurt"
-	"damage" "1000"
-	"damagecap" "2000"
+	"damage" "5000"
+	"damagecap" "10000"
 	"damagemodel" "0"
 	"damagetype" "32"
 	"nodmgforce" "0"
 	"origin" "0 192 -177"
-	"spawnflags" "16"
+	"spawnflags" "2"
 	"StartDisabled" "0"
 	"targetname" "scenery_tile_turn5b"
 	solid

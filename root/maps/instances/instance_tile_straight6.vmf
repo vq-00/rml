@@ -2,7 +2,7 @@ versioninfo
 {
 	"editorversion" "400"
 	"editorbuild" "7397"
-	"mapversion" "122"
+	"mapversion" "126"
 	"formatversion" "100"
 	"prefab" "0"
 }
@@ -26,7 +26,7 @@ viewsettings
 world
 {
 	"id" "1"
-	"mapversion" "122"
+	"mapversion" "126"
 	"classname" "worldspawn"
 	"detailmaterial" "detail/detailsprites"
 	"detailvbsp" "detail.vbsp"
@@ -17714,9 +17714,10 @@ entity
 	"targetname" "scenery_tile_straight6"
 	connections
 	{
-		"OnGooDestroyed" "!selfRunScriptCodeEntFireByHandle(Entities.FindByClassnameNearest(`trigger_asw_button_area`,self.GetOrigin(),768.0),`PowerOn`,``,0.5,null,null)0-1"
-		"OnGooDestroyed" "!selfRunScriptCodeEntFireByHandle(Entities.FindByNameNearest(`sprite_straight6_nopower`,self.GetOrigin(),768.0),`Kill`,``,0.0,null,null)0-1"
-		"OnGooDestroyed" "!selfRunScriptCodeEntFireByHandle(Entities.FindByNameNearest(`sprite_straight6_power`,self.GetOrigin(),768.0),`ShowSprite`,``,0.5,null,null)0-1"
+		"OnGooDestroyed" "!selfRunScriptCodeEntFireByHandle(Entities.FindByClassnameNearest(`trigger_asw_button_area`,vecOrigin,768.0),`PowerOn`,``,0.5,null,null)01"
+		"OnGooDestroyed" "!selfRunScriptCodeEntFireByHandle(Entities.FindByNameNearest(`sprite_straight6_nopower`,vecOrigin,768.0),`Kill`,``,0.0,null,null)01"
+		"OnGooDestroyed" "!selfRunScriptCodeEntFireByHandle(Entities.FindByNameNearest(`sprite_straight6_power`,vecOrigin,768.0),`ShowSprite`,``,0.5,null,null)01"
+		"OnUser1" "!selfRunScriptCodevecOrigin <- self.GetOrigin()0.11"
 	}
 	editor
 	{
@@ -18056,21 +18057,6 @@ entity
 		"visgroupshown" "1"
 		"visgroupautoshown" "1"
 		"logicalpos" "[5000 -2268]"
-	}
-}
-entity
-{
-	"id" "11732"
-	"classname" "info_target"
-	"angles" "0 0 0"
-	"targetname" "scenery_tile_straight6"
-	"origin" "-251 124 -65"
-	editor
-	{
-		"color" "220 30 220"
-		"visgroupshown" "1"
-		"visgroupautoshown" "1"
-		"logicalpos" "[0 0]"
 	}
 }
 hidden
@@ -19286,7 +19272,7 @@ entity
 	"numwires" "1"
 	"origin" "408 -116 -16"
 	"playersrequired" "1"
-	"spawnflags" "2"
+	"spawnflags" "16"
 	"StartDisabled" "0"
 	"targetname" "scenery_tile_straight6"
 	"useafterhack" "1"
@@ -21173,7 +21159,7 @@ entity
 	"SpawnInterval" "4"
 	"SpawnIntervalJitter" "25"
 	"speedscalesp" "1.0"
-	"StartBurrowed" "0"
+	"StartBurrowed" "1"
 	"targetname" "scenery_tile_straight6"
 	"teslablesp" "1"
 	"UnburrowActivity" "act_roll_512"
@@ -21226,7 +21212,7 @@ entity
 	"SpawnInterval" "4"
 	"SpawnIntervalJitter" "25"
 	"speedscalesp" "1.0"
-	"StartBurrowed" "0"
+	"StartBurrowed" "1"
 	"targetname" "scenery_tile_straight6"
 	"teslablesp" "1"
 	"UnburrowActivity" "act_roll_512"
@@ -21241,6 +21227,21 @@ entity
 	editor
 	{
 		"color" "0 0 255"
+		"visgroupshown" "1"
+		"visgroupautoshown" "1"
+		"logicalpos" "[0 0]"
+	}
+}
+entity
+{
+	"id" "11732"
+	"classname" "info_target"
+	"angles" "0 0 0"
+	"targetname" "scenery_tile_straight6"
+	"origin" "-251 124 -65"
+	editor
+	{
+		"color" "220 30 220"
 		"visgroupshown" "1"
 		"visgroupautoshown" "1"
 		"logicalpos" "[0 0]"

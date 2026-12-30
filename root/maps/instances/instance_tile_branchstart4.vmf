@@ -2,7 +2,7 @@ versioninfo
 {
 	"editorversion" "400"
 	"editorbuild" "7397"
-	"mapversion" "37"
+	"mapversion" "39"
 	"formatversion" "100"
 	"prefab" "0"
 }
@@ -20,7 +20,7 @@ viewsettings
 world
 {
 	"id" "1"
-	"mapversion" "37"
+	"mapversion" "39"
 	"classname" "worldspawn"
 	"detailmaterial" "detail/detailsprites"
 	"detailvbsp" "detail.vbsp"
@@ -7025,44 +7025,7 @@ entity
 	"skin" "1"
 	"spawnflags" "264"
 	"targetname" "scenery_tile_branchstart4"
-	"origin" "440 -24 -52"
-	editor
-	{
-		"color" "220 30 220"
-		"visgroupshown" "1"
-		"visgroupautoshown" "1"
-		"logicalpos" "[1000 -12768]"
-	}
-}
-entity
-{
-	"id" "3229"
-	"classname" "asw_barrel_radioactive"
-	"angles" "0 0 0"
-	"BulletForceImmune" "0"
-	"damagetoenablemotion" "0"
-	"Damagetype" "0"
-	"disableshadows" "0"
-	"ExplodeDamage" "0"
-	"ExplodeRadius" "0"
-	"fademaxdist" "0"
-	"fademindist" "-1"
-	"fadescale" "1"
-	"forcetoenablemotion" "0"
-	"inertiaScale" "1.0"
-	"massScale" "0"
-	"maxdxlevel" "0"
-	"mindxlevel" "0"
-	"minhealthdmg" "0"
-	"nodamageforces" "0"
-	"PerformanceMode" "0"
-	"physdamagescale" "0.1"
-	"pressuredelay" "0"
-	"shadowcastdist" "0"
-	"skin" "1"
-	"spawnflags" "264"
-	"targetname" "scenery_tile_branchstart4"
-	"origin" "464 -52 -52"
+	"origin" "452 -32 -48"
 	editor
 	{
 		"color" "220 30 220"
@@ -7099,7 +7062,7 @@ entity
 	"skin" "1"
 	"spawnflags" "264"
 	"targetname" "scenery_tile_branchstart4"
-	"origin" "440 -76 -52"
+	"origin" "448 -72 -48"
 	editor
 	{
 		"color" "220 30 220"

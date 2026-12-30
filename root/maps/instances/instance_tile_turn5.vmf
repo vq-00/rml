@@ -2,7 +2,7 @@ versioninfo
 {
 	"editorversion" "400"
 	"editorbuild" "7397"
-	"mapversion" "126"
+	"mapversion" "128"
 	"formatversion" "100"
 	"prefab" "0"
 }
@@ -26,7 +26,7 @@ viewsettings
 world
 {
 	"id" "1"
-	"mapversion" "126"
+	"mapversion" "128"
 	"classname" "worldspawn"
 	"detailmaterial" "detail/detailsprites"
 	"detailvbsp" "detail.vbsp"
@@ -864,16 +864,6 @@ world
 		editor
 		{
 			"color" "0 203 156"
-			"visgroupshown" "1"
-			"visgroupautoshown" "1"
-		}
-	}
-	group
-	{
-		"id" "9411"
-		editor
-		{
-			"color" "220 220 220"
 			"visgroupshown" "1"
 			"visgroupautoshown" "1"
 		}
@@ -24631,6 +24621,7 @@ entity
 	"reflectorsp" "0"
 	"sizescalesp" "1.0"
 	"SpawnerState" "1"
+	"spawnflags" "0"
 	"SpawnIfMarinesAreNear" "1"
 	"SpawnInterval" "4"
 	"SpawnIntervalJitter" "25"
@@ -25114,7 +25105,7 @@ entity
 	"rendermode" "0"
 	"SetBodyGroup" "0"
 	"skin" "0"
-	"solid" "6"
+	"solid" "0"
 	"StartDisabled" "0"
 	"targetname" "scenery_tile_turn5"
 	"origin" "0 0 0"
@@ -25195,14 +25186,16 @@ entity
 entity
 {
 	"id" "10145"
-	"classname" "trigger_once"
+	"classname" "trigger_multiple"
 	"origin" "0 192 16"
 	"spawnflags" "16"
 	"StartDisabled" "0"
 	"targetname" "scenery_tile_turn5"
+	"wait" "1"
 	connections
 	{
-		"OnTrigger" "scenery_tile_turn5RunScriptCodeif ( `ActivateHoldout` in self.GetScriptScope() ){ ActivateHoldout( caller ) }0.05-1"
+		"OnTrigger" "scenery_tile_turn5RunScriptCodeif ( `ActivateHoldout` in self.GetScriptScope() ){ ActivateHoldout( caller ) }0.051"
+		"OnTrigger" "!selfKill0.51"
 	}
 	solid
 	{

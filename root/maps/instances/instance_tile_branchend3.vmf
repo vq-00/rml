@@ -2,7 +2,7 @@ versioninfo
 {
 	"editorversion" "400"
 	"editorbuild" "7397"
-	"mapversion" "63"
+	"mapversion" "75"
 	"formatversion" "100"
 	"prefab" "0"
 }
@@ -14,19 +14,25 @@ visgroups
 		"visgroupid" "9"
 		"color" "81 134 255"
 	}
+	visgroup
+	{
+		"name" "ladder"
+		"visgroupid" "11"
+		"color" "232 121 142"
+	}
 }
 viewsettings
 {
 	"bSnapToGrid" "1"
 	"bShowGrid" "1"
 	"bShowLogicalGrid" "0"
-	"nGridSpacing" "4"
+	"nGridSpacing" "2"
 	"bShow3DGrid" "0"
 }
 world
 {
 	"id" "1"
-	"mapversion" "63"
+	"mapversion" "75"
 	"classname" "worldspawn"
 	"detailmaterial" "detail/detailsprites"
 	"detailvbsp" "detail.vbsp"
@@ -3638,82 +3644,6 @@ entity
 			"material" "METAL/BRIDGE_NWH_DUSTY"
 			"uaxis" "[0 1 0 0] 0.25"
 			"vaxis" "[0 0 -1 0] 0.25"
-			"rotation" "0"
-			"lightmapscale" "16"
-			"smoothing_groups" "0"
-		}
-		editor
-		{
-			"color" "220 30 220"
-			"visgroupshown" "1"
-			"visgroupautoshown" "1"
-		}
-	}
-	solid
-	{
-		"id" "3051"
-		side
-		{
-			"id" "966"
-			"plane" "(416 -168 -64) (416 -134 -64) (424 -134 -64)"
-			"material" "TOOLS/LADDERINVISIBLE"
-			"uaxis" "[-1 0 0 48] 0.25"
-			"vaxis" "[0 1 0 407.998] 0.25"
-			"rotation" "0"
-			"lightmapscale" "16"
-			"smoothing_groups" "0"
-		}
-		side
-		{
-			"id" "965"
-			"plane" "(416 -134 -384) (416 -168 -384) (424 -168 -384)"
-			"material" "TOOLS/LADDERINVISIBLE"
-			"uaxis" "[-1 0 0 48] 0.25"
-			"vaxis" "[0 1 0 407.998] 0.25"
-			"rotation" "0"
-			"lightmapscale" "16"
-			"smoothing_groups" "0"
-		}
-		side
-		{
-			"id" "964"
-			"plane" "(424 -134 -384) (424 -168 -384) (424 -168 -64)"
-			"material" "TOOLS/LADDERINVISIBLE"
-			"uaxis" "[0 -1 0 -23.998] 0.25"
-			"vaxis" "[0 0 -1 40] 0.25"
-			"rotation" "0"
-			"lightmapscale" "16"
-			"smoothing_groups" "0"
-		}
-		side
-		{
-			"id" "963"
-			"plane" "(416 -168 -384) (416 -134 -384) (416 -134 -64)"
-			"material" "TOOLS/LADDERINVISIBLE"
-			"uaxis" "[0 -1 0 -23.998] 0.25"
-			"vaxis" "[0 0 -1 40] 0.25"
-			"rotation" "0"
-			"lightmapscale" "16"
-			"smoothing_groups" "0"
-		}
-		side
-		{
-			"id" "962"
-			"plane" "(424 -168 -384) (416 -168 -384) (416 -168 -64)"
-			"material" "TOOLS/LADDERINVISIBLE"
-			"uaxis" "[-1 0 0 48] 0.25"
-			"vaxis" "[0 0 -1 40] 0.25"
-			"rotation" "0"
-			"lightmapscale" "16"
-			"smoothing_groups" "0"
-		}
-		side
-		{
-			"id" "961"
-			"plane" "(416 -134 -384) (424 -134 -384) (424 -134 -64)"
-			"material" "TOOLS/LADDERINVISIBLE"
-			"uaxis" "[-1 0 0 48] 0.25"
-			"vaxis" "[0 0 -1 40] 0.25"
 			"rotation" "0"
 			"lightmapscale" "16"
 			"smoothing_groups" "0"
@@ -7561,6 +7491,110 @@ entity
 		"visgroupshown" "1"
 		"visgroupautoshown" "1"
 		"logicalpos" "[9500 4000]"
+	}
+}
+entity
+{
+	"id" "6635"
+	"classname" "func_brush"
+	"disablereceiveshadows" "0"
+	"disableshadows" "0"
+	"InputFilter" "0"
+	"invert_exclusion" "0"
+	"origin" "421 -151 -224"
+	"renderamt" "255"
+	"rendercolor" "255 255 255"
+	"renderfx" "0"
+	"rendermode" "0"
+	"solidbsp" "1"
+	"Solidity" "2"
+	"spawnflags" "2"
+	"StartDisabled" "0"
+	"targetname" "scenery_tile_branchend3"
+	"vrad_brush_cast_shadows" "0"
+	solid
+	{
+		"id" "6629"
+		side
+		{
+			"id" "984"
+			"plane" "(416 -168 -64) (416 -134 -64) (426 -134 -64)"
+			"material" "TOOLS/LADDERINVISIBLE"
+			"uaxis" "[-1 0 0 -16] 0.25"
+			"vaxis" "[0 1 0 23.998] 0.25"
+			"rotation" "0"
+			"lightmapscale" "16"
+			"smoothing_groups" "0"
+		}
+		side
+		{
+			"id" "983"
+			"plane" "(416 -134 -384) (416 -168 -384) (426 -168 -384)"
+			"material" "TOOLS/LADDERINVISIBLE"
+			"uaxis" "[-1 0 0 -16] 0.25"
+			"vaxis" "[0 1 0 23.998] 0.25"
+			"rotation" "0"
+			"lightmapscale" "16"
+			"smoothing_groups" "0"
+		}
+		side
+		{
+			"id" "982"
+			"plane" "(426 -134 -384) (426 -168 -384) (426 -168 -64)"
+			"material" "TOOLS/LADDERINVISIBLE"
+			"uaxis" "[0 -1 0 -23.998] 0.25"
+			"vaxis" "[0 0 -1 40] 0.25"
+			"rotation" "0"
+			"lightmapscale" "16"
+			"smoothing_groups" "0"
+		}
+		side
+		{
+			"id" "981"
+			"plane" "(416 -168 -384) (416 -134 -384) (416 -134 -64)"
+			"material" "TOOLS/LADDERINVISIBLE"
+			"uaxis" "[0 -1 0 -23.998] 0.25"
+			"vaxis" "[0 0 -1 40] 0.25"
+			"rotation" "0"
+			"lightmapscale" "16"
+			"smoothing_groups" "0"
+		}
+		side
+		{
+			"id" "980"
+			"plane" "(426 -168 -384) (416 -168 -384) (416 -168 -64)"
+			"material" "TOOLS/LADDERINVISIBLE"
+			"uaxis" "[-1 0 0 -16] 0.25"
+			"vaxis" "[0 0 -1 40] 0.25"
+			"rotation" "0"
+			"lightmapscale" "16"
+			"smoothing_groups" "0"
+		}
+		side
+		{
+			"id" "979"
+			"plane" "(416 -134 -384) (426 -134 -384) (426 -134 -64)"
+			"material" "TOOLS/LADDERINVISIBLE"
+			"uaxis" "[-1 0 0 -16] 0.25"
+			"vaxis" "[0 0 -1 40] 0.25"
+			"rotation" "0"
+			"lightmapscale" "16"
+			"smoothing_groups" "0"
+		}
+		editor
+		{
+			"color" "220 30 220"
+			"visgroupshown" "1"
+			"visgroupautoshown" "1"
+		}
+	}
+	editor
+	{
+		"color" "220 30 220"
+		"visgroupid" "11"
+		"visgroupshown" "1"
+		"visgroupautoshown" "1"
+		"logicalpos" "[0 500]"
 	}
 }
 cameras
