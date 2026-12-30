@@ -2,7 +2,7 @@ versioninfo
 {
 	"editorversion" "400"
 	"editorbuild" "7397"
-	"mapversion" "40"
+	"mapversion" "41"
 	"formatversion" "100"
 	"prefab" "0"
 }
@@ -26,7 +26,7 @@ viewsettings
 world
 {
 	"id" "1"
-	"mapversion" "40"
+	"mapversion" "41"
 	"classname" "worldspawn"
 	"detailmaterial" "detail/detailsprites"
 	"detailvbsp" "detail.vbsp"
@@ -21746,7 +21746,7 @@ entity
 	"SpawnIntervalJitter" "25"
 	"speedscalesp" "1.0"
 	"StartBurrowed" "0"
-	"targetname" "scenery_tile_branchend3"
+	"targetname" "scenery_tile_branchstart1"
 	"teslablesp" "1"
 	"vscripts" "rml_spawner.nut"
 	"yawoffset" "0"
@@ -21793,7 +21793,7 @@ entity
 	"SpawnIntervalJitter" "25"
 	"speedscalesp" "1.0"
 	"StartBurrowed" "0"
-	"targetname" "scenery_tile_branchend3"
+	"targetname" "scenery_tile_branchstart1"
 	"teslablesp" "1"
 	"vscripts" "rml_spawner.nut"
 	"yawoffset" "0"
