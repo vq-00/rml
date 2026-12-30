@@ -910,6 +910,8 @@ function MapPostSpawn()
 
 function OnGameplayStart()
 {
+	Convars.SetValue( "rd_hackall", 1 );
+	
 	local vecStart = GetStartAndEndTilePos( MapInfo_t[0] )[0];
 	local fMarineStartRotation = GetTileRotation( -1, -1, MapInfo_t[0][ vecStart.y ][ vecStart.x ], ' ' ) - 90.0;
 	local hMarine = null;
