@@ -2,7 +2,7 @@ versioninfo
 {
 	"editorversion" "400"
 	"editorbuild" "7397"
-	"mapversion" "77"
+	"mapversion" "78"
 	"formatversion" "100"
 	"prefab" "0"
 }
@@ -32,7 +32,7 @@ viewsettings
 world
 {
 	"id" "1"
-	"mapversion" "77"
+	"mapversion" "78"
 	"classname" "worldspawn"
 	"detailmaterial" "detail/detailsprites"
 	"detailvbsp" "detail.vbsp"
@@ -12843,7 +12843,7 @@ entity
 	"MaxSkillLevel" "0"
 	"minoffset" "0 0 0"
 	"MinSkillLevel" "0"
-	"NearDistance" "128"
+	"NearDistance" "256"
 	"NumAliens" "1"
 	"reflectorsp" "0"
 	"sizescalesp" "1.0"
@@ -12853,7 +12853,7 @@ entity
 	"SpawnInterval" "4"
 	"SpawnIntervalJitter" "25"
 	"speedscalesp" "1.0"
-	"StartBurrowed" "0"
+	"StartBurrowed" "1"
 	"targetname" "scenery_tile_turn1"
 	"teslablesp" "1"
 	"UnburrowActivity" "act_roll_512"

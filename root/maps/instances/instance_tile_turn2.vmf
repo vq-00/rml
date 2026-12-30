@@ -2,7 +2,7 @@ versioninfo
 {
 	"editorversion" "400"
 	"editorbuild" "7397"
-	"mapversion" "85"
+	"mapversion" "86"
 	"formatversion" "100"
 	"prefab" "0"
 }
@@ -32,7 +32,7 @@ viewsettings
 world
 {
 	"id" "1"
-	"mapversion" "85"
+	"mapversion" "86"
 	"classname" "worldspawn"
 	"detailmaterial" "detail/detailsprites"
 	"detailvbsp" "detail.vbsp"
@@ -29613,7 +29613,7 @@ entity
 	"SpawnInterval" "4"
 	"SpawnIntervalJitter" "25"
 	"speedscalesp" "1.0"
-	"StartBurrowed" "0"
+	"StartBurrowed" "1"
 	"targetname" "scenery_tile_turn2"
 	"teslablesp" "1"
 	"UnburrowActivity" "act_roll_512"
