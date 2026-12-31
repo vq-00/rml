@@ -31,10 +31,13 @@ function PlaceTileInPlace( x, y, fRotate, strTile )
 	
 	local nThreatLevel = RandomHQUniformIntDistribution( 0, 3 );
 	local nDifficulty = Convars.GetFloat( "asw_skill" ).tointeger();
-	if ( nDifficulty < 3 )
-		nThreatLevel -= 1;
-	else if ( nDifficulty == 3 && !RandomHQUniformIntDistribution( 0, 2 ) )
-		nThreatLevel -= 1;
+	if ( nThreatLevel >= 2 )
+	{
+		if ( nDifficulty < 3 )
+			nThreatLevel -= 1;
+		else if ( nDifficulty == 3 && !RandomHQUniformIntDistribution( 0, 2 ) )
+			nThreatLevel -= 1;
+	}
 	
 	// get new tile handle
 	local bFound = false;

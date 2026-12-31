@@ -6,7 +6,7 @@ function DestroyAcidPool() {
         { 
             hEnvSplash.Destroy();
         } 
-        //Entities.FindByClassnameNearest("prop_dynamic", self.GetOrigin(), 32.0).Destroy(); // ?
+        Entities.FindByClassnameNearest("prop_dynamic", self.GetOrigin(), 32.0).Destroy();
         self.Destroy(); 
     }
 }
