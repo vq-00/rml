@@ -781,7 +781,8 @@ function MapPostSpawn()
 	}
 	
 	DoEntFire( "objmarker_escape", "RunScriptCode", "self.SetOrigin( Entities.FindByClassname( null, \"trigger_asw_door_area\" ).GetOrigin() )", 0.0, null, null );
-	
+
+// set laser targets on end tile, todo: move logic into tile itself?
 	local nLaser = 0;
 	local hLaser = null;
 	while ( hLaser = Entities.FindByClassname( hLaser, "env_laser" ) )
@@ -796,7 +797,7 @@ function MapPostSpawn()
 		EntFireByHandle( hLaser, "TurnOn", "", 0.0, null, null );
 	}
 	
-	// spawn players on start tile
+// spawn players on start tile
 	local LayoutBase_t = MapInfo_t[0];
 	local vecStart = GetStartAndEndTilePos( LayoutBase_t )[0];
 	local fMarineStartRotation = GetTileRotation( -1, -1, LayoutBase_t[ vecStart.y ][ vecStart.x ], ' ' ) - 90.0;
@@ -809,7 +810,8 @@ function MapPostSpawn()
 		hMarine.SetOrigin( hStart.GetOrigin() );
 		NetProps.SetPropFloat( hMarine.GetCommander(), "m_flMovementAxisYaw", fMarineStartRotation );
 	}
-	
+
+// fixup physic prop spawn collisions
 	local hPropPhysics = null;
 	while ( hPropPhysics = Entities.FindByClassname( hPropPhysics, "prop_physics" ) )
 	{
@@ -830,7 +832,8 @@ function MapPostSpawn()
 		EntFireByHandle( hPropAswBarrelRadioactive, "ClearParent", "", 0.0, null, null );
 		EntFireByHandle( hPropAswBarrelRadioactive, "EnableMotion", "", 0.5, null, null );
 	}
-	
+
+// move eggs and parasites inside
 	local Eggs_t = [];
 	local hEgg = null;
 	while ( hEgg = Entities.FindByClassname( hEgg, "asw_egg" ) )
@@ -845,7 +848,8 @@ function MapPostSpawn()
 		hNewEgg.Activate();
 		hEgg.Destroy();
 	}
-	
+
+// build minimap hud
 	BuildMinimapOverviewData();
 	
 	if ( Entities.FindByClassname( null, "asw_marine" ) )
@@ -876,7 +880,8 @@ function MapPostSpawn()
 		hHud.SetInt( 0, g_nSeed );
 		hMarine.GetScriptScope().hRmlHudMinimap <- hHud;
 	}
-	
+
+// place random pdas
 	local PDAs_t = [];
 	local hPDA = null;
 	while ( hPDA = Entities.FindByName( hPDA, "prop_pda*" ) )
@@ -909,6 +914,48 @@ function MapPostSpawn()
 	}
 	
 	DoEntFire( "target_pda", "Kill", "", 0.0, null, null );
+
+// assign dynamic prop lighting sampling origins 
+	local hDP = null;
+	while ( hDP = Entities.FindByClassname( hDP, "prop_dynamic" ) )
+	{
+		local hParent = hDP;
+		while ( hParent )
+		{
+			local hChild = hParent;
+			hParent = hParent.GetMoveParent();
+			
+			if ( !hParent )
+			{
+				hParent = hChild;
+				break;
+			}
+		}
+		
+		local strDeepestParentName = hParent.GetName();
+		if ( strDeepestParentName.len() < 5 || strDeepestParentName.slice( 0, 4 ) != "tile" )
+			continue;
+			
+		local strTile = strDeepestParentName.slice( 5, strDeepestParentName.len() );
+		local hDPLSO = Entities.FindByName( null, "dplso_tile_" + strTile );
+		if ( !hDPLSO )
+		{
+			local hTemplate = Entities.FindByName( null, "template_tile_" + strTile );
+			if ( !hTemplate )
+			{
+				printl( "rml_test.nut: DPLSO assignment: failed to find the template that spawned " + hDP + " on tile " + strTile );
+				continue;
+			}
+			
+			hDPLSO = Entities.CreateByClassname( "info_target" );
+			hDPLSO.SetOrigin( hTemplate.GetOrigin() + Vector( 0.0, 0.0, -420.0 ) );
+			hDPLSO.SetName( "dplso_tile_" + strTile );
+			hDPLSO.Spawn();
+			hDPLSO.Activate();
+		}
+
+		NetProps.SetPropEntity( hDP, "m_hLightingOrigin", hDPLSO );
+	}
 }
 
 function OnGameplayStart()
