@@ -1,6 +1,6 @@
 const fThinkSpeed = 0.05;
 const fSeeDist = 192.0;
-const fDangerTime = 15.0;
+const fDangerTime = 10.0;
 
 hLockedMarine <- null;
 fLockedMarineTime <- Time();

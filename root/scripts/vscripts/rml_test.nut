@@ -989,24 +989,27 @@ function OnGameplayStart()
 		hMarine.GetScriptScope().RMLThink();
 	}
 	
-	local hClientCMD = Entities.FindByClassname( null, "point_broadcastclientcommand" );
-	if ( !hClientCMD )
+	if ( !IsDedicatedServer() )
 	{
-		hClientCMD = Entities.CreateByClassname( "point_broadcastclientcommand" );
-		hClientCMD.Activate();
-		hClientCMD.Spawn();
-	}
+		local hClientCMD = Entities.FindByClassname( null, "point_clientcommand" );
+		if ( !hClientCMD )
+		{
+			hClientCMD = Entities.CreateByClassname( "point_clientcommand" );
+			hClientCMD.Activate();
+			hClientCMD.Spawn();
+		}
 	
-	hClientCMD.ValidateScriptScope();
-	hClientCMD.GetScriptScope().Think <- function()
-	{
-		// https://github.com/vq-00/rml/issues/20
-		EntFireByHandle( self, "Command", "r_drawmodeldecals 0", 0.0, null, null );
-		EntFireByHandle( self, "Command", "rd_draw_minimap 0", 0.0, null, null );
-		return 1.0;
+		hClientCMD.ValidateScriptScope();
+		hClientCMD.GetScriptScope().hHost <- GetListenServerHost();
+		hClientCMD.GetScriptScope().Think <- function()
+		{
+			EntFireByHandle( self, "Command", "r_drawmodeldecals 0", 0.0, hHost, hHost );
+			EntFireByHandle( self, "Command", "rd_draw_minimap 0", 0.0, hHost, hHost );
+			return 1.0;
+		}
+		
+		AddThinkToEnt( hClientCMD, "Think" );
 	}
-	
-	AddThinkToEnt( hClientCMD, "Think" );
 
 	BuildMinimapOverviewData();
 

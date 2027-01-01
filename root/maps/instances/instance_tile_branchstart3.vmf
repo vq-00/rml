@@ -2,7 +2,7 @@ versioninfo
 {
 	"editorversion" "400"
 	"editorbuild" "7397"
-	"mapversion" "74"
+	"mapversion" "78"
 	"formatversion" "100"
 	"prefab" "0"
 }
@@ -26,7 +26,7 @@ viewsettings
 world
 {
 	"id" "1"
-	"mapversion" "74"
+	"mapversion" "78"
 	"classname" "worldspawn"
 	"detailmaterial" "detail/detailsprites"
 	"detailvbsp" "detail.vbsp"
@@ -16655,6 +16655,12 @@ entity
 	"RequiredByObjective" "0"
 	"skin" "0"
 	"targetname" "scenery_tile_branchstart3"
+	connections
+	{
+		"OnUser2" "!selfRunScriptCodeif(!Entities.FindByClassnameNearest(`asw_barrel_explosive`,self.GetOrigin(),256.0)){EntFireByHandle(Entities.FindByClassnameNearest(`trigger_hurt`,self.GetOrigin(),1024.0),`Enable`,``,0.0,null,null)}0-1"
+		"OnUser2" "!selfFireUser20.5-1"
+		"OnUser1" "!selfFireUser211"
+	}
 	editor
 	{
 		"color" "220 30 220"
@@ -16693,9 +16699,7 @@ entity
 	"targetname" "scenery_tile_branchstart3"
 	connections
 	{
-		"OnBreak" "!selfRunScriptCodeEntFireByHandle( Entities.FindByClassnameNearest(`trigger_hurt`,vecOrigin,768.0),`Enable`,``,0.0,null,null )0-1"
 		"OnMotionEnabled" "!selfDisableMotion0.011"
-		"OnUser1" "!selfRunScriptCodevecOrigin <- self.GetOrigin()01"
 	}
 	"origin" "192 88 -63.619"
 	editor
@@ -16736,9 +16740,7 @@ entity
 	"targetname" "scenery_tile_branchstart3"
 	connections
 	{
-		"OnBreak" "!selfRunScriptCodeEntFireByHandle( Entities.FindByClassnameNearest(`trigger_hurt`,vecOrigin,768.0),`Enable`,``,0.0,null,null )0-1"
 		"OnMotionEnabled" "!selfDisableMotion0.011"
-		"OnUser1" "!selfRunScriptCodevecOrigin <- self.GetOrigin()01"
 	}
 	"origin" "56 224 -63.619"
 	editor
@@ -16779,9 +16781,7 @@ entity
 	"targetname" "scenery_tile_branchstart3"
 	connections
 	{
-		"OnBreak" "!selfRunScriptCodeEntFireByHandle( Entities.FindByClassnameNearest(`trigger_hurt`,vecOrigin,768.0),`Enable`,``,0.0,null,null )0-1"
 		"OnMotionEnabled" "!selfDisableMotion0.011"
-		"OnUser1" "!selfRunScriptCodevecOrigin <- self.GetOrigin()01"
 	}
 	"origin" "184 216 -63.619"
 	editor
@@ -16822,9 +16822,7 @@ entity
 	"targetname" "scenery_tile_branchstart3"
 	connections
 	{
-		"OnBreak" "!selfRunScriptCodeEntFireByHandle( Entities.FindByClassnameNearest(`trigger_hurt`,vecOrigin,768.0),`Enable`,``,0.0,null,null )0-1"
 		"OnMotionEnabled" "!selfDisableMotion0.011"
-		"OnUser1" "!selfRunScriptCodevecOrigin <- self.GetOrigin()01"
 	}
 	"origin" "312 104 -64"
 	editor

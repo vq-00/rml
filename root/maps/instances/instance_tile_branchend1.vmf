@@ -2,7 +2,7 @@ versioninfo
 {
 	"editorversion" "400"
 	"editorbuild" "7397"
-	"mapversion" "29"
+	"mapversion" "31"
 	"formatversion" "100"
 	"prefab" "0"
 }
@@ -26,7 +26,7 @@ viewsettings
 world
 {
 	"id" "1"
-	"mapversion" "29"
+	"mapversion" "31"
 	"classname" "worldspawn"
 	"detailmaterial" "detail/detailsprites"
 	"detailvbsp" "detail.vbsp"
@@ -6500,7 +6500,7 @@ entity
 	"teslablesp" "1"
 	"vscripts" "rml_spawner.nut"
 	"yawoffset" "0"
-	"origin" "-88 -304 -60"
+	"origin" "-88 -336 -60"
 	editor
 	{
 		"color" "0 0 255"
@@ -6547,7 +6547,7 @@ entity
 	"teslablesp" "1"
 	"vscripts" "rml_spawner.nut"
 	"yawoffset" "0"
-	"origin" "-44 -280 -60"
+	"origin" "-32 -380 -60"
 	editor
 	{
 		"color" "0 0 255"
@@ -6594,7 +6594,7 @@ entity
 	"teslablesp" "1"
 	"vscripts" "rml_spawner.nut"
 	"yawoffset" "0"
-	"origin" "84 -292 -60"
+	"origin" "84 -324 -60"
 	editor
 	{
 		"color" "0 0 255"

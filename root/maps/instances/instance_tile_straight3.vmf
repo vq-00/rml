@@ -2,7 +2,7 @@ versioninfo
 {
 	"editorversion" "400"
 	"editorbuild" "7397"
-	"mapversion" "34"
+	"mapversion" "36"
 	"formatversion" "100"
 	"prefab" "0"
 }
@@ -26,7 +26,7 @@ viewsettings
 world
 {
 	"id" "1"
-	"mapversion" "34"
+	"mapversion" "36"
 	"classname" "worldspawn"
 	"detailmaterial" "detail/detailsprites"
 	"detailvbsp" "detail.vbsp"
@@ -9208,35 +9208,39 @@ entity
 		"logicalpos" "[0 0]"
 	}
 }
-entity
+hidden
 {
-	"id" "589"
-	"classname" "env_sprite"
-	"disablereceiveshadows" "0"
-	"framerate" "10.0"
-	"GlowProxySize" "16"
-	"HDRColorScale" "1.0"
-	"maxdxlevel" "0"
-	"mindxlevel" "0"
-	"model" "sprites/glow01.spr"
-	"renderamt" "255"
-	"rendercolor" "231 61 65"
-	"renderfx" "0"
-	"rendermode" "9"
-	"scale" "1"
-	"spawnflags" "1"
-	"targetname" "scenery_tile_straight3"
-	connections
+	entity
 	{
-		"OnUser1" "!selfRunScriptCodeself.SetParent( Entities.FindByClassnameNearest( `func_rotating`, self.GetOrigin(), 512.0 ) )01"
-	}
-	"origin" "20 0 102"
-	editor
-	{
-		"color" "20 140 20"
-		"visgroupshown" "1"
-		"visgroupautoshown" "1"
-		"logicalpos" "[0 0]"
+		"id" "589"
+		"classname" "env_sprite"
+		"disablereceiveshadows" "0"
+		"framerate" "10.0"
+		"GlowProxySize" "16"
+		"HDRColorScale" "1.0"
+		"maxdxlevel" "0"
+		"mindxlevel" "0"
+		"model" "sprites/glow01.spr"
+		"renderamt" "255"
+		"rendercolor" "231 61 65"
+		"renderfx" "0"
+		"rendermode" "9"
+		"scale" "1"
+		"spawnflags" "1"
+		"targetname" "scenery_tile_straight3"
+		connections
+		{
+			"OnUser1" "!selfRunScriptCodeself.SetParent( Entities.FindByClassnameNearest( `func_rotating`, self.GetOrigin(), 512.0 ) )01"
+		}
+		"origin" "20 0 102"
+		editor
+		{
+			"color" "20 140 20"
+			"visgroupid" "8"
+			"visgroupshown" "0"
+			"visgroupautoshown" "1"
+			"logicalpos" "[0 0]"
+		}
 	}
 }
 hidden
